@@ -67,4 +67,9 @@ feature {NONE} -- Implementation
 			end
 		end
 
+	natural (n: INTEGER_64): NATURAL
+		do
+			Result := n.to_natural_32
+		end
+
 end

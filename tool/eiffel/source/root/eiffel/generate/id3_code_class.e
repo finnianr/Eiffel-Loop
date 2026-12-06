@@ -63,7 +63,7 @@ feature {NONE} -- Evolicity reflection
 			--
 		do
 			create Result.make_assignments (<<
-				["class_name",			agent class_name],
+				["class_name",	agent class_name],
 				["field_list",	agent: like field_list do Result := field_list end]
 			>>)
 		end

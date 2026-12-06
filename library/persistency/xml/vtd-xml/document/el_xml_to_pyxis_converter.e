@@ -275,11 +275,11 @@ feature {NONE} -- Implementation
 
 	node_actions_table: EL_HASH_TABLE [PROCEDURE [ZSTRING], INTEGER]
 		do
-			create Result.make_assignments (<<
+			Result := <<
 				[Token.starting_tag, agent on_starting_tag],
 				[Token.character_data, agent on_character_data],
 				[Token.comment, agent on_comment_text]
-			>>)
+			>>
 		end
 
 	put_attributes

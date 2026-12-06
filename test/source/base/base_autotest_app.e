@@ -109,7 +109,8 @@ feature {NONE} -- Compiled classes
 
 	date_time: TUPLE [
 		EL_DATE, EL_DATEABLE,
-		EL_QUANTITY_INCREASE_RATE_CALCULATOR
+		EL_QUANTITY_INCREASE_RATE_CALCULATOR,
+		EL_UPDATEABLE
 	]
 		do
 			create Result

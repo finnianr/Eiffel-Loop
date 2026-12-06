@@ -71,10 +71,7 @@ feature {NONE} -- Constants
 
 	Windows_platform_table: EL_HASH_TABLE [IMMUTABLE_STRING_8, INTEGER]
 		once
-			create Result.make_assignments (<<
-				[32, Platform.windows],
-				[64, Platform.win64]
-			>>)
+			Result := << [32, Platform.windows], [64, Platform.win64] >>
 		end
 
 end

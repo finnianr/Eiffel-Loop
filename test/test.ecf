@@ -71,6 +71,7 @@
 		<library name = "EL_network" location = "$EIFFEL_LOOP/library/network.ecf" readonly = "false"/>
 		<library name = "EL_markup_docs" location = "$EIFFEL_LOOP/library/markup-docs.ecf" readonly = "false"/>
 		<library name = "EL_os_command" location = "$EIFFEL_LOOP/library/os-command.ecf" readonly = "false"/>
+		<library name = "EL_pyxis_scan" location = "$EIFFEL_LOOP/library/pyxis-scan.ecf" readonly = "false"/>
 		<library name = "EL_testing" location = "$EIFFEL_LOOP/library/testing.ecf" readonly = "false"/>
 		<library name = "EL_text_formats" location = "$EIFFEL_LOOP/library/text-formats.ecf" readonly = "false"/>
 		<library name = "EL_thread" location = "$EIFFEL_LOOP/library/thread.ecf" readonly = "false"/>
@@ -155,6 +156,13 @@ Test [./library/eros.html Eiffel Remote Object Server (EROS)] protocol library.
 * ${BEXT_SERVER_TEST_APP}
 * ${FOURIER_MATH_CLIENT_TEST_APP}
 * ${FOURIER_MATH_SERVER_TEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "pyxis_scan" location = "source/pyxis-scan" recursive = "true">
+			<description>
+pyxis-scan.ecf
+
+Test application class: ${PYXIS_SCAN_AUTOTEST_APP}
 			</description>
 		</cluster>
 

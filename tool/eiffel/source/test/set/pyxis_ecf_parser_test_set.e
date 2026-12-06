@@ -41,6 +41,7 @@ feature -- Tests
 		local
 			ecf_xdoc: EL_XML_DOC_CONTEXT
 		do
+			Memory.collection_off
 			ecf_xdoc := new_ecf_xdoc ("library/override/ES-vision2.pecf")
 			assert_parsed_xdoc (ecf_xdoc)
 		end
@@ -75,7 +76,7 @@ feature -- Tests
 					when 1, 3 then
 						assert ("copy is $location", copy_value ~ "$location")
 					when 2 then
-						assert ("copy is $location", copy_value ~ "$EL_C_CAIRO/spec/$ISE_PLATFORM/*.dll")
+						assert ("copy is $location", copy_value ~ "$CAIRO_LIB/spec/$ISE_PLATFORM/*.dll")
 				end
 				platform := @ external_object.node.query ("condition/platform/@value")
 				inspect count
@@ -295,30 +296,35 @@ feature {NONE} -- Constants
 
 	Condition_count_table: EL_HASH_TABLE [INTEGER, STRING]
 		once
-			create Result.make_assignments (<<
+			Result := <<
 				["condition/platform/@value='windows'", 4],
 				["condition/platform/@excluded_value='windows'", 2],
 				["condition/dotnet/@value='false'", 2],
 				["condition/concurrency/@excluded_value='none'", 2]
-			>>)
+			>>
 		end
 
 	Library_table: EL_HASH_TABLE [STRING, STRING]
 		once
-			create Result.make_assignments (<<
+			Result := <<
 				["EL_app_manage", "app-manage.ecf"],
 				["EL_xml_scan", "xml-scan.ecf"],
 				["base", "base.ecf"],
 				["time", "time.ecf"]
-			>>)
+			>>
+		end
+
+	Memory: EL_MEMORY
+		once
+			create Result
 		end
 
 	Renaming_table: EL_HASH_TABLE [STRING, STRING]
 		once
-			create Result.make_assignments (<<
+			Result := <<
 				["JNI_ENVIRONMENT", "JAVA_ORB"],
 				["SHARED_JNI_ENVIRONMENT", "JAVA_SHARED_ORB"]
-			>>)
+			>>
 		end
 
 	Xpath: TUPLE [

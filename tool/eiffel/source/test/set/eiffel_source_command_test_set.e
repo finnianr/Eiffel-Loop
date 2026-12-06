@@ -200,10 +200,10 @@ feature {NONE} -- Constants
 
 	Cleaned_file_table: EL_HASH_TABLE [STRING, STRING]
 		once
-			create Result.make_assignments (<<
+			Result := <<
 				["ev_pixmap_imp_drawable",	"BGfhfW0ucYUTtNmjtmbBPQ=="],
 				["el_x11_extensions_api",	"K1NL9HUytsKAAorC63jBiA=="]
-			>>)
+			>>
 		end
 
 	Integer_32_type: STRING = "INTEGER_32 ="

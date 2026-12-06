@@ -36,7 +36,7 @@ inherit
 	-- C_LANGUAGE_INTERFACE_AUTOTEST_APP,
 
 	-- Test compression.ecf
-	 	COMPRESSION_AUTOTEST_APP
+	 	COMPRESSION_AUTOTEST_APP,
 
 	-- Test currency.ecf	
 	-- CURRENCY_AUTOTEST_APP,
@@ -76,7 +76,7 @@ inherit
 	-- PAYPAL_STANDARD_BUTTON_MANAGER_AUTOTEST_APP,
 
 	-- Test pyxis-scan.ecf
-	-- PYXIS_SCAN_AUTOTEST_APP,
+		PYXIS_SCAN_AUTOTEST_APP
 
 	--	Test public-key-encryption.ecf
 	-- PUBLIC_KEY_ENCRYPTION_AUTOTEST_APP,

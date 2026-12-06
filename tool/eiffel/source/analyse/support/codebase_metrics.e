@@ -86,7 +86,7 @@ feature -- Access
 	stats_table: EL_HASH_TABLE [INTEGER, STRING]
 			--
 		do
-			create Result.make_assignments (<<
+			Result := <<
 				["Class count",										  class_count],
 				["Keyword count",										  keyword_count],
 				["Identifier count",									  identifier_count],
@@ -94,7 +94,7 @@ feature -- Access
 				["Routine count",										  routine_count],
 				["External routine count",							  external_routine_count],
 				["Average keywords + identifiers per routine", average_keyword_plus_identifier_count]
-			>>)
+			>>
 		end
 
 feature -- Element change

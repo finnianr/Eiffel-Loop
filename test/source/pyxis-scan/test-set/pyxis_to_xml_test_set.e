@@ -46,9 +46,8 @@ feature -- Tests
 		note
 			testing: "covers/{EL_PYXIS_ATTRIBUTE_PARSER}.parse"
 		local
-			parser: EL_PYXIS_DOC_ATTRIBUTE_PARSER; table: like Xdoc.Attribute_table; name: STRING
-			attribute_list: EL_ELEMENT_ATTRIBUTE_LIST; l_attribute: EL_ELEMENT_ATTRIBUTE_NODE_STRING
-			document_dir: DIR_PATH
+			parser: EL_PYXIS_DOC_ATTRIBUTE_PARSER; attribute_list: EL_ELEMENT_ATTRIBUTE_LIST
+			table: like Xdoc.Attribute_table; name: STRING; document_dir: DIR_PATH
 		do
 			create document_dir
 			create attribute_list.make (document_dir)
@@ -56,8 +55,7 @@ feature -- Tests
 			parser.set_source_text (Xdoc.pyxis_attributes_line (Xdoc.Attribute_table))
 			parser.parse
 			create table.make_equal (5)
-			across attribute_list as list loop
-				l_attribute := list.item
+			across attribute_list as l_attribute loop
 				name := l_attribute.name
 				if l_attribute.is_integer then
 					table [name] := l_attribute.to_integer
@@ -86,8 +84,8 @@ feature -- Tests
 			count: INTEGER
 		do
 			-- 3 Feb 2020
-			across file_list as list loop
-				if attached list.item as file_path and then Checksum_table.has_key (file_path.base) then
+			across file_list as file_path loop
+				if Checksum_table.has_key (file_path.base) then
 					do_test ("convert_pyxis_to_xml", Checksum_table.found_item, agent convert_pyxis_to_xml, [file_path])
 					count := count + 1
 					if file_path.same_base (XSL_example) then
@@ -97,6 +95,9 @@ feature -- Tests
 						style_text.adjust
 						assert ("verbatim text indentations preserved", style_text.occurrences ('%T') = 9)
 					end
+				else
+					lio.put_path_field ("No checksum for %S", file_path)
+					lio.put_new_line
 				end
 			end
 			assert ("All file founds", count = Checksum_table.count)
@@ -125,14 +126,15 @@ feature {NONE} -- Constants
 
 	Checksum_table: EL_HASH_TABLE [NATURAL, STRING]
 		once
-			create Result.make_equal (11)
-			Result ["build.eant.pyx"] := 2323137809
-			Result ["configuration.xsd.pyx"] := 1327672612
-			Result ["credits.pyx"] := 2202984112
-			Result ["i-ching-resource.pyx"] := 3048240178
-			Result ["phrases.pyx"] := 4239764051
-			Result ["words.pyx"] := 1143708543
-			Result [XSL_example] := 2233023973
+			Result := <<
+				["build.eant.pyx", natural (2323137809)],
+				["configuration.xsd.pyx", natural (1327672612)],
+				["credits.pyx", natural (2202984112)],
+				["i-ching-resource.pyx", natural (3048240178)],
+				["test_phrases_text.pyx", natural (1340310869)],
+				["words.pyx", natural (1143708543)],
+				[XSL_example, natural (2233023973)]
+			>>
 		end
 
 	Pyxis_encoding: STRING = "%Tversion = 1.0; encoding = %"ISO-8859-1%""

@@ -43,7 +43,7 @@ inherit
 
 create
 	 default_create, make, make_equal, make_assignments, make_from_map_list, make_from_keys,
-	 make_from_manifest_32, make_from_manifest_8, make_one
+	 make_from_manifest_32, make_from_manifest_8, make_one, make_from_iterable_tuples
 
 convert
 	make_assignments ({ARRAY [TUPLE [K, G]]})
@@ -56,7 +56,8 @@ feature {NONE} -- Initialization
 		end
 
 	make_assignments (array: like MANIFEST_ARRAY)
-			--
+		-- list of key-value tuples using quasi variable assignments with same ordering as construct
+		-- table [key] := value
 		do
 			make_equal (array.count)
 			append_tuples (array)
@@ -216,9 +217,11 @@ feature -- Access
 			Result.start
 		end
 
-	tuple_for_iteration: TUPLE [value: G; key: K]
+	tuple_for_iteration: like MANIFEST_ARRAY.item
+		require
+			valid_item: not off
 		do
-			Result := [item_for_iteration, key_for_iteration]
+			Result := [key_for_iteration, item_for_iteration]
 		end
 
 feature -- Status query
@@ -237,15 +240,16 @@ feature -- Element change
 
 	append_tuples (array: like MANIFEST_ARRAY)
 		local
-			i, new_count: INTEGER; map: like as_map_list.item_tuple
+			i, new_count: INTEGER
 		do
 			new_count := count + array.count
 			if new_count > capacity then
 				accommodate (new_count)
 			end
-			from i := 1 until i > array.count loop
-				map := array [i]
-				force (map.value, map.key)
+			from i := array.lower until i > array.upper loop
+				if attached array [i] as map then
+					force (map.value, map.key)
+				end
 				i := i + 1
 			end
 		end
@@ -366,8 +370,9 @@ feature -- Contract Support
 
 feature -- Type definitions
 
-	MANIFEST_ARRAY: like as_map_list.MANIFEST_ARRAY
-		-- type of array used to initialize `Current' in `make' routine
+	MANIFEST_ARRAY: ARRAY [TUPLE [key: K; value: G]]
+		-- type of array used to initialize `Current' in `make_assignments' and `append_tuples' routine
+		--	(Workaround for segmentation fault with: MANIFEST_ARRAY: like as_map_list.MANIFEST_ARRAY)
 		require
 			never_called: False
 		do

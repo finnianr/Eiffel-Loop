@@ -28,9 +28,13 @@ inherit
 			value as code_table
 		export
 			{EL_DATE_TIME_PARSER} days, months, base_century
+		undefine
+			is_code
 		redefine
 			correspond, make
 		end
+
+	EL_CODE_VALIDITY_CHECKER
 
 	DATE_TIME_TOOLS
 		rename
@@ -50,7 +54,7 @@ feature {NONE} -- Initialization
 
 	make (a_format: STRING)
 		local
-			str: STRING; case: NATURAL_8; code: DATE_TIME_CODE; i, index_1, index_2, tuple_index: INTEGER
+			str: STRING; case: NATURAL_8; code: EL_DATE_TIME_CODE; i, index_1, index_2, tuple_index: INTEGER
 			s: EL_STRING_GENERAL_ROUTINES
 		do
 			str := adjusted_format (a_format)

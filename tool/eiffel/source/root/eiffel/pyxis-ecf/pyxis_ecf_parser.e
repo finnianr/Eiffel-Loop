@@ -220,7 +220,7 @@ feature {NONE} -- Constants
 
 	Expansion_table: EL_HASH_TABLE [GROUPED_ECF_LINES, STRING]
 		once
-			create Result.make_assignments (<<
+			create Result.make_assignments ({like Expansion_table.MANIFEST_ARRAY} <<
 				[Name.cluster_tree,			create {CLUSTER_TREE_ECF_LINES}.make],
 				[Name.debugging,				create {DEBUG_OPTION_ECF_LINES}.make],
 				[Name.settings,				create {SETTING_ECF_LINES}.make],
@@ -232,9 +232,6 @@ feature {NONE} -- Constants
 				[Name.writeable_libraries, create {WRITEABLE_LIBRARIES_ECF_LINES}.make],
 				[Name.warnings,				create {WARNING_OPTION_ECF_LINES}.make]
 			>>)
-			across Result as grouped_ecf_lines loop
-				grouped_ecf_lines.enable_truncation
-			end
 		end
 
 	Name_value_table: EL_HASH_TABLE [NAME_VALUE_ECF_LINE, STRING]

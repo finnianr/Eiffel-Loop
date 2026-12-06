@@ -1,0 +1,191 @@
+Eiffel-Loop — test.ecf
+Execution Parameters
+====================
+
+Source: execution-parameters-1.webp, execution-parameters-2.webp,
+        execution-parameters-3.webp
+
+Transcribed in original dialog order, with overlapping entries removed.
+34 entries including default. For expanded entries, the working directory
+is blank and no environment variable values are displayed.
+[not visible] indicates a field that could not be read from the screenshots.
+Notes about clipping are separate from the argument strings.
+
+CAUTION: This file reproduces credential-like command-line values visible
+in the screenshots. Keep it private; review before sharing or committing.
+
+default
+    Arguments: [not visible]
+    Working directory: [not visible]
+    Environment: [not visible]
+    Note: No detail rows shown.
+
+EIFFEL_AUTOTEST_APP
+    Arguments: -eiffel_autotest -test_set all
+    Working directory: 
+    Environment: [no variables displayed]
+
+IMAGE_UTILS_AUTOTEST_APP
+    Arguments: -image_utils_autotest
+    Working directory: 
+    Environment: [no variables displayed]
+
+ECO_DB_AUTOTEST_APP
+    Arguments: -eco_db_autotest -test_set ECD_READER_WRITER_TEST_SET.read_write
+    Working directory: 
+    Environment: [no variables displayed]
+
+FOURIER_MATH_CLIENT_TEST_APP
+    Arguments: -fourier_math_client_test
+    Working directory: 
+    Environment: [no variables displayed]
+
+NETWORK_AUTOTEST_APP
+    Arguments: -network_autotest  -test_set SECURITY_TEST_SET.test_banned_ip_table -pp WhoAmI10
+    Working directory: 
+    Environment: [no variables displayed]
+
+EROS_AUTOTEST_APP
+    Arguments: -eros_autotest
+    Working directory: 
+    Environment: [no variables displayed]
+
+AMAZON_INSTANT_ACCESS_AUTOTEST_APP
+    Arguments: [not visible]
+    Working directory: [not visible]
+    Environment: [not visible]
+    Note: Collapsed in screenshot; values not visible.
+
+ENCRYPTION_AUTOTEST_APP
+    Arguments: -encryption_autotest -test_set ENCRYPTION_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+BASE_AUTOTEST_APP
+    Arguments: -base_autotest -test_set CONTAINER_STRUCTURE_TEST_SET.key_indexed_arrayed_map_list
+    Working directory: 
+    Environment: [no variables displayed]
+
+XML_SCAN_AUTOTEST_APP
+    Arguments: -xml_scan_autotest -test_set CREATEABLE_FROM_XPATH_MATCH_EVENTS_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+VTD_XML_AUTOTEST_APP
+    Arguments: -vtd_xml_autotest -test_set VTD_XML_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+OPEN_OFFICE_AUTOTEST_APP
+    Arguments: -open_office_autotest
+    Working directory: 
+    Environment: [no variables displayed]
+
+SEARCH_ENGINE_AUTOTEST_APP
+    Arguments: -search_engine_autotest -test_set SEARCH_ENGINE_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+PAYPAL_STANDARD_BUTTON_MANAGER_AUTOTEST_APP
+    Arguments: [not visible]
+    Working directory: [not visible]
+    Environment: [not visible]
+    Note: Collapsed in screenshot; values not visible.
+
+I18N_AUTOTEST_APP
+    Arguments: -i18n_autotest -test_set I18N_LOCALIZATION_TEST_SET.test_reflective_locale_texts
+    Working directory: 
+    Environment: [no variables displayed]
+
+MULTIMEDIA_AUTOTEST_APP
+    Arguments: -multimedia_autotest
+    Working directory: 
+    Environment: [no variables displayed]
+
+OS_COMMAND_AUTOTEST_APP
+    Arguments: -os_command_autotest -test_set OS_COMMAND_TEST_SET.get_gnome_setting_command
+    Working directory: 
+    Environment: [no variables displayed]
+
+TEXT_FORMATS_AUTOTEST_APP
+    Arguments: -text_formats_autotest -test_set all
+    Working directory: 
+    Environment: [no variables displayed]
+
+HTTP_CLIENT_AUTOTEST_APP
+    Arguments: -http_client_autotest -test_set HTTP_CONNECTION_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+COMPRESSION_AUTO_TEST_APP
+    Arguments: -compression_autotest -test_set COMPRESSION_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+EVOLICITY_AUTOTEST_APP
+    Arguments: -evolicity_autotest -test_set EVOLICITY_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+TEXT_PROCESS_AUTOTEST_APP
+    Arguments: -text_process_autotest -test_set PATTERN_MATCH_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+PYXIS_SCAN_AUTOTEST_APP
+    Arguments: -pyxis_scan_autotest -test_set PYXIS_TO_XML_TEST_SET.test_conversion_to_xml
+    Working directory: 
+    Environment: [no variables displayed]
+
+THUNDERBIRD_AUTOTEST_APP
+    Arguments: -thunderbird_autotest -test_set all
+    Working directory: 
+    Environment: [no variables displayed]
+
+PUBLIC_KEY_ENCRYPTION_AUTOTEST_APP
+    Arguments: -public_key_encryption_autotest
+    Working directory: 
+    Environment: [no variables displayed]
+
+CURRENCY_AUTOTEST_APP
+    Arguments: -currency_autotest -test_set CURRENCY_TEST_SET.currency_history_exchange_rates
+    Working directory: 
+    Environment: [no variables displayed]
+
+TAGLIB_AUTOTEST_APP
+    Arguments: -taglib_autotest -test_set all
+    Working directory: 
+    Environment: [no variables displayed]
+
+FILE_PROCESSING_AUTOTEST_APP
+    Arguments: -file_processing_autotest -test_set FILE_SYNC_MANAGER_TEST_SET
+    Working directory: 
+    Environment: [no variables displayed]
+
+FTP test
+    Arguments: -eiffel_autotest -test_set FILE_TEST_SET.test_ftp_directory_exists -ftp_url=ftp://eiffel-loop.com:WhoAmI10@ftp.eiffel-loop.com
+    Working directory: 
+    Environment: [no variables displayed]
+    Note: Right edge clipped; any continuation is not visible.
+
+AUTOTEST_APP (call all apps in shell)
+    Arguments: -autotest -pp WhoAmI10 -from EIFFEL_AUTOTEST_APP
+    Working directory: 
+    Environment: [no variables displayed]
+
+VERSION_APP
+    Arguments: -version -help
+    Working directory: 
+    Environment: [no variables displayed]
+
+APP_MANAGE_AUTOTEST_APP
+    Arguments: -app_manage_autotest -test_set all
+    Working directory: 
+    Environment: [no variables displayed]
+
+HACKER_INTERCEPT_TEST_SERVICE_APP
+    Arguments: -hacker_intercept_test_service -logging -config "$HOME/.config/Hex 11 Software/myching-server/hacker_intercept_service/co
+    Working directory: 
+    Environment: [no variables displayed]
+    Note: Right edge clipped; configuration filename and closing quote not visible.
+

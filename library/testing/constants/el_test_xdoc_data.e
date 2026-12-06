@@ -61,7 +61,7 @@ feature -- Constants
 
 	Attribute_table: EL_HASH_TABLE [ANY, STRING]
 		once
-			create Result.make_assignments (<<
+			create Result.make_assignments ({like Attribute_table.MANIFEST_ARRAY} <<
 				["double",	 1.5],
 				["integer",	 1],
 				["boolean",	 True],

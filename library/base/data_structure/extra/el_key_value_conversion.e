@@ -15,6 +15,7 @@ deferred class
 inherit
 	EL_ROUTINES
 
+
 feature -- Contract support
 
 	valid_key_to_value (f: FUNCTION [KEY, VALUE]): BOOLEAN

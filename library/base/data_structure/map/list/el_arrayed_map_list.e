@@ -57,9 +57,7 @@ feature {NONE} -- Initialization
 	make_from_array (array: like MANIFEST_ARRAY)
 		do
 			make (array.count)
-			across array as list loop
-				extend (list.key, list.value)
-			end
+			append_tuples (array)
 		end
 
 	make_from_keys (keys: CONTAINER [K]; to_value: FUNCTION [K, G])
@@ -104,7 +102,7 @@ feature {NONE} -- Initialization
 
 feature -- Access
 
-	item_tuple: TUPLE [key: K; value: G]
+	item_tuple: like MANIFEST_ARRAY.item
 		require
 			valid_item_key: not off
 		do
@@ -219,6 +217,19 @@ feature -- Status query
 		end
 
 feature -- Element change
+
+	append_tuples (array: like MANIFEST_ARRAY)
+		local
+			i: INTEGER
+		do
+			grow (count + array.count)
+			from i := array.lower until i > array.upper loop
+				if attached array [i] as map then
+					extend (map.key, map.value)
+				end
+				i := i + 1
+			end
+		end
 
 	extend (key: K; value: G)
 		do
@@ -366,15 +377,15 @@ feature -- Removal
 feature -- Resizing
 
 	grow (i: INTEGER)
-			-- Change the capacity to at least `i'.
+		-- Change the capacity to at least `i'.
 		do
 			Precursor (i)
 			internal_value_list.grow (i)
 		end
 
 	resize (new_capacity: INTEGER)
-			-- Resize list so that it can contain
-			-- at least `n' items. Do not lose any item.
+		-- Resize list so that it can contain
+		-- at least `n' items. Do not lose any item.
 		do
 			Precursor (new_capacity)
 			internal_value_list.resize (new_capacity)
@@ -388,7 +399,7 @@ feature -- Resizing
 
 feature -- Type definitions
 
-	MANIFEST_ARRAY: ARRAY [like item_tuple]
+	MANIFEST_ARRAY: ARRAY [TUPLE [key: K; value: G]]
 		-- type of array used to initialize `Current' in `make_from_array' routine
 		require
 			never_called: False
