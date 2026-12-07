@@ -40,6 +40,8 @@ inherit
 
 	EL_KEY_VALUE_CONVERSION [K, G]
 
+	EL_LINEAR_KEY_VALUE_TUPLES [K, G]
+
 	EL_SHARED_FACTORIES
 
 create
@@ -103,8 +105,6 @@ feature {NONE} -- Initialization
 feature -- Access
 
 	item_tuple: like MANIFEST_ARRAY.item
-		require
-			valid_item_key: not off
 		do
 			Result := [item_key, internal_value_list [index]]
 		end
@@ -395,16 +395,6 @@ feature -- Resizing
 		do
 			Precursor
 			internal_value_list.trim
-		end
-
-feature -- Type definitions
-
-	MANIFEST_ARRAY: ARRAY [TUPLE [key: K; value: G]]
-		-- type of array used to initialize `Current' in `make_from_array' routine
-		require
-			never_called: False
-		do
-			create Result.make_empty
 		end
 
 feature {NONE} -- Implementation

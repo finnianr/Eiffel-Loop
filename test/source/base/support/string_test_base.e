@@ -257,7 +257,11 @@ feature {NONE} -- Factory
 		end
 
 	new_general_substring_list: EL_ARRAYED_LIST [READABLE_STRING_GENERAL]
+		local
+			s_32_immutable: IMMUTABLE_STRING_32
 		do
+			create s_32_immutable.make_empty
+--			create Result.make_from_array ({ARRAY [READABLE_STRING_GENERAL]} << s_32_substring, zs_substring >>)
 			create Result.make_from_array (<< s_32_substring, zs_substring >>)
 			if attached s_8_substring as str_8 then
 				Result.extend (str_8)

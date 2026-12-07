@@ -23,6 +23,12 @@ inherit
 
 	EL_KEY_VALUE_CONVERSION [K, G]
 
+	EL_LINEAR_KEY_VALUE_TUPLES [K, G]
+		rename
+			make_from_array as make_assignments,
+			item_tuple as tuple_for_iteration
+		end
+
 	EL_CONTAINER_STRUCTURE [G]
 		undefine
 			count, copy, default_create, is_equal, object_comparison
@@ -218,8 +224,6 @@ feature -- Access
 		end
 
 	tuple_for_iteration: like MANIFEST_ARRAY.item
-		require
-			valid_item: not off
 		do
 			Result := [key_for_iteration, item_for_iteration]
 		end
@@ -366,17 +370,6 @@ feature -- Contract Support
 	valid_manifest (a_manifest: READABLE_STRING_GENERAL): BOOLEAN
 		do
 			Result := Manifest_item.valid_assignments (a_manifest)
-		end
-
-feature -- Type definitions
-
-	MANIFEST_ARRAY: ARRAY [TUPLE [key: K; value: G]]
-		-- type of array used to initialize `Current' in `make_assignments' and `append_tuples' routine
-		--	(Workaround for segmentation fault with: MANIFEST_ARRAY: like as_map_list.MANIFEST_ARRAY)
-		require
-			never_called: False
-		do
-			create Result.make_empty
 		end
 
 feature {EL_HASH_TABLE_ITERATION_CURSOR} -- Implementation
