@@ -19,7 +19,7 @@ mkdir -p $ISE_PRECOMP/EL
 cp precomp/console-application.ecf $ISE_PRECOMP/EL
 
 # /usr put scripts into /usr/local/bin
-# sudo pip install . --prefix=/usr
+sudo pip install . --prefix=/usr
 
 pushd .
 
