@@ -42,11 +42,11 @@ feature -- Tests
 			if attached {EL_FUNCTION_INFO} new_routine_info ("filled_array", agent filled_array) as info then
 				assert ("same string", info.name ~ "filled_array")
 				across info.argument_types as arg loop
-					inspect arg.cursor_index
+					inspect @ arg.cursor_index
 						when 1 then
-							assert ("same string", arg.item.name.same_string ("INTEGER_32"))
+							assert ("same string", arg.name.same_string ("INTEGER_32"))
 						when 2 then
-							assert ("same string", arg.item.name.same_string ("STRING_8"))
+							assert ("same string", arg.name.same_string ("STRING_8"))
 					end
 				end
 				assert ("same string", info.result_type.name.same_string ("ARRAY [STRING_8]"))

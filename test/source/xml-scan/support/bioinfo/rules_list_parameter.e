@@ -16,8 +16,6 @@ inherit
 	LIST_PARAMETER [LIST [ZSTRING]]
 		rename
 			extend_from_node as add_rules
-		redefine
-			display_item
 		end
 
 create

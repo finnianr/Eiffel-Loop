@@ -49,8 +49,8 @@ feature -- Tests
 		do
 			d1 := 3.3;
 			across << "3.3000000000000003", "3.3" >> as str loop
-				d2 := str.item.to_double
-				if str.cursor_index = 1 then
+				d2 := str.to_double
+				if @ str.cursor_index = 1 then
 					assert ("same number", d1 /= d2)
 				else
 					assert ("same number", d1 = d2)
@@ -58,9 +58,9 @@ feature -- Tests
 			end
 			n := 1
 			across 1 |..| 9 as i loop
-				r64 := n.to_double + (1 / i.item); r32 := r64.truncated_to_real
+				r64 := n.to_double + (1 / i); r32 := r64.truncated_to_real
 
-				lio.put_labeled_substitution (i.item.out, "double: %S real: %S", [r64, r32])
+				lio.put_labeled_substitution (i.out, "double: %S real: %S", [r64, r32])
 				lio.put_new_line
 				n := n * 10
 			end

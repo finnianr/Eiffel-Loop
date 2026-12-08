@@ -51,14 +51,14 @@ feature -- Tests
 		do
 			create history.make (20)
 			across Editions_list as edition loop
-				history.extend (edition.item)
+				history.extend (edition)
 			end
 
 			undo_string_8_changes (history)
 
 			across Editions_list as edition loop
 				history.redo
-				string := edition.item
+				string := edition
 				assert ("same string", history.string ~ string)
 			end
 
@@ -72,14 +72,14 @@ feature -- Tests
 		do
 			create history.make (20)
 			across Editions_list as edition loop
-				history.extend (edition.item)
+				history.extend (edition)
 			end
 
 			undo_zstring_changes (history)
 
 			across Editions_list as edition loop
 				history.redo
-				string := edition.item
+				string := edition
 				assert ("same string", history.string ~ string)
 			end
 
@@ -93,7 +93,7 @@ feature {NONE} -- Implementation
 			string: STRING
 		do
 			across Editions_list.new_cursor.reversed as edition loop
-				string := edition.item
+				string := edition
 				assert ("same string", history.string ~ string)
 				history.undo
 			end
@@ -105,7 +105,7 @@ feature {NONE} -- Implementation
 			string: ZSTRING
 		do
 			across Editions_list.new_cursor.reversed as edition loop
-				string := edition.item
+				string := edition
 				assert ("same string", history.string ~ string)
 				history.undo
 			end

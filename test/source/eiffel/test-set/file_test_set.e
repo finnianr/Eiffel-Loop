@@ -53,8 +53,8 @@ feature -- Basic operations
 			if attached OS.find_directories_command ("source") as cmd then
 				cmd.set_depth (1, 1)
 				cmd.execute
-				across cmd.path_list as dir loop
-					lio.put_path_field ("", dir.item)
+				across cmd.path_list as dir_path loop
+					lio.put_path_field ("", dir_path)
 					lio.put_new_line
 				end
 			end
@@ -67,8 +67,8 @@ feature -- Basic operations
 				cmd.set_depth (1, 1)
 				cmd.execute
 				lio.put_new_line
-				across cmd.path_list as list loop
-					lio.put_line (list.item.to_string)
+				across cmd.path_list as path loop
+					lio.put_line (path.to_string)
 				end
 			end
 		end

@@ -188,17 +188,17 @@ feature -- Basic operations
 			numbers := << one, two, three, four, five >>
 			create table.make (5)
 			across numbers as n loop
-				table [n.item] := n.cursor_index
+				table [n] := @ n.cursor_index
 			end
 			across numbers as n loop
-				lio.put_integer_field (n.item, table [n.item])
+				lio.put_integer_field (n, table [n])
 				lio.put_new_line
 			end
 			across numbers as n loop
-				n.item.wipe_out
+				n.wipe_out
 			end
 			across numbers as n loop
-				lio.put_integer_field (n.item, table [n.item])
+				lio.put_integer_field (n, table [n])
 				lio.put_new_line
 			end
 		end
@@ -218,7 +218,7 @@ feature -- Basic operations
 				end
 			end
 			across table as n loop
-				lio.put_integer (n.key); lio.put_character (':'); lio.put_string (n.item)
+				lio.put_integer (@ n.key); lio.put_character (':'); lio.put_string (n)
 				lio.put_new_line
 			end
 		end

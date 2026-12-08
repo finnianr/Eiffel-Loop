@@ -74,6 +74,7 @@
 		<library name = "EL_pyxis_scan" location = "$EIFFEL_LOOP/library/pyxis-scan.ecf" readonly = "false"/>
 		<library name = "EL_testing" location = "$EIFFEL_LOOP/library/testing.ecf" readonly = "false"/>
 		<library name = "EL_text_formats" location = "$EIFFEL_LOOP/library/text-formats.ecf" readonly = "false"/>
+		<library name = "EL_text_process" location = "$EIFFEL_LOOP/library/text-process.ecf" readonly = "false"/>
 		<library name = "EL_thread" location = "$EIFFEL_LOOP/library/thread.ecf" readonly = "false"/>
 		<library name = "EL_vtd_xml" location = "$EIFFEL_LOOP/library/vtd-xml.ecf" readonly = "false"/>
 		<library name = "EL_xml_scan" location = "$EIFFEL_LOOP/library/xml-scan.ecf" readonly = "false"/>
@@ -120,6 +121,25 @@ base.ecf (Eiffel-Loop)
 Test Eiffel-Loop base classes. See ${BASE_AUTOTEST_APP}
 			</description>
 		</cluster>
+		<cluster name = "c_language_interface" location = "source/C-language-interface" recursive = "true">
+			<file_rule>
+				<exclude>/imp_mswin$</exclude>
+				<condition>
+					<platform value = "unix"/>
+				</condition>
+			</file_rule>
+			<file_rule>
+				<exclude>/imp_unix$</exclude>
+				<condition>
+					<platform value = "windows"/>
+				</condition>
+			</file_rule>
+			<description>
+C-language-interface.ecf
+
+See class ${C_LANGUAGE_INTERFACE_AUTOTEST_APP}
+			</description>
+		</cluster>
 		<cluster name = "common" location = "source/common" recursive = "true">
 			<description>
 Common Classes
@@ -132,6 +152,21 @@ See doc/test.common.txt for details
 compression.ecf
 
 See class ${COMPRESSION_TEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "currency" location = "source/currency" recursive = "true">
+			<description>
+currency.ecf
+
+See class ${CURRENCY_TEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "eiffel" location = "source/eiffel" recursive = "true">
+			<description>
+Eiffel Core Concepts
+
+Test core concepts and behaviour of basic Eiffel code and libraries.
+See class ${EIFFEL_AUTOTEST_APP}
 			</description>
 		</cluster>
 		<cluster name = "eco_db" location = "source/Eco-DB" recursive = "true">
@@ -163,6 +198,29 @@ Test [./library/eros.html Eiffel Remote Object Server (EROS)] protocol library.
 pyxis-scan.ecf
 
 Test application class: ${PYXIS_SCAN_AUTOTEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "text_process" location = "source/text-process" recursive = "true">
+			<description>
+text-process.ecf
+
+See class ${TEXT_PROCESS_AUTOTEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "vtd_xml" location = "source/vtd-xml" recursive = "true">
+			<description>
+vtd-xml.ecf
+
+Tests for Eiffel interface VTD-XML C API
+
+See class ${VTD_XML_AUTOTEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "xml_scan" location = "source/xml-scan" recursive = "true">
+			<description>
+xml-scan.ecf
+
+Test application class: ${XML_SCAN_AUTOTEST_APP}
 			</description>
 		</cluster>
 

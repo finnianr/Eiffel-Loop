@@ -40,8 +40,8 @@ feature -- Basic operations
 			--
 		do
 			log.put_new_line
-			across parameter_list as list loop
-				list.item.display
+			across parameter_list as parameter loop
+				parameter.display
 			end
 		end
 

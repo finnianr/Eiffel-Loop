@@ -17,7 +17,7 @@ inherit
 		rename
 			make_default as make
 		redefine
-			make, building_action_table, getter_function_table
+			make
 		end
 
 	OUTPUT_ROUTINES

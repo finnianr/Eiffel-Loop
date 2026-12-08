@@ -27,25 +27,25 @@ inherit
 	-- AMAZON_INSTANT_ACCESS_AUTOTEST_APP,
 
 	-- Test app-manage.ecf
-	-- APP_MANAGE_AUTOTEST_APP,
+	--	APP_MANAGE_AUTOTEST_APP,
 
 	-- Test base.ecf
 		BASE_AUTOTEST_APP,
 
 	-- Test C-language-interface.ecf	
-	-- C_LANGUAGE_INTERFACE_AUTOTEST_APP,
+		C_LANGUAGE_INTERFACE_AUTOTEST_APP,
 
 	-- Test compression.ecf
 	 	COMPRESSION_AUTOTEST_APP,
 
 	-- Test currency.ecf	
-	-- CURRENCY_AUTOTEST_APP,
+		CURRENCY_AUTOTEST_APP,
 
 	-- Test Eco-DB.ecf
-	-- ECO_DB_AUTOTEST_APP,
+		ECO_DB_AUTOTEST_APP,
 
 	-- Test core concepts and behaviour of basic Eiffel code and libraries
-	-- EIFFEL_AUTOTEST_APP,
+		EIFFEL_AUTOTEST_APP,
 
 	-- Test encryption.ecf
 	-- ENCRYPTION_AUTOTEST_APP,
@@ -76,7 +76,7 @@ inherit
 	-- PAYPAL_STANDARD_BUTTON_MANAGER_AUTOTEST_APP,
 
 	-- Test pyxis-scan.ecf
-		PYXIS_SCAN_AUTOTEST_APP
+		PYXIS_SCAN_AUTOTEST_APP,
 
 	--	Test public-key-encryption.ecf
 	-- PUBLIC_KEY_ENCRYPTION_AUTOTEST_APP,
@@ -88,13 +88,13 @@ inherit
 	-- TEXT_FORMATS_AUTOTEST_APP,
 
 	-- Test text-process.ecf
-	-- TEXT_PROCESS_AUTOTEST_APP,
+		TEXT_PROCESS_AUTOTEST_APP,
 
 	-- Test vtd-xml.ecf
-	-- VTD_XML_AUTOTEST_APP,
+		VTD_XML_AUTOTEST_APP,
 
 	-- Test xml-scan.ecf
-	-- XML_SCAN_AUTOTEST_APP,
+		XML_SCAN_AUTOTEST_APP
 
 	-- Test eros.ecf
 	--	(Run 2nd last to give time for socket address to be released from `SIMPLE_CLIENT_SERVER_TEST_SET')

@@ -86,9 +86,9 @@ feature -- Basic operations
 			lio.put_new_line
 			create jobs_result_set.make (xdoc, xpath)
 			across jobs_result_set as job loop
-				lio.put_labeled_string ("Position", job.item.position)
+				lio.put_labeled_string ("Position", job.position)
 				lio.put_new_line
-				lio.put_integer_interval_field ("Duration", job.item.duration_interval)
+				lio.put_integer_interval_field ("Duration", job.duration_interval)
 				lio.put_new_line
 			end
 			jobs_result_set.save_as_xml (results_path)

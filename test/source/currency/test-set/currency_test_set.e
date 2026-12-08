@@ -60,8 +60,9 @@ feature -- Tests
 			csv_path: FILE_PATH; high, low, rate: REAL; i_th_day, dec_31st: DATE; year: INTEGER
 		do
 			year := 2024
+			csv_path := Work_area_dir + "history.csv"
 			create currency_list.make_from_tuple (["USD"])
-			create rate_grid.make (year, "EUR", currency_list)
+			create rate_grid.make (csv_path, year, "EUR", currency_list)
 			assert ("leap year", rate_grid.day_count = 366)
 
 			low := 500000
@@ -75,8 +76,7 @@ feature -- Tests
 			end
 			assert ("expected range", (high * 10_000).rounded = 9662 and (low * 10_000).rounded = 8922)
 
-			csv_path := Work_area_dir + "history.csv"
-			rate_grid.export_to_csv (csv_path, "[0]dd/[0]mm/yyyy")
+			rate_grid.export_to_csv ("[0]dd/[0]mm/yyyy")
 			assert_same_digest (Plain_text, csv_path, "iJJr7CnvmyshGUPNQvkM5Q==")
 		end
 

@@ -22,7 +22,7 @@ inherit
 		undefine
 			is_equal, copy
 		redefine
-			building_action_table, on_context_return
+			on_context_return
 		end
 
 create

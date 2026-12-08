@@ -40,7 +40,7 @@ feature {NONE} -- Build from XML
 			if attached node.adjusted (False) as value_list then
 				create last_range.make (value_list.occurrences (',') + 1)
 				across value_list.split (',') as str loop
-					last_range.extend (to_numeric (str.item))
+					last_range.extend (to_numeric (str))
 				end
 			end
 			extend (last_range)

@@ -14,9 +14,6 @@ class
 
 inherit
 	EL_EIF_OBJ_BUILDER_CONTEXT
-		redefine
-			building_action_table
-		end
 
 	EL_MODULE_LOG
 

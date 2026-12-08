@@ -67,9 +67,9 @@ feature -- Tests
 				across << Text.Dollor_symbol, Text.Mu_symbol, Text.Euro_symbol >> as symbol loop
 					across << 1, 3 >> as length loop
 						create padded_string.make_filled (' ', length.item)
-						padded_string [length.item // 2 + 1] := symbol.item
-						across << utf_8, latin_15 >> as list loop
-							encoded := list.item
+						padded_string [length.item // 2 + 1] := symbol
+						across << utf_8, latin_15 >> as encoding_string loop
+							encoded := encoding_string
 							encoded.wipe_out
 							if encoded = Utf_8 then
 								encoded.append (padded_string.to_utf_8)
@@ -79,19 +79,19 @@ feature -- Tests
 							end
 							assert ("is length", encoded.unicode_count = length.item)
 
-							if attached {ZSTRING} type.item as str then
+							if attached {ZSTRING} type as str then
 								encoded.set_string (str, True)
-								assert ("is same symbol", str.is_character (symbol.item))
+								assert ("is same symbol", str.is_character (symbol))
 								assert_same_string (Void, str, encoded.adjusted (False))
 
-							elseif attached {STRING_32} type.item as str then
+							elseif attached {STRING_32} type as str then
 								encoded.set_string_32 (str, True)
-								assert ("is same symbol", super_32 (str).is_character (symbol.item))
+								assert ("is same symbol", super_32 (str).is_character (symbol))
 								assert_same_string (Void, str, encoded.adjusted_32 (False))
 
-							elseif symbol.item.is_character_8 and then attached {STRING_8} type.item as str then
+							elseif symbol.is_character_8 and then attached {STRING_8} type as str then
 								encoded.set_string_8 (str, True)
-								assert ("is same symbol", super_8 (str).is_character (symbol.item.to_character_8))
+								assert ("is same symbol", super_8 (str).is_character (symbol.to_character_8))
 								assert_same_string (Void, str, encoded.adjusted_8 (False))
 							end
 						end
@@ -116,8 +116,8 @@ feature {NONE} -- Implementation
 		do
 			xml_createable_dir := Data_dir.xml #+ "creatable"
 			create compiler.make_from_file (xml_createable_dir + file_name)
-			across compiler.sorted_xpath_set as list loop
-				lio.put_line (list.item)
+			across compiler.sorted_xpath_set as xpath loop
+				lio.put_line (xpath)
 			end
 		end
 end

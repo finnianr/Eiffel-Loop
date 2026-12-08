@@ -21,8 +21,6 @@ inherit
 	EVC_SERIALIZEABLE_AS_XML
 		undefine
 			copy, is_equal
-		redefine
-			getter_function_table, Template
 		end
 
 create
@@ -38,7 +36,7 @@ feature {NONE} -- Initialization
 			make_default
 			xpath_query := a_xpath_query
 			across xdoc.context_list (xpath_query) as job loop
-				extend (create {JOB_INFO}.make (job.node))
+				extend (create {JOB_INFO}.make (@ job.node))
 			end
 		end
 

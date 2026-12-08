@@ -51,7 +51,7 @@ inherit
 		undefine
 			copy, is_equal
 		redefine
-			make_default, building_action_table, PI_building_action_table
+			make_default, PI_building_action_table
 		end
 
 	OUTPUT_ROUTINES
@@ -109,7 +109,7 @@ feature -- Basic operations
 			--
 		do
 			across vector_result as l_result loop
-				lio.put_labeled_substitution (label, once "column [%S] = %S", [l_result.cursor_index, l_result.item])
+				lio.put_labeled_substitution (label, once "column [%S] = %S", [@ l_result.cursor_index, l_result])
 				lio.put_new_line
 			end
 		end

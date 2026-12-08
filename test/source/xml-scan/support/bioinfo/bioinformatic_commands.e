@@ -20,7 +20,7 @@ inherit
 		rename
 			make_default as make
 		redefine
-			make, building_action_table
+			make
 		end
 
 	EL_MODULE_LOG

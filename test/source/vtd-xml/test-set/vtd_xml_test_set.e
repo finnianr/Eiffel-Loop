@@ -77,9 +77,9 @@ feature -- Tests
 				assert_same_query_results (xdoc, bioinfo_results_3, agent bioinfo_query_3)
 				assert_same_query_results (xdoc, bioinfo_results_4, agent bioinfo_query_4)
 
-				across bioinfo_result_counts as table loop
-					xpath := table.key
-					assert ("same count for " + xpath, table.item = xdoc.context_list (xpath).count)
+				across bioinfo_result_counts as result_count loop
+					xpath := @ result_count.key
+					assert ("same count for " + xpath, result_count = xdoc.context_list (xpath).count)
 				end
 			end
 		end
@@ -90,9 +90,9 @@ feature -- Tests
 		do
 			if attached new_xdoc ("CD-catalog.xml") as xdoc then
 				assert ("encoding is UTF-8", xdoc.encoding_name ~ "UTF-8")
-				across cd_catalog_results as table loop
-					xpath := table.key
-					assert_same_string_list (xpath, table.item, cd_catalog_query (xdoc, xpath))
+				across cd_catalog_results as l_result loop
+					xpath := @ l_result.key
+					assert_same_string_list (xpath, l_result, cd_catalog_query (xdoc, xpath))
 				end
 			end
 		end
@@ -107,8 +107,8 @@ feature -- Tests
 			manifest_path := work_dir + "system-error-codes.txt"
 			if attached new_xdoc ("mswin-error-codes.xml") as xdoc then
 				create manifest_file.make_open_write (manifest_path)
-				across xdoc.context_list ("/table/p") as list loop
-					node := list.node
+				across xdoc.context_list ("/table/p") as table_p loop
+					node := @ table_p.node
 					if node.has_attribute (Attribute_id) then
 						if attached node.query (Following_sibling #$ [1]).as_string_8 as code then
 							manifest_file.put_string (super_8 (code).substring_to (' '))
@@ -119,7 +119,7 @@ feature -- Tests
 							message.adjust
 							across message.split ('%N') as line loop
 								manifest_file.put_character ('%T')
-								manifest_file.put_string (line.item)
+								manifest_file.put_string (line)
 								manifest_file.put_new_line
 							end
 						end
@@ -157,9 +157,9 @@ feature -- Tests
 			if attached new_xdoc ("aircraft_power_price.svg") as xdoc then
 				assert ("encoding is latin-1", xdoc.encoding_name ~ "ISO-8859-1")
 
-				across svg_query_results as table loop
-					xpath := table.key
-					assert ("same result for " + xpath, table.item ~ svg_query (xdoc, xpath).to_array)
+				across svg_query_results as query_result loop
+					xpath := @ query_result.key
+					assert ("same result for " + xpath, query_result ~ svg_query (xdoc, xpath).to_array)
 				end
 
 				assert ("same result", svg_sum_query (xdoc, "//svg/g/line/@x1") = 4522)
@@ -201,12 +201,12 @@ feature {NONE} -- CD-catalog.xml
 			md5 := Md5_128
 
 			across xdoc.context_list (xpath) as cd loop
-				Result.extend (Template_string_value #$ ["ALBUM", cd.node.query ("TITLE").as_string])
-				Result.extend (Template_string_value #$ ["ARTIST", cd.node.query ("ARTIST").as_string])
-				Result.extend (Template_string_value #$ ["PRICE", cd.node.query ("PRICE").as_string])
+				Result.extend (Template_string_value #$ ["ALBUM", @ cd.node.query ("TITLE").as_string])
+				Result.extend (Template_string_value #$ ["ARTIST", @ cd.node.query ("ARTIST").as_string])
+				Result.extend (Template_string_value #$ ["PRICE", @ cd.node.query ("PRICE").as_string])
 				md5.reset
-				across cd.node.context_list ("CONTENTS/TRACK") as track loop
-					md5.sink_string (track.node.as_full_string)
+				across @ cd.node.context_list ("CONTENTS/TRACK") as track loop
+					md5.sink_string (@ track.node.as_full_string)
 				end
 				Result.extend (Template_string_value #$ ["TRACK DIGEST", md5.digest_base_64])
 			end
@@ -266,8 +266,8 @@ feature {NONE} -- aircraft_power_price.svg
 		do
 			create Result.make (20)
 			across xdoc.context_list (xpath) as line loop
-				create p1.make (line.node, 1)
-				create p2.make (line.node, 2)
+				create p1.make (@ line.node, 1)
+				create p2.make (@ line.node, 2)
 				Result.extend (p1.distance (p2).rounded)
 			end
 		end
@@ -302,11 +302,11 @@ feature {NONE} -- bioinfo.xml
 		do
 			create Result.make (20)
 			across xdoc.context_list (xpath) as context loop
-				value := context.node
-				Result.extend (Template_string_value #$ [context.node.name, value])
-				across context.node.context_list ("following-sibling::value") as following loop
-					value := following.node
-					Result.extend (Template_bioninfo_query_type #$ [following.node ["type"].as_string_8, value])
+				value := @ context.node
+				Result.extend (Template_string_value #$ [@ context.node.name, value])
+				across @ context.node.context_list ("following-sibling::value") as following loop
+					value := @ following.node
+					Result.extend (Template_bioninfo_query_type #$ [@ following.node ["type"].as_string_8, value])
 				end
 			end
 		end
@@ -318,7 +318,7 @@ feature {NONE} -- bioinfo.xml
 		do
 			create Result.make (20)
 			across xdoc.context_list (xpath) as label loop
-				Result.extend (label.node)
+				Result.extend (@ label.node)
 			end
 		end
 
@@ -329,8 +329,8 @@ feature {NONE} -- bioinfo.xml
 		do
 			create Result.make (20)
 			across xdoc.context_list (xpath) as value loop
-				id := value.node.query ("parent::node()/id")
-				Result.extend (Template_integer_value #$ [id, value.node.as_integer])
+				id := @ value.node.query ("parent::node()/id")
+				Result.extend (Template_integer_value #$ [id, @ value.node.as_integer])
 			end
 		end
 
@@ -464,9 +464,9 @@ feature {NONE} -- Implementation
 		local
 			xpath: STRING
 		do
-			across result_table as table loop
-				xpath := table.key
-				assert_same_string_8_list (xpath, table.item, query (xdoc, xpath))
+			across result_table as l_result loop
+				xpath := @ l_result.key
+				assert_same_string_8_list (xpath, l_result, query (xdoc, xpath))
 			end
 		end
 

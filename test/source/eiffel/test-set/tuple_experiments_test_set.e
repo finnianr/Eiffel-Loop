@@ -50,7 +50,7 @@ feature -- Basic operations
 			create t1; t2 := ["", 1]; create t3; create t4; create t5
 
 			across << t1, t2, t3, t4, t5, [1, 2] >> as tuple loop
-				lio.put_integer_field (tuple.item.generator, tuple.item.generating_type.type_id)
+				lio.put_integer_field (tuple.generator, tuple.generating_type.type_id)
 				lio.put_new_line
 			end
 			-- t1 and t5 are same type

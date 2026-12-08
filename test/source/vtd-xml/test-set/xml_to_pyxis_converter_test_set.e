@@ -46,8 +46,8 @@ feature -- Tests
 			name := "convert_xml_to_pyxis"
 			-- 6 Feb 2020
 			across file_list as file_path loop
-				file_name := file_path.item.base
-				do_test (name, Checksum_table [file_name], agent convert_xml_to_pyxis, [file_path.item])
+				file_name := file_path.base
+				do_test (name, Checksum_table [file_name], agent convert_xml_to_pyxis, [file_path])
 			end
 		end
 
@@ -70,8 +70,8 @@ feature {NONE} -- Implementation
 			list: EL_FILE_PATH_LIST; ext_filter: STRING
 		do
 			across << "bkup", "ecf", "xsl", "xsd", "xace" >> as extension loop
-				ext_filter := "*." + extension.item
-				if extension.cursor_index = 1 then
+				ext_filter := "*." + extension
+				if @ extension.cursor_index = 1 then
 					Result := OS.file_list (xml_dir, ext_filter)
 				else
 					Result.append (OS.file_list (xml_dir, ext_filter))

@@ -59,12 +59,12 @@ feature -- Basic operations
 	audio_info_parsing
 		-- TEXT_DATA_TEST_SET.
 		local
-			s: ZSTRING; parts: EL_ZSTRING_LIST
+			s: ZSTRING; parts_list: EL_ZSTRING_LIST
 		do
 			s := "Stream #0.0(und): Audio: aac, 44100 Hz, stereo, fltp, 253 kb/s"
-			create parts.make_adjusted_split (s, ',', {EL_SIDE}.Left)
-			across parts as part loop
-				lio.put_index_labeled_string (part.cursor_index, Void, part.item)
+			create parts_list.make_adjusted_split (s, ',', {EL_SIDE}.Left)
+			across parts_list as part loop
+				lio.put_index_labeled_string (@ part, Void, part)
 				lio.put_new_line
 			end
 		end
@@ -126,7 +126,7 @@ feature -- Basic operations
 		do
 			a := "image/jpeg"
 			across << "jpg", "jpeg", "png" >> as ext loop
-				lio.put_labeled_string ("Matched " + ext.item, a.fuzzy_index (ext.item, 1, 1).to_boolean.out )
+				lio.put_labeled_string ("Matched " + ext, a.fuzzy_index (ext, 1, 1).to_boolean.out )
 				lio.put_new_line
 			end
 --			Matched jpg: True
@@ -197,7 +197,7 @@ feature -- Basic operations
 			email: ZSTRING
 		do
 			across << "freilly8@gmail.com", "finnian@gmail.com", "finnian-buyer@eiffel-loop.com" >> as address loop
-				email := address.item
+				email := address
 				lio.put_string (email)
 				email.replace_delimited_substring_general ("finnian", "@eiffel", "", False, 1)
 				lio.put_string (" -> "); lio.put_string (email)
@@ -206,12 +206,13 @@ feature -- Basic operations
 		end
 
 	right_adjust
+		local
+			str: STRING
 		do
-			if attached ("abc%R") as str then
-				str.right_adjust
-				lio.put_integer_field ("str.count", str.count)
-				lio.put_new_line
-			end
+			str :=  "abc%R"
+			str.right_adjust
+			lio.put_integer_field ("str.count", str.count)
+			lio.put_new_line
 		end
 
 	split_empty_count
@@ -324,8 +325,8 @@ feature {NONE} -- Implementation
 		do
 			Result := True
 			across << 1 |..| 11, 13 |..| 14, 1250 |..| 1258 >> as interval until not Result loop
-				lower := interval.item.lower.to_natural_32
-				upper := interval.item.upper.to_natural_32
+				lower := interval.lower.to_natural_32
+				upper := interval.upper.to_natural_32
 				from i := lower until not Result or else i > upper loop
 					if i > 1000 then
 						codec := Codec_factory.codec_by (Windows | i)

@@ -113,7 +113,7 @@ feature -- Tests
 			t: EL_TIME_ROUTINES
 		do
 			across << {STRING_32} "Xiǎo Chù 小畜", {STRING_32} "Trademark (™)" >> as str loop
-				if attached new_test_storable (str.item) as storable then
+				if attached new_test_storable (str) as storable then
 					storable.print_fields (lio)
 					lio.put_new_line
 
@@ -141,7 +141,7 @@ feature -- Tests
 			country := new_country (Ireland)
 			country_list.extend (country)
 			across 1 |..| 2 as n loop
-				if n.is_first then
+				if @ n.is_first then
 					country_list.store_as (File_path)
 				else
 					country_list.store
@@ -175,9 +175,9 @@ feature -- Tests
 
 			create tuple_list.make_from_file (numbers_path)
 			assert ("same count", tuple_list.count = table.count)
-			across tuple_list as list loop
-				assert ("key present", table.has_key (list.item.key))
-				assert ("same value", table.found_item = list.item.value)
+			across tuple_list as l_tuple loop
+				assert ("key present", table.has_key (l_tuple.key))
+				assert ("same value", table.found_item = l_tuple.value)
 			end
 		end
 

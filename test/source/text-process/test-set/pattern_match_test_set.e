@@ -93,15 +93,15 @@ feature -- Test
 			xml_text_element: like xml_text_element_list.item
 		do
 			create output.make_empty
-			across xml_text_element_list as list loop
-				xml_text_element := list.item
+			across xml_text_element_list as element loop
+				xml_text_element := element
 				across << Empty_string_8, Name_susan >> as name loop
-					set_source_text (Xml_element #$ [name.item])
+					set_source_text (Xml_element #$ [name])
 					output.wipe_out
 					pattern := xml_text_element (agent output.append_substring_general (source_text, ?, ?))
 					pattern.parse (source_text)
 					if pattern.is_matched then
-						assert ("match_count OK", name.item ~ output)
+						assert ("match_count OK", name ~ output)
 					else
 						failed ("parse OK")
 					end
@@ -127,8 +127,8 @@ feature -- Test
 			pattern.parse (source_text)
 			if pattern.is_matched then
 				across Eiffel_type_declarations.split ('%N') as line loop
-					if line_list.valid_index (line.cursor_index) then
-						assert_same_string ("text reconstructed", line_list [line.cursor_index], line.item)
+					if line_list.valid_index (@ line.cursor_index) then
+						assert_same_string ("text reconstructed", line_list [@ line.cursor_index], line)
 					else
 						failed ("same item count")
 					end
@@ -149,7 +149,7 @@ feature -- Test
 			create output.make_empty
 			pattern := class_name |to| agent append_to (?, ?, output)
 			across Eiffel_type_declarations.split ('%N') as line loop
-				set_source_text (line.item)
+				set_source_text (line)
 				source_text.prepend (padding); source_text.append (padding)
 				output.wipe_out
 				pattern.find_all (source_text, agent append_to (?, ?, output))
@@ -223,11 +223,11 @@ feature -- Test
 			manifest_text: STRING
 		do
 			across numeric_array_pattern_list as array_pattern loop
-				lio.put_labeled_string ("function", "numeric_array_pattern_" + array_pattern.cursor_index.out)
+				lio.put_labeled_string ("function", "numeric_array_pattern_" + @ array_pattern.cursor_index.out)
 				lio.put_new_line
 				across 0 |..| 3 as upper_limit loop
-					if array_pattern.is_last implies upper_limit.item >= 2 then
-						test_array_pattern (array_pattern.item, upper_limit.item)
+					if @ array_pattern.is_last implies upper_limit >= 2 then
+						test_array_pattern (array_pattern, upper_limit)
 					end
 				end
 				lio.put_new_line
@@ -263,22 +263,22 @@ feature -- Test
 			create parser.make
 
 			across << source_line_1, source_line_2 >> as line loop
-				if line.item.starts_with (leading_tabs) then
-					parser.set_substring_source_text (line.item, 3, line.item.count - 2)
+				if line.starts_with (leading_tabs) then
+					parser.set_substring_source_text (line, 3, line.count - 2)
 				else
-					parser.set_source_text (line.item)
+					parser.set_source_text (line)
 				end
 				assert ("table is empty", parser.table.is_empty)
 				parser.parse
-				across Xdoc.Attribute_table as table loop
-					if parser.table.has_key (table.key) then
-						if attached {DOUBLE} table.item as double then
+				across Xdoc.Attribute_table as l_attribute loop
+					if parser.table.has_key (@ l_attribute.key) then
+						if attached {DOUBLE} l_attribute as double then
 							assert ("same value", Number.double_to_string (double) ~ parser.table.found_item)
 						else
-							assert ("same value", table.item.out ~ parser.table.found_item)
+							assert ("same value", l_attribute.out ~ parser.table.found_item)
 						end
 					else
-						failed ("has key " + table.key)
+						failed ("has key " + @ l_attribute.key)
 					end
 				end
 			end
@@ -307,7 +307,6 @@ feature -- Test
 		note
 			testing: "covers/{TP_QUOTED_STRING}.match"
 		local
-			pattern: TP_QUOTED_STRING
 			output, content: ZSTRING
 		do
 			create output.make_empty
@@ -315,8 +314,7 @@ feature -- Test
 				core.new_c_quoted_string ('"', agent on_quoted (?, output)),
 				core.new_eiffel_quoted_string ('"', agent on_quoted (?, output))
 
-			>> as list loop
-				pattern := list.item
+			>> as pattern loop
 				output.wipe_out
 				create content.make_empty
 				if pattern.language_name ~ "C" then
@@ -355,7 +353,7 @@ feature -- Test
 
 			eiffel_type := class_type
 			across Eiffel_type_declarations.split ('%N') as line loop
-				type_string := line.item
+				type_string := line
 				assert ("match OK", type_string.matches (eiffel_type))
 				type_string := type_string + " X"
 				assert ("not match OK", not type_string.matches (eiffel_type))
@@ -377,21 +375,21 @@ feature -- Test
 				across << Text.country_template, Text.Country_template_canonical >> as l_type loop
 					target_text := Text.country_substituted (Ireland.name, Ireland.code, Ireland.population)
 					template_list := <<
-						create {EL_STRING_8_TEMPLATE}.make (l_type.item),
-						create {EL_STRING_32_TEMPLATE}.make (l_type.item),
-						create {EL_ZSTRING_TEMPLATE}.make (l_type.item)
+						create {EL_STRING_8_TEMPLATE}.make (l_type),
+						create {EL_STRING_32_TEMPLATE}.make (l_type),
+						create {EL_ZSTRING_TEMPLATE}.make (l_type)
 					>>
 					across template_list as template loop
 						if use_reflection.item then
-							template.item.put_fields (ireland)
+							template.put_fields (ireland)
 						else
-							template.item.put_array (<<
+							template.put_array (<<
 								[Text.Country.name, Ireland.name],
 								[Text.Country.code, Ireland.code],
 								[Text.Country.population, Ireland.population]
 							>>)
 						end
-						assert_same_string (Void, template.item.substituted, target_text)
+						assert_same_string (Void, template.substituted, target_text)
 					end
 				end
 			end
@@ -410,8 +408,8 @@ feature -- Test
 			create output_2.make_empty
 			create matcher.make (agent start_of_line)
 
-			across Text.lines_32 as list loop
-				line := list.item
+			across Text.lines_32 as line_32 loop
+				line := line_32
 				output.wipe_out; output_2.wipe_out
 				character_set := line.substring (1, 2)
 				across line as uc loop
@@ -431,22 +429,22 @@ feature -- Test
 		note
 			testing: "covers/{EL_XPATH_PARSER}.parse"
 		local
-			parser: EL_XPATH_PARSER; steps: LIST [STRING]; parsed_step: EL_PARSED_XPATH_STEP
+			parser: EL_XPATH_PARSER; steps_list: LIST [STRING]; parsed_step: EL_PARSED_XPATH_STEP
 			index_of_at, index_of_equal: INTEGER
 		do
 			create parser.make
 			across Xdoc.Xpaths.split ('%N') as xpath loop
-				steps := xpath.item.split ('/')
-				parser.set_source_text (xpath.item)
+				steps_list := xpath.split ('/')
+				parser.set_source_text (xpath)
 				parser.parse
-				across steps as step loop
-					parsed_step := parser.step_list.i_th (step.cursor_index)
-					assert ("parser OK", parsed_step.step ~ step.item)
-					index_of_at := step.item.index_of ('@', 1)
+				across steps_list as step loop
+					parsed_step := parser.step_list.i_th (@ step.cursor_index)
+					assert ("parser OK", parsed_step.step ~ step)
+					index_of_at := step.index_of ('@', 1)
 					if index_of_at > 0 then
-						index_of_equal := step.item.index_of ('=', 1)
+						index_of_equal := step.index_of ('=', 1)
 						assert ("parser OK",
-							parsed_step.selecting_attribute_name ~ step.item.substring (index_of_at, index_of_equal - 1)
+							parsed_step.selecting_attribute_name ~ step.substring (index_of_at, index_of_equal - 1)
 						)
 					end
 				end
@@ -498,9 +496,9 @@ feature {NONE} -- Implementation
 			if attached array_pattern (agent on_numeric (?, ?, csv_list)) as pattern then
 				pattern.parse (source_text)
 				if pattern.is_matched then
-					across csv_list.split_list (',') as list loop
-						if list.item.is_double then
-							number_list.extend (list.item.to_double)
+					across csv_list.split_list (',') as value loop
+						if value.is_double then
+							number_list.extend (value.to_double)
 						end
 					end
 					assert ("parsed Eiffel numeric array OK", number_list ~ actual_number_list)

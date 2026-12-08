@@ -109,7 +109,7 @@ feature {NONE} -- XPath match event handlers
 
 			log.put_line ("VALUE FIELDS:")
 			across data_value_field_set as value loop
-				log.put_line (value.item)
+				log.put_line (value)
 			end
 			log.exit
 		end

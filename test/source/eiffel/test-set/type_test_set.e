@@ -67,34 +67,32 @@ feature -- Tests
 				assert ("valid abstract type", l_type = {REFLECTOR_CONSTANTS}.Pointer_type)
 			end
 
-			across << "INTEGER", "NATURAL", "REAL" >> as type loop
-				if attached type.item as root then
-					create type_name.make_from_string (root)
-					from bit_width := 8 until bit_width > 64 loop
-						type_name.keep_head (root.count)
-						if type.is_last implies bit_width >= 32 then
-							across << "", "_REF" >> as suffix loop
-								if suffix.is_first then
-									type_name.append_character ('_')
-									type_name.append_integer (bit_width)
-								end
-								type_name.append (suffix.item)
-								last_abstract_type := Eiffel.abstract_type_of_type_plus (type_id)
-								if type_name ~ integer_ref_name then
-									do_nothing
-								end
-								type_id := Eiffel.dynamic_type_from_string (type_name.twin) -- must be twinned for search to work
-								lio.put_integer_field (type_name, type_id)
-								if suffix.is_last then
-									lio.put_new_line
-									assert ("same abstract type", last_abstract_type = Eiffel.abstract_type_of_type_plus (type_id))
-								else
-									lio.put_spaces (1)
-								end
+			across << "INTEGER", "NATURAL", "REAL" >> as root loop
+				create type_name.make_from_string (root)
+				from bit_width := 8 until bit_width > 64 loop
+					type_name.keep_head (root.count)
+					if @ root.is_last implies bit_width >= 32 then
+						across << "", "_REF" >> as suffix loop
+							if @ suffix.is_first then
+								type_name.append_character ('_')
+								type_name.append_integer (bit_width)
+							end
+							type_name.append (suffix)
+							last_abstract_type := Eiffel.abstract_type_of_type_plus (type_id)
+							if type_name ~ integer_ref_name then
+								do_nothing
+							end
+							type_id := Eiffel.dynamic_type_from_string (type_name.twin) -- must be twinned for search to work
+							lio.put_integer_field (type_name, type_id)
+							if @ suffix.is_last then
+								lio.put_new_line
+								assert ("same abstract type", last_abstract_type = Eiffel.abstract_type_of_type_plus (type_id))
+							else
+								lio.put_spaces (1)
 							end
 						end
-						bit_width := bit_width * 2
 					end
+					bit_width := bit_width * 2
 				end
 			end
 		end

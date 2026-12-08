@@ -15,7 +15,7 @@ class
 inherit
 	EL_EIF_OBJ_BUILDER_CONTEXT
 		redefine
-			make_default, building_action_table
+			make_default
 		end
 
 	EVC_EIFFEL_CONTEXT

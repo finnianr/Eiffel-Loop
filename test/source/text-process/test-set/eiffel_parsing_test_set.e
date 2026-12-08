@@ -72,10 +72,10 @@ feature -- Tests
 			create xdoc.make_from_file (html_path)
 
 			across Emphasis_counts as count loop
-				xpath := Xpath_count_template #$ [count.key]
+				xpath := Xpath_count_template #$ [@ count.key]
 				lio.put_labeled_string ("check xpath", xpath)
 				lio.put_new_line
-				assert ("same count " + count.key, xdoc.query (xpath).as_integer = count.item)
+				assert ("same count " + @ count.key, xdoc.query (xpath).as_integer = count)
 			end
 		end
 
@@ -97,8 +97,8 @@ feature -- Tests
 			if attached eif.class_parameter_list (type.name) as parameter_list then
 				if parameter_list.count = 2 then
 					across parameter_list as list loop
-						if attached type.name.substring (list.item_lower, list.item_upper) as parameter then
-							inspect list.cursor_index
+						if attached type.name.substring (@ list.item_lower, @ list.item_upper) as parameter then
+							inspect @ list.cursor_index
 								when 1 then
 									assert_same_string (Void, parameter, parameter_1.name)
 								when 2 then

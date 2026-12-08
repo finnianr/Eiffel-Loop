@@ -17,7 +17,7 @@ inherit
 		rename
 			make_default as make
 		redefine
-			make, building_action_table, getter_function_table, PI_building_action_table,
+			make, PI_building_action_table,
 			on_context_exit
 		end
 

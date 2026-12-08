@@ -70,7 +70,7 @@ feature -- Tests
 			]"
 		do
 			across factory_types as type loop
-				build (type.item)
+				build (type)
 			end
 		end
 
@@ -86,7 +86,7 @@ feature -- Tests
 		-- 10 Feb 2020
 		do
 			across factory_types as type loop
-				smart_build (type.item)
+				smart_build (type)
 			end
 		end
 
