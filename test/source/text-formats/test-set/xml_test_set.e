@@ -41,11 +41,11 @@ feature -- Tests
 			testing: "covers/{XML_ROUTINES_IMP}.is_namespace_aware_file"
 		do
 			across file_name_list as path loop
-				if XML.is_namespace_aware_file (path.item) then
+				if XML.is_namespace_aware_file (path) then
 				-- uuid.ecf is namespace aware
-					assert ("is namespace aware", path.cursor_index <= 2)
+					assert ("is namespace aware", @ path.cursor_index <= 2)
 				else
-					assert ("not namespace aware", path.cursor_index > 2)
+					assert ("not namespace aware", @ path.cursor_index > 2)
 				end
 			end
 		end

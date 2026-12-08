@@ -42,8 +42,7 @@ feature -- Tests
 			testing: "covers/{EL_MEMBER_SET}.same_keys, covers/{EL_FILE_SYNC_MANAGER}.update"
 		local
 			manager: EL_FILE_SYNC_MANAGER; medium: EL_LOCAL_FILE_SYNC_MEDIUM
-			destination_list: ARRAY [LIST [FILE_PATH]]
-			current_set: EL_MEMBER_SET [EL_FILE_SYNC_ITEM]
+			destination_list: ARRAY [LIST [FILE_PATH]]; current_set: EL_MEMBER_SET [EL_FILE_SYNC_ITEM]
 			sync_item: EL_FILE_SYNC_ITEM
 		do
 			create destination_list.make_filled (create {EL_FILE_PATH_LIST}.make_empty, 1, 4)
@@ -54,7 +53,7 @@ feature -- Tests
 			lio.put_new_line
 			create current_set.make_equal (7)
 			across File_system.files_with_extension (Workarea_help_pages_dir, Text_extension, True) as path loop
-				create sync_item.make (Workarea_help_pages_dir, Ftp_name, path.item, 0)
+				create sync_item.make (Workarea_help_pages_dir, Ftp_name, path, 0)
 				current_set.put (sync_item)
 			end
 			create manager.make (current_set)
@@ -65,9 +64,9 @@ feature -- Tests
 
 			lio.put_labeled_string ("Test", "remove items in docs directory")
 			lio.put_new_line
-			across manager.current_list as list loop
-				if list.item.file_path.has_step (Docs) then
-					current_set.prune (list.item)
+			across manager.current_list as file_sync_item loop
+				if file_sync_item.file_path.has_step (Docs) then
+					current_set.prune (file_sync_item)
 				end
 			end
 

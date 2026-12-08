@@ -46,12 +46,12 @@ feature -- Test
 			digest_list := "YvcHxIoCKePgovBuYV9ZXA==, m0SUKsBFjlLwYfF5ei5Ryg=="
 
 			across << n.zero, Service_port.https >> as port loop
-				ip_table.set_related_port (port.item)
-				across ip_list as list loop
-					ip_table.put (IP_address.to_number (list.item))
+				ip_table.set_related_port (port)
+				across ip_list as address loop
+					ip_table.put (IP_address.to_number (address))
 				end
 				ip_table.serialize_all
-				assert_same_digest (Plain_text, ip_table.output_path, digest_list [port.cursor_index])
+				assert_same_digest (Plain_text, ip_table.output_path, digest_list [@ port.cursor_index])
 			end
 		end
 
@@ -83,7 +83,7 @@ feature -- Test
 				across << 3, 50 >> as n loop
 					filter.set_maximum_uri_digits (n.item)
 					max_digits_exceeded := filter.is_hacker_probe ("87543bde9176626b120898f9141058")
-					if n.is_first then
+					if @ n.is_first then
 						assert ("max digits exceeded", max_digits_exceeded)
 					else
 						assert ("not max digits exceeded", not max_digits_exceeded)
@@ -111,18 +111,16 @@ feature -- Test
 	test_is_whitelisted
 		-- SECURITY_TEST_SET.test_is_whitelisted
 		local
-			filter: EL_URI_FILTER_TABLE
+			filter: EL_URI_FILTER_TABLE; uri, pki_validation: STRING
 		do
 			create filter.make
-			if attached (".well-known/pki-validation/") as pki_validation then
-				filter.put_whitelist (pki_validation + "*")
-				assert ("whitelisted URI", filter.is_whitelisted (pki_validation + "87543bde9176626.txt"))
-			end
+			pki_validation :=  ".well-known/pki-validation/"
+			filter.put_whitelist (pki_validation + "*")
+			assert ("whitelisted URI", filter.is_whitelisted (pki_validation + "87543bde9176626.txt"))
 
-			if attached ("bot/permitted") as uri then
-				filter.put_whitelist (uri)
-				assert ("whitelisted", filter.is_whitelisted (uri))
-			end
+			uri := "bot/permitted"
+			filter.put_whitelist (uri)
+			assert ("whitelisted", filter.is_whitelisted (uri))
 		end
 
 	test_recent_log_entries
@@ -139,29 +137,27 @@ feature -- Test
 				"218.92.0.136, 159.203.183.63, 218.92.0.246" -- auth.log
 			>>
 			create ip_set.make_equal (3)
-			across log_entries as list loop
-				if attached list.item as entries then
-					create ip_expected_set.make_from (expected_ip_addresses [list.cursor_index], True)
-					log_path := entries.log_path
-					lio.put_path_field ("Testing", log_path)
-					lio.put_new_line
-					ip_set.wipe_out
-					create log_file.make_with_name (Work_area_dir #+ log_path.base)
-					across new_file_list (log_path.base_name + ".*") as path loop
+			across log_entries as entries loop
+				create ip_expected_set.make_from (expected_ip_addresses [@ entries.cursor_index], True)
+				log_path := entries.log_path
+				lio.put_path_field ("Testing", log_path)
+				lio.put_new_line
+				ip_set.wipe_out
+				create log_file.make_with_name (Work_area_dir #+ log_path.base)
+				across new_file_list (log_path.base_name + ".*") as path loop
 
-						lio.put_path_field ("Copying", path.item)
-						lio.put_new_line
-						if attached Command.new_copy_file (path.item, log_path) as cmd then
-							cmd.execute
-						end
-						entries.update_intruder_list
-						across entries.intruder_list as address loop
-							ip_set.put (Ip_address.to_string (address.item))
-						end
-					end
-					assert ("IP list OK", ip_expected_set ~ ip_set)
+					lio.put_path_field ("Copying", path)
 					lio.put_new_line
+					if attached Command.new_copy_file (path, log_path) as cmd then
+						cmd.execute
+					end
+					entries.update_intruder_list
+					across entries.intruder_list as address loop
+						ip_set.put (Ip_address.to_string (address.item))
+					end
 				end
+				assert ("IP list OK", ip_expected_set ~ ip_set)
+				lio.put_new_line
 			end
 			if attached Ip_address.to_number ("95.45.149.152") as ssh_user_ip then
 				assert ("auth.log has 1 white listed", auth_log_entries.white_listed_set.has (ssh_user_ip))
@@ -177,14 +173,14 @@ feature -- Test
 			if attached new_file_list ("*.rules").first_path as rules_path then
 				create rules.make (rules_path)
 				across << "updated.rules", "limited.rules" >> as name loop
-					if name.is_last then
+					if @ name.is_last then
 						rules.denied_access_table.limit_entries (2)
 					end
 					rules.denied_access_table.display_summary (lio, "RULE SUMMARY")
 					lio.put_new_line
-					rules.set_path (work_area_data_dir + name.item)
+					rules.set_path (work_area_data_dir + name)
 					rules.store
-					assert_same_digest (Plain_text, rules.path, digest_list [name.cursor_index])
+					assert_same_digest (Plain_text, rules.path, digest_list [@ name.cursor_index])
 				end
 			end
 		end

@@ -107,10 +107,10 @@ feature -- Tests
 		do
 			write_config ("small.myching.co", Empty_string_8, new_folder_lines ("Purchase"))
 			create command.make_from_file (Config_path)
-			across << "en", "de" >> as lang loop
-				create email_list.make (command.mail_dir.joined_file_tuple (["Purchase.sbd", lang.item]))
+			across << "en", "de" >> as lang_code loop
+				create email_list.make (command.mail_dir.joined_file_tuple (["Purchase.sbd", lang_code]))
 				assert ("count OK", email_list.count = 1)
-				inspect lang.cursor_index
+				inspect @ lang_code.cursor_index
 					when 1 then -- charset=ISO-8859-15
 						euro_fragment := {STRING_32} "6 months: €3.00"
 
@@ -139,8 +139,7 @@ feature -- Tests
 	test_www_exporter
 		-- THUNDERBIRD_EXPORT_TEST_SET.test_www_exporter
 		local
-			command: TB_WWW_XHTML_CONTENT_EXPORTER; path: FILE_PATH
-			file_set, dir_set: EL_HASH_SET [ZSTRING]
+			command: TB_WWW_XHTML_CONTENT_EXPORTER; file_set, dir_set: EL_HASH_SET [ZSTRING]
 		do
 			write_config ("pop.eiffel-loop.com", Empty_string_8, Empty_lines)
 			create command.make_from_file (Config_path)
@@ -148,11 +147,10 @@ feature -- Tests
 
 			create file_set.make_equal (Www_manifest.count)
 			across Www_manifest as line loop
-				file_set.put (line.item)
+				file_set.put (line)
 			end
 			create dir_set.make_equal_array (<< "Home", "Libraries", "Tools" >>)
-			across OS.file_list (work_area_data_dir #+ "export", "*.body") as list loop
-				path := list.item
+			across OS.file_list (work_area_data_dir #+ "export", "*.body") as path loop
 				assert ("in directory set", dir_set.has (path.parent.base))
 				assert ("in file set", file_set.has (path.base_name))
 				assert_valid_h2_file (new_xdoc (path), path)
@@ -168,8 +166,8 @@ feature -- Tests
 			create command.make_from_file (config_path)
 			command.execute
 			-- check parseable as XML document
-			across About_myching_manifest as list loop
-				xhtml_path := Export_dir + list.item
+			across About_myching_manifest as string_8_path loop
+				xhtml_path := Export_dir + string_8_path
 				assert_32 (xhtml_path.base + " exists", xhtml_path.exists)
 				create xdoc.make_from_file (xhtml_path)
 
@@ -192,8 +190,8 @@ feature -- Tests
 			command.execute
 
 			-- check parseable as XML document
-			across Pop_myching_co_manifest as list loop
-				body_path := Export_dir + list.item
+			across Pop_myching_co_manifest as string_32_path loop
+				body_path := Export_dir + string_32_path
 				modification_table.put (body_path.modification_time, body_path)
 				assert_32 (body_path.base + " exists", body_path.exists)
 				name := body_path.base_name
@@ -217,10 +215,10 @@ feature -- Tests
 			if attached OS.file_list (Export_dir, "*.body") as file_list then
 				assert ("manifest complete", file_list.count = Pop_myching_co_manifest.count)
 				across file_list as path loop
-					if modification_table.has_key (path.item) then
-						assert ("unchanged after 2nd execution", path.item.modification_time = modification_table.found_item)
+					if modification_table.has_key (path) then
+						assert ("unchanged after 2nd execution", path.modification_time = modification_table.found_item)
 					else
-						failed (path.item.base + " present")
+						failed (path.base + " present")
 					end
 				end
 			end
@@ -250,7 +248,7 @@ feature {NONE} -- Implementation
 
 			product_tour_dir := work_area_data_dir #+ "export/en/Product Tour"
 			across << "Home", "Home Page" >> as name loop
-				output_path := product_tour_dir + name.item
+				output_path := product_tour_dir + name
 				output_path.add_extension ("body")
 				if output_path.base.has_substring ("Page") then
 					assert ("file exists", output_path.exists)

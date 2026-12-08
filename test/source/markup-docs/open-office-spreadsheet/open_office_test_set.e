@@ -59,7 +59,7 @@ feature -- Tests
 			file_path := Data_dir.xml + "Jobs-spreadsheet.fods"
 			create xdoc.make_from_file (file_path)
 			across Namespace_list.split ('%N') as name loop
-				assert ("has namespace " + name.item, xdoc.namespace_table.has (name.item))
+				assert ("has namespace " + name, xdoc.namespace_table.has (name))
 			end
 			do_test ("print_spreadsheet", 1037109490, agent print_spreadsheet, [xdoc, file_path.base_name])
 		end
@@ -72,14 +72,14 @@ feature {NONE} -- Implementation
 		do
 			create spread_sheet.make_with_xdoc (xdoc, name, "")
 			across spread_sheet as table loop
-				across table.item as row loop
+				across table as row loop
 					lio.put_field_list (100, <<
-						["Row", row.cursor_index],
-						["Type", row.item.cell ("Type").text],
-						["Title", row.item.cell ("Title").text]
+						["Row", @ row.cursor_index],
+						["Type", row.cell ("Type").text],
+						["Title", row.cell ("Title").text]
 					>>)
 					lio.put_new_line
-					if attached row.item.cell (Description).text as text then
+					if attached row.cell (Description).text as text then
 						lio.put_integer_field ("Word count", s.word_count (text, False))
 						lio.put_new_line
 					end

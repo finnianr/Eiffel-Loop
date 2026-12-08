@@ -73,9 +73,9 @@ feature {NONE} -- Implementation
 			lio.put_line ("Connecting")
 			socket.connect
 			across << "greeting", "number 1", "number 2" >> as cmd loop
-				lio.put_labeled_string ("Command", cmd.item)
+				lio.put_labeled_string ("Command", cmd)
 				lio.put_new_line
-				socket.put_line (cmd.item)
+				socket.put_line (cmd)
 				socket.read_line
 				lio.put_labeled_string ("Response", socket.last_string (False))
 				lio.put_new_line

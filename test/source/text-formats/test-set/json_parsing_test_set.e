@@ -68,11 +68,9 @@ feature -- Tests
 			checksum_1 := crc.checksum
 
 			crc.reset
-			across list as l loop
-				if attached l.item as pair then
-					crc.add_string (pair.name)
-					crc.add_string (pair.value)
-				end
+			across list.pairs as pair loop
+				crc.add_string (pair.name)
+				crc.add_string (pair.value)
 			end
 			assert ("same checksums", checksum_1 = crc.checksum)
 		end
@@ -115,7 +113,7 @@ feature -- Tests
 		do
 			url := ["http://", "/lofting/bx101010.html"]
 			across << JSON_archived_snapshots.as_canonically_spaced, JSON_archived_snapshots >> as json loop
-				create snapshots_list.make (json.item.to_latin_1)
+				create snapshots_list.make (json.to_latin_1)
 				count := 0
 				if attached snapshots_list as list then
 					from list.start until list.after loop

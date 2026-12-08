@@ -66,11 +66,11 @@ feature {NONE} -- Implementation
 			parser.parse (csv.comma_separated_names (job))
 			create list.make_comma_split (csv.comma_separated_values (job))
 			across list as value loop
-				if value.item.count > 140 then
-					lio.put_curtailed_string_field ("LONG", value.item, 140)
+				if value.count > 140 then
+					lio.put_curtailed_string_field ("LONG", value, 140)
 					lio.put_new_line
 				else
-					lio.put_line (value.item)
+					lio.put_line (value)
 				end
 			end
 			parser.parse (csv.comma_separated_values (job))

@@ -92,6 +92,14 @@
 				</file_rule>
 			</cluster>
 		</cluster>
+		<cluster name = "app_manage" location = "source/app-manage" recursive = "true">
+			<description>
+app-manage.ecf
+
+Tests for Eiffel application and sub-application management and implementation.
+See class ${EL_MULTI_APPLICATION_ROOT} and ${EL_APPLICATION}
+			</description>
+		</cluster>
 		<cluster name = "app_root" location = "source/root" recursive = "true">
 			<file_rule>
 				<exclude>/imp_mswin$</exclude>
@@ -178,6 +186,13 @@ Test [./library/Eco-DB.html Eco-DB (Eiffel CHAIN Orientated Database)] library.
 Test application: ${ECO_DB_AUTOTEST_APP}
 			</description>
 		</cluster>
+		<cluster name = "encryption" location = "source/encryption" recursive = "true">
+			<description>
+encryption.ecf
+
+See class ${ENCRYPTION_AUTOTEST_APP}
+			</description>
+		</cluster>
 		<cluster name = "eros" location = "source/eros" recursive = "true">
 			<description>
 eros.ecf
@@ -193,11 +208,80 @@ Test [./library/eros.html Eiffel Remote Object Server (EROS)] protocol library.
 * ${FOURIER_MATH_SERVER_TEST_APP}
 			</description>
 		</cluster>
+		<cluster name = "evolicity" location = "source/evolicity" recursive = "true">
+			<description>
+evolicity.ecf
+
+Test of Evolicity text substitution engine.
+See class ${EVOLICITY_TEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "file_processing" location = "source/file-processing" recursive = "true">
+			<description>
+file-processing.ecf
+
+Test [./library/file-processing.html File and Directory Processing)] library.
+
+See class ${FILE_PROCESSING_AUTOTEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "http_client" location = "source/http-client" recursive = "true">
+			<description>
+http-client.ecf
+
+See class ${HTTP_CLIENT_AUTOTEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "markup_docs" location = "source/markup-docs" recursive = "true">
+			<description>
+markup-docs.ecf
+
+* Test subject line decoding for Thunderbird Email Export with ${THUNDERBIRD_TEST_APP}
+* Regression test reading of Open Office Spreadsheet with ${OPEN_OFFICE_TEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "network" location = "source/network" recursive = "true">
+			<description>
+network.ecf
+
+Test network library classes
+
+* ${TEST_SIMPLE_CLIENT}
+* ${SIMPLE_SERVER_TEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "os_command" location = "source/os-command" recursive = "true">
+			<file_rule>
+				<exclude>/imp_mswin$</exclude>
+				<condition>
+					<platform value = "unix"/>
+				</condition>
+			</file_rule>
+			<file_rule>
+				<exclude>/imp_unix$</exclude>
+				<condition>
+					<platform value = "windows"/>
+				</condition>
+			</file_rule>
+			<description>
+os-command.ecf
+
+* Test OS command interface library. See class ${OS_COMMAND_AUTOTEST_APP}
+* Test set for classes that manage and read file system content. See class ${FILE_AND_DIRECTORY_TEST_SET}
+			</description>
+		</cluster>
 		<cluster name = "pyxis_scan" location = "source/pyxis-scan" recursive = "true">
 			<description>
 pyxis-scan.ecf
 
 Test application class: ${PYXIS_SCAN_AUTOTEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "text_formats" location = "source/text-formats" recursive = "true">
+			<description>
+text-formats.ecf
+
+See class ${TEXT_FORMATS_AUTOTEST_APP}
 			</description>
 		</cluster>
 		<cluster name = "text_process" location = "source/text-process" recursive = "true">

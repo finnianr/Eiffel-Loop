@@ -113,13 +113,11 @@ feature -- Tests
 			md5.enable_utf_8_mode
 			utf_digest := Digest.md5 (Price_string_utf_8).to_base_64_string
 			price_array := << Price_string, Price_string.to_string_32, Price_string.to_immutable_32 >>
-			across price_array as array loop
-				if attached array.item as price then
-					md5.reset
-					md5.sink_string_32 (price)
-					create l_digest.make_final (md5)
-					assert_same_string ("same UTF-8 digest", l_digest.to_base_64_string, utf_digest)
-				end
+			across price_array as price loop
+				md5.reset
+				md5.sink_string_32 (price)
+				create l_digest.make_final (md5)
+				assert_same_string ("same UTF-8 digest", l_digest.to_base_64_string, utf_digest)
 			end
 		end
 

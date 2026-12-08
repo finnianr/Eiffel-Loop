@@ -99,8 +99,8 @@ feature -- Tests
 			context.put_any ("is_feline", agent is_feline)
 			context.put_any ("is_true", is_true)
 			animal_list := << cat_str, dog_str, pig_str >>
-			across animal_list as list loop
-				context.put_any (list.item.to_string_8, list.item)
+			across animal_list as animal loop
+				context.put_any (animal.to_string_8, animal)
 			end
 
 			across 1 |..| 2 as n loop
@@ -137,8 +137,8 @@ feature -- Tests
 					assert ("same number of tests", lines_array.count = boolean_array.count)
 					if attached If_then_manifest.split ('%N') as line then
 						across lines_array as array loop
-							i := array.cursor_index
-							assert (line [i], array.item = boolean_array [i])
+							i := @ array.cursor_index
+							assert (line [i], array = boolean_array [i])
 						end
 					end
 				end
@@ -153,8 +153,8 @@ feature -- Tests
 			create check_sum_table.make_assignments (<<
 				[checksum (3638825393), "foreach.evol"], [checksum (2516937336), "across.evol"]
 			>>)
-			across check_sum_table as table loop
-				do_test ("display_merged", table.key, agent display_merged, [table.item, new_container_context])
+			across check_sum_table as check_sum loop
+				do_test ("display_merged", @ check_sum.key, agent display_merged, [check_sum, new_container_context])
 			end
 		end
 
@@ -189,7 +189,7 @@ feature {NONE} -- Events
 		-- Generate "evol/if_then.evol" template file
 			if attached open (work_area_data_dir + If_then_evol, Write) as template then
 				across If_then_manifest.split ('%N') as line loop
-					template.put_line (line.item)
+					template.put_line (line)
 					template.put_lines (True_else_false.split ('%N'))
 					template.put_new_line
 				end
@@ -303,7 +303,7 @@ feature {NONE} -- Implementation
 					Evolicity_templates.merge_to_file (template_path, job_info, html_file)
 					create line_source.make_utf_8 (output_path)
 					across line_source as line loop
-						lio.put_line (line.shared_item)
+						lio.put_line (@ line.shared_item)
 					end
 				end
 			end

@@ -67,16 +67,14 @@ feature -- Tests
 			variation_list := command_array_list ("flag", "True")
 			variation_list.put_front (<< "-flag" >>)
 
-			across variation_list as list loop
+			across variation_list as argument_array loop
 				l_flag.set_item (False)
-				if attached list.item as argument_array then
-					make_routine := agent make_boolean (False, l_flag)
+				make_routine := agent make_boolean (False, l_flag)
 
-					if attached new_argument (make_routine, "flag", argument_array) as argument then
-						argument.try_put_argument
-						make_routine.apply
-						assert ("is true", l_flag.item)
-					end
+				if attached new_argument (make_routine, "flag", argument_array) as argument then
+					argument.try_put_argument
+					make_routine.apply
+					assert ("is true", l_flag.item)
 				end
 			end
 		end
@@ -91,15 +89,13 @@ feature -- Tests
 		local
 			make_routine: PROCEDURE; bioinfo: BIOINFORMATIC_COMMANDS
 		do
-			across command_array_list ("xml_path", (Data_dir.vtd_xml + "bioinfo.xml").to_string) as list loop
-				if attached list.item as argument_array then
-					create bioinfo.make
-					make_routine := agent make_buildable (bioinfo)
-					if attached new_argument (make_routine, "xml_path", argument_array) as argument then
-						argument.try_put_argument
-					end
-					assert ("6 commands", bioinfo.commands.count = 6)
+			across command_array_list ("xml_path", (Data_dir.vtd_xml + "bioinfo.xml").to_string) as argument_array loop
+				create bioinfo.make
+				make_routine := agent make_buildable (bioinfo)
+				if attached new_argument (make_routine, "xml_path", argument_array) as argument then
+					argument.try_put_argument
 				end
+				assert ("6 commands", bioinfo.commands.count = 6)
 			end
 		end
 
@@ -116,16 +112,14 @@ feature -- Tests
 		do
 			create l_integer
 
-			across command_array_list ("integer", "10") as list loop
+			across command_array_list ("integer", "10") as argument_array loop
 				l_integer.set_item (0)
-				if attached list.item as argument_array then
-					make_routine := agent make_integer (0, l_integer)
+				make_routine := agent make_integer (0, l_integer)
 
-					if attached new_argument (make_routine, "integer", argument_array) as argument then
-						argument.try_put_argument
-						make_routine.apply
-						assert ("equal", l_integer.item = 10)
-					end
+				if attached new_argument (make_routine, "integer", argument_array) as argument then
+					argument.try_put_argument
+					make_routine.apply
+					assert ("equal", l_integer.item = 10)
 				end
 			end
 		end
@@ -143,15 +137,13 @@ feature -- Tests
 		do
 			create encoding.make_default
 
-			across command_array_list ("encoding", "ISO-8859-1") as list loop
+			across command_array_list ("encoding", "ISO-8859-1") as argument_array loop
 				encoding.set_utf (8)
-				if attached list.item as argument_array then
-					make_routine := agent make_encoding (encoding)
+				make_routine := agent make_encoding (encoding)
 
-					if attached new_argument (make_routine, "encoding", argument_array) as argument then
-						argument.try_put_argument
-						assert ("is Latin-1", encoding.code = {EL_ENCODING_TYPE}.Latin_1 )
-					end
+				if attached new_argument (make_routine, "encoding", argument_array) as argument then
+					argument.try_put_argument
+					assert ("is Latin-1", encoding.code = {EL_ENCODING_TYPE}.Latin_1 )
 				end
 			end
 		end
@@ -168,16 +160,14 @@ feature -- Tests
 			make_routine: PROCEDURE; file_path_out: FILE_PATH
 		do
 			create file_path_out
-			across command_array_list ("file", "$EIFFEL_LOOP/test/data/txt/file.txt") as list loop
-				if attached list.item as argument_array then
-					make_routine := agent make_path (create {FILE_PATH}, file_path_out)
+			across command_array_list ("file", "$EIFFEL_LOOP/test/data/txt/file.txt") as argument_array loop
+				make_routine := agent make_path (create {FILE_PATH}, file_path_out)
 
-					if attached new_argument (make_routine, "file", argument_array) as argument then
-						argument.try_put_argument
-						make_routine.apply
-						assert ("exists", file_path_out.exists)
-						assert ("same base name", file_path_out.same_base ("file.txt"))
-					end
+				if attached new_argument (make_routine, "file", argument_array) as argument then
+					argument.try_put_argument
+					make_routine.apply
+					assert ("exists", file_path_out.exists)
+					assert ("same base name", file_path_out.same_base ("file.txt"))
 				end
 			end
 		end
@@ -202,14 +192,12 @@ feature -- Tests
 			variation_list.finish
 			variation_list.replace (<< variation_list.last [1], currency_list [1], currency_list [2] >>)
 
-			across variation_list as list loop
-				if attached list.item as argument_array then
-					make_operand.wipe_out
-					make_routine := agent make_string_list (make_operand)
-					if attached new_argument (make_routine, "currencies", argument_array) as argument then
-						argument.try_put_argument
-						assert ("same list", currency_list ~ make_operand)
-					end
+			across variation_list as argument_array loop
+				make_operand.wipe_out
+				make_routine := agent make_string_list (make_operand)
+				if attached new_argument (make_routine, "currencies", argument_array) as argument then
+					argument.try_put_argument
+					assert ("same list", currency_list ~ make_operand)
 				end
 			end
 		end
@@ -230,16 +218,14 @@ feature -- Tests
 				 << "-a=1", "-b=2" >>,
 				 << "-a", "1", "-b" , "2" >>
 			>>)
-			across variation_list as list loop
+			across variation_list as argument_array loop
 				table ["a"] := 0; table ["b"] := 0
-				if attached list.item as argument_array then
-					make_routine := agent make_string_table (table)
-					if attached new_argument (make_routine, "any", argument_array) as argument then
-						argument.try_put_argument
-					end
-					across << "a", "b" >> as key loop
-						assert ("same value", table [key.item] = key.cursor_index)
-					end
+				make_routine := agent make_string_table (table)
+				if attached new_argument (make_routine, "any", argument_array) as argument then
+					argument.try_put_argument
+				end
+				across << "a", "b" >> as key loop
+					assert ("same value", table [key] = @ key.cursor_index)
 				end
 			end
 		end

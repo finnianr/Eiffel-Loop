@@ -21,13 +21,13 @@ inherit
 	-- AUTOTEST_APP,
 
 	-- Test network.ecf (Do first to give time for socket address to be released for EROS_AUTOTEST_APP)
-	-- NETWORK_AUTOTEST_APP,
+		NETWORK_AUTOTEST_APP,
 
 	-- Test amazon-instant-access.ecf
 	-- AMAZON_INSTANT_ACCESS_AUTOTEST_APP,
 
 	-- Test app-manage.ecf
-	--	APP_MANAGE_AUTOTEST_APP,
+		APP_MANAGE_AUTOTEST_APP,
 
 	-- Test base.ecf
 		BASE_AUTOTEST_APP,
@@ -48,17 +48,17 @@ inherit
 		EIFFEL_AUTOTEST_APP,
 
 	-- Test encryption.ecf
-	-- ENCRYPTION_AUTOTEST_APP,
+		ENCRYPTION_AUTOTEST_APP,
 
 	-- Test evolicity.ecf
-	-- EVOLICITY_AUTOTEST_APP,
+		EVOLICITY_AUTOTEST_APP,
 
 	-- Test eros.ecf
 	-- BEXT_CLIENT_TEST_APP, BEXT_SERVER_TEST_APP,
 	-- FOURIER_MATH_CLIENT_TEST_APP, FOURIER_MATH_SERVER_TEST_APP,
 
 	--	Test file-processing.ecf
-	-- FILE_PROCESSING_AUTOTEST_APP,
+		FILE_PROCESSING_AUTOTEST_APP,
 
 	-- Test i18n.ecf
 	-- I18N_AUTOTEST_APP,
@@ -67,10 +67,10 @@ inherit
 	-- IMAGE_UTILS_AUTOTEST_APP,
 
 	-- Test markup-docs.pecf
-	-- OPEN_OFFICE_AUTOTEST_APP, THUNDERBIRD_AUTOTEST_APP,
+		OPEN_OFFICE_AUTOTEST_APP, THUNDERBIRD_AUTOTEST_APP,
 
 	-- Test os-command.ecf
-	-- OS_COMMAND_AUTOTEST_APP,
+		OS_COMMAND_AUTOTEST_APP,
 
 	-- Test paypal-SBM.ecf
 	-- PAYPAL_STANDARD_BUTTON_MANAGER_AUTOTEST_APP,
@@ -85,7 +85,7 @@ inherit
 	-- SEARCH_ENGINE_AUTOTEST_APP,
 
 	-- Test text-formats.ecf
-	-- TEXT_FORMATS_AUTOTEST_APP,
+		TEXT_FORMATS_AUTOTEST_APP,
 
 	-- Test text-process.ecf
 		TEXT_PROCESS_AUTOTEST_APP,
@@ -94,7 +94,7 @@ inherit
 		VTD_XML_AUTOTEST_APP,
 
 	-- Test xml-scan.ecf
-		XML_SCAN_AUTOTEST_APP
+		XML_SCAN_AUTOTEST_APP,
 
 	-- Test eros.ecf
 	--	(Run 2nd last to give time for socket address to be released from `SIMPLE_CLIENT_SERVER_TEST_SET')
@@ -102,7 +102,7 @@ inherit
 
 	-- Test http-client.ecf
 	-- (Run last as some tests may fail due to httpbin.org test server availability)
-	-- HTTP_CLIENT_AUTOTEST_APP
+		HTTP_CLIENT_AUTOTEST_APP
 	]
 
 	EL_OS_DEPENDENT

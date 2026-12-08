@@ -66,9 +66,9 @@ feature -- Tests
 			assert_same_string (Void, unescaped, unescaped_symbols)
 
 		-- Test reverse lookup
-			across unescaped.split (':') as list loop
-				if list.cursor_index > 1 then
-					character := list.item [2]
+			across unescaped.split (':') as entity loop
+				if @ entity.cursor_index > 1 then
+					character := entity [2]
 					assert ("entity name found", escaped_symbols.has_substring (HTML.as_entity (character)))
 				end
 			end
@@ -95,12 +95,12 @@ feature {NONE} -- Implementation
 
 	escape (escaper: XML_ESCAPER [STRING_GENERAL])
 		local
-			str_32: STRING_32; xml: ZSTRING
 			root: EL_XML_DOC_CONTEXT; sg: EL_STRING_GENERAL_ROUTINES
+			str_32: STRING_32; xml: ZSTRING
 		do
-			across Text.lines_32 as string loop
-				str_32 := string.item.twin
-				inspect string.cursor_index
+			across Text.lines_32 as line loop
+				str_32 := line.twin
+				inspect @ line.cursor_index
 					when 5 then
 						sg.super_32 (str_32).replace_character ('´', '%'')
 					when 6 then

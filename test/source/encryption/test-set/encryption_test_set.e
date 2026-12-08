@@ -58,7 +58,7 @@ feature -- Tests
 			--
 		do
 			across file_list as txt_path loop
-				encrypt (txt_path.item)
+				encrypt (txt_path)
 			end
 		end
 

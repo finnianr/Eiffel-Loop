@@ -44,7 +44,7 @@ feature -- Tests
 			transformer.apply (copy_cmd)
 			assert ("Files match",
 				across OS.file_list (input_dir, "*.txt") as path all
-					(output_dir + path.item.relative_path (input_dir)).exists
+					(output_dir + path.relative_path (input_dir)).exists
 				end
 			)
 		end

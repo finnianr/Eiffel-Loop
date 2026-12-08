@@ -68,14 +68,14 @@ feature -- Tests
 			url: STRING; cached_file: EL_CACHED_HTTP_FILE
 		do
 			across << Http >> as protocol loop -- Https
-				across Document_table as table loop
-					url := protocol.item + Httpbin_url + table.key
+				across Document_table as document loop
+					url := protocol + Httpbin_url + @ document.key
 					lio.put_labeled_string ("url", url)
 					lio.put_new_line
 					create cached_file.make (url, 24)
 
-					if attached value_at_xpath (File.plain_text (cached_file.path), table.item.xpath) as value then
-						assert ("xpath matches", value.starts_with (table.item.first_words))
+					if attached value_at_xpath (File.plain_text (cached_file.path), document.xpath) as value then
+						assert ("xpath matches", value.starts_with (document.first_words))
 					end
 					lio.put_new_line
 				end
@@ -91,7 +91,7 @@ feature -- Tests
 			-- There is an issue with httpbin.org that prevents setting of 2 cookies with 1 call
 			-- so we do a loop instead
 			across new_city_location.query_string (True, False).split ('&') as nvp loop
-				url := Set_cookie_url + nvp.item
+				url := Set_cookie_url + nvp
 				lio.put_labeled_string ("url", url)
 				lio.put_new_line
 
@@ -109,11 +109,11 @@ feature -- Tests
 
 			assert ("two cookies set", cookies.count = 2)
 			across cookies as cookie loop
-				lio.put_string_field (cookie.key, cookie.item); lio.put_string_field (" JSON", json_fields.item (cookie.key))
+				lio.put_string_field (@ cookie.key, cookie); lio.put_string_field (" JSON", json_fields.item (@ cookie.key))
 				lio.put_new_line
 
-				assert ("json has cookie key", json_fields.has (cookie.key))
-				assert ("cookie equals json value", json_fields.item (cookie.key) ~ cookie.item)
+				assert ("json has cookie key", json_fields.has (@ cookie.key))
+				assert ("cookie equals json value", json_fields.item (@ cookie.key) ~ cookie)
 			end
 		end
 
@@ -122,8 +122,8 @@ feature -- Tests
 			url: STRING; headers: like web.last_headers
 		do
 			across << Http >> as protocol loop -- Https
-				across Document_table as table loop
-					url := protocol.item + Httpbin_url + table.key
+				across Document_table as document loop
+					url := protocol + Httpbin_url + @ document.key
 					lio.put_labeled_string ("url", url)
 					lio.put_new_line
 					web.open (url)
@@ -132,15 +132,15 @@ feature -- Tests
 					headers := web.last_headers
 					print_lines (web)
 					assert_valid_headers (headers)
-					if table.key ~ "xml" then
+					if @ document.key ~ "xml" then
 						assert_same_string ("mime_type", headers.mime_type, "application/xml")
 					else
 						assert_same_string ("mime_type", headers.mime_type, "text/html")
 						assert_same_string ("encoding_name", headers.encoding_name, "utf-8")
 					end
 					try_3_times (agent web.read_string_get)
-					if attached value_at_xpath (web.last_string, table.item.xpath) as value then
-						assert ("xpath matches", value.starts_with (table.item.first_words))
+					if attached value_at_xpath (web.last_string, document.xpath) as value then
+						assert ("xpath matches", value.starts_with (document.first_words))
 					end
 					assert ("valid content_length", headers.content_length = web.last_string.count)
 
@@ -162,17 +162,17 @@ feature -- Tests
 			headers: like web.last_headers; image_url: STRING
 		do
 			across << "png", "jpeg", "webp", "svg" >> as image loop
-				image_url := Image_url_stem + image.item
+				image_url := Image_url_stem + image
 				web.open (image_url)
 				try_3_times (agent web.read_string_head)
 				print_lines (web)
 
-				if attached new_image_path (image.item) as image_path then
+				if attached new_image_path (image) as image_path then
 					try_3_times (agent web.download (image_path))
 
 					headers := web.last_headers
 					assert_valid_headers (headers)
-					assert ("valid content_type", headers.mime_type.starts_with ("image/" + image.item))
+					assert ("valid content_type", headers.mime_type.starts_with ("image/" + image))
 					assert ("valid content_length", headers.content_length = File.byte_count (image_path))
 					assert ("valid encoding_name", headers.encoding_name.is_empty)
 				end
@@ -196,8 +196,8 @@ feature -- Tests
 			assert_same_string ("mime_type", headers.mime_type, "text/html")
 			assert_same_string ("encoding_name", headers.encoding_name, "UTF-8")
 			across << "X-Powered-By", "powered_by" >> as key loop
-				assert ("has powered by", headers.has_x_field (key.item))
-				assert_same_string ("X-field", headers.x_field (key.item), "PHP/7.2.34")
+				assert ("has powered by", headers.has_x_field (key))
+				assert_same_string ("X-field", headers.x_field (key), "PHP/7.2.34")
 			end
 		end
 
@@ -215,9 +215,9 @@ feature -- Tests
 			lio.put_line (query_string)
 			create table_2.make_url (query_string)
 			across table_2 as variable loop
-				table_1.search (variable.key)
+				table_1.search (@ variable.key)
 				assert ("has variable", table_1.found)
-				assert ("same value", variable.item ~ table_1.found_item)
+				assert ("same value", variable ~ table_1.found_item)
 			end
 		end
 
@@ -228,7 +228,7 @@ feature -- Tests
 		do
 			city_location := new_city_location
 			across << Http, Https >> as protocol loop
-				url := protocol.item + Html_post_url
+				url := protocol + Html_post_url
 				lio.put_labeled_string ("url", url)
 				lio.put_new_line
 				web.open (url)
@@ -238,8 +238,8 @@ feature -- Tests
 
 				json_fields := new_json_fields (web.last_string)
 				across city_location as nvp loop
-					assert ("has json value", json_fields.has (nvp.key))
-					assert ("value is equal json value", json_fields.item (nvp.key) ~ nvp.item)
+					assert ("has json value", json_fields.has (@ nvp.key))
+					assert ("value is equal json value", json_fields.item (@ nvp.key) ~ nvp)
 				end
 				assert ("url echoed", json_fields.item ("url") ~ url)
 				web.close
@@ -254,14 +254,14 @@ feature -- Tests
 			headers: like web.last_headers; image_url: STRING
 		do
 			across << "png", "jpeg", "webp", "svg" >> as image loop
-				image_url := Image_url_stem + image.item
+				image_url := Image_url_stem + image
 				web.open (image_url)
 				try_3_times (agent web.read_string_head)
 				print_lines (web)
 
 				headers := web.last_headers
 				assert_valid_headers (headers)
-				assert ("valid content_type", headers.mime_type.starts_with ("image/" + image.item))
+				assert ("valid content_type", headers.mime_type.starts_with ("image/" + image))
 
 				web.close
 			end
@@ -334,7 +334,7 @@ feature -- Tests
 			url: STRING; s: EL_STRING_8_ROUTINES; powered_by_title: STRING
 		do
 			across << "einführung.html", "einf%%C3%%BChrung.html" >> as name loop
-				url := "https://myching.software/de/manual/" + name.item
+				url := "https://myching.software/de/manual/" + name
 				Web.open (url)
 				Web.set_certificate_authority_info_default
 				Web.read_string_head
@@ -342,7 +342,7 @@ feature -- Tests
 					assert ("Response OK", header.response_code = Http_status.ok)
 					assert_same_string ("content_type", header.content_type, "text/html; charset=UTF-8")
 					across << "X-Powered-By", "powered_by" >> as key loop
-						assert_same_string (Void, header.x_field (key.item), "Eiffel-Loop Fast-CGI servlets")
+						assert_same_string (Void, header.x_field (key), "Eiffel-Loop Fast-CGI servlets")
 					end
 				end
 				Web.close
@@ -466,13 +466,13 @@ feature {NONE} -- Implementation
 			parts: LIST [STRING]
 		do
 			parts := text.split ('/')
-			Result := parts.count = 2 and then across parts.last.split ('.') as n all n.item.is_natural end
+			Result := parts.count = 2 and then across parts.last.split ('.') as n all n.is_natural end
 		end
 
 	print_lines (a_web: like web)
 		do
 			across a_web.last_string.split ('%N') as line loop
-				lio.put_line (line.item)
+				lio.put_line (line)
 			end
 			lio.put_new_line
 		end

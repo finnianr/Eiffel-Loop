@@ -47,14 +47,12 @@ feature -- Tests
 				covers/{EL_LOCKABLE_TEXT_FILE}.close
 			]"
 		local
-			l_file: EL_LOCKABLE_TEXT_FILE; file_path: FILE_PATH
-			expected_list: EL_STRING_8_LIST
+			l_file: EL_LOCKABLE_TEXT_FILE; expected_list: EL_STRING_8_LIST
 		do
 			expected_list := "greetings, hello, one 1, two 2"
 
 			across 1 |..| 2 as n loop
-				across file_list as path loop
-					file_path := path.item
+				across file_list as file_path loop
 					assert ("same lines", expected_list ~ new_lines (file_path))
 					create l_file.make_open_write (file_path)
 					l_file.try_lock

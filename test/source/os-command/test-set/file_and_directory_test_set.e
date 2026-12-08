@@ -107,19 +107,19 @@ feature -- Tests
 			]"
 		local
 			os_processor: EL_NATIVE_DIRECTORY_CONTENT_PROCESSOR
-			processor: EL_DIRECTORY_CONTENT_PROCESSOR; text_set: EL_HASH_SET [FILE_PATH]
+			content_processor: EL_DIRECTORY_CONTENT_PROCESSOR; text_set: EL_HASH_SET [FILE_PATH]
 			output_dir: DIR_PATH; relative_set: like new_file_set
 		do
 			output_dir := Workarea_help_pages_dir #+ "output"
 			relative_set := new_file_set (False)
-			create processor.make (Workarea_help_pages_dir, output_dir)
+			create content_processor.make (Workarea_help_pages_dir, output_dir)
 			create os_processor.make (Workarea_help_pages_dir, output_dir)
 
 			across << "*.txt", "bcd*", "*setup*", "*error.txt" >> as wildcard loop
-				across << processor, os_processor >> as list loop
+				across << content_processor, os_processor >> as processor loop
 					create text_set.make_equal (20)
-					list.item.do_all (agent add_to_set (? ,?, text_set), wildcard.item)
-					inspect wildcard.cursor_index
+					processor.do_all (agent add_to_set (? ,?, text_set), wildcard)
+					inspect @ wildcard.cursor_index
 						when 1 then
 							assert ("same sets", text_set ~ relative_set)
 						when 2 then
@@ -194,8 +194,8 @@ feature -- Tests
 					and then attached File_system.files (Work_area_dir #+ "Mint", True) as mirror_list
 				then
 					assert ("same file count", mint_list.count = mirror_list.count)
-					across mint_list as list loop
-						assert_same_string ("same base name", mirror_list [list.cursor_index].base, list.item.base)
+					across mint_list as file_path loop
+						assert_same_string ("same base name", mirror_list [@ file_path.cursor_index].base, file_path.base)
 					end
 				end
 			end
@@ -329,18 +329,18 @@ feature {NONE} -- Implementation
 			entries_1.compare_objects; entries_2.compare_objects
 			if False then
 				across << entries_1, entries_2 >> as entries loop
-					lio.put_integer_field ("entries", entries.cursor_index)
+					lio.put_integer_field ("entries", @ entries.cursor_index)
 					lio.put_new_line
-					across entries.item as entry loop
-						lio.put_index_labeled_string (entry.cursor_index, "entry ", entry.item.to_string)
+					across entries as entry loop
+						lio.put_index_labeled_string (@ entry.cursor_index, "entry ", entry.to_string)
 						lio.put_new_line
 					end
 				end
 				lio.put_new_line
 			end
 			assert ("same count", entries_1.count = entries_2.count)
-			assert ("all 1st in 2nd", across entries_1 as entry all entries_2.has (entry.item) end)
-			assert ("all 2nd in 1st", across entries_2 as entry all entries_1.has (entry.item) end)
+			assert ("all 1st in 2nd", across entries_1 as entry all entries_2.has (entry) end)
+			assert ("all 2nd in 1st", across entries_2 as entry all entries_1.has (entry) end)
 		end
 
 	execute_all (commands: ARRAY [EL_COMMAND])
@@ -350,7 +350,7 @@ feature {NONE} -- Implementation
 
 	execute_and_assert (find_cmd: EL_FIND_COMMAND_I; a_path_set: EL_HASH_SET [EL_PATH])
 		local
-			l_path: EL_PATH; has_member: BOOLEAN
+			has_member: BOOLEAN
 		do
 			find_cmd.execute
 			if False then
@@ -368,17 +368,16 @@ feature {NONE} -- Implementation
 				lio.put_integer_field (find_cmd.generator, find_cmd.path_list.count)
 				lio.put_new_line
 				across find_cmd.path_list as path loop
-					l_path := path.item
-					lio.put_path_field ("path_list", l_path)
+					lio.put_path_field ("path_list", path)
 					lio.put_new_line
-					assert ("set has member", a_path_set.has (l_path))
+					assert ("set has member", a_path_set.has (path))
 				end
 				lio.put_new_line
 			end
 			across find_cmd.path_list as path loop
-				has_member := a_path_set.has (path.item)
+				has_member := a_path_set.has (path)
 				if not has_member then
-					lio.put_path_field ("missing", path.item)
+					lio.put_path_field ("missing", path)
 					lio.put_new_line
 				end
 				assert ("same set members", has_member)
@@ -398,8 +397,8 @@ feature {NONE} -- Implementation
 			a_file_set.put (dir_path.plus_file (Help_pages_mint_docs_dir + Help_pages_wireless_notes_path.base))
 
 			across file_set as path loop
-				if path.item.parent.base ~ Docs then
-					mint_copy_path := dir_path.plus_dir (mint_copy_dir).joined_file_tuple ([Docs, path.item.base])
+				if path.parent.base ~ Docs then
+					mint_copy_path := dir_path.plus_dir (mint_copy_dir).joined_file_tuple ([Docs, path.base])
 					a_file_set.put (mint_copy_path)
 				end
 			end
@@ -479,20 +478,19 @@ feature {NONE} -- Implementation
 
 	test_unix_gio_virtual_file_system
 		local
-			mount_table: like new_uri_table; volume: EL_GVFS_VOLUME
 			found_volume: BOOLEAN; a_file_set: like new_file_set; file_path_string, volume_name: ZSTRING
 			volume_root_path, volume_workarea_dir, volume_workarea_copy_dir, volume_destination_dir: DIR_PATH
-			relative_file_path: FILE_PATH
+			mount_table: like new_uri_table; volume: EL_GVFS_VOLUME; relative_file_path: FILE_PATH
 		do
 			a_file_set := new_file_set (True); a_file_set.start
 			across new_uri_table as root until found_volume loop
-				lio.put_labeled_string (root.key, root.item)
+				lio.put_labeled_string (@root.key, root)
 				lio.put_new_line
-				if root.item.scheme ~ File_protocol then
-					create file_path_string.make_from_general (root.item)
+				if root.scheme ~ File_protocol then
+					create file_path_string.make_from_general (root)
 					file_path_string.remove_head (File_protocol.count + 3)
 					if a_file_set.iteration_item.to_string.starts_with (file_path_string) then
-						volume_name := root.key
+						volume_name := @ root.key
 						volume_root_path := file_path_string
 						volume_workarea_dir := Work_area_absolute_dir.relative_path (volume_root_path)
 						found_volume := True
@@ -505,7 +503,7 @@ feature {NONE} -- Implementation
 			volume_workarea_copy_dir := volume_workarea_dir #+ "copy"
 			volume.make_directory (volume_workarea_copy_dir)
 			across file_set as path loop
-				relative_file_path := path.item.relative_path (Work_area_dir)
+				relative_file_path := path.relative_path (Work_area_dir)
 				volume_destination_dir := volume_workarea_copy_dir.plus_dir (relative_file_path.parent)
 				volume.make_directory (volume_destination_dir)
 				volume.copy_file_from (

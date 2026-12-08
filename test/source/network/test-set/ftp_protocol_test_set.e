@@ -111,10 +111,10 @@ feature -- Tests
 
 					file_list.sort (True)
 					across file_list as path loop
-						create text_item.make (path.item, Work_area_dir)
+						create text_item.make (path, Work_area_dir)
 						text_item.display (lio, "Uploading")
 						ftp.upload (text_item)
-						assert ("same size", File.byte_count (path.item) = ftp.file_size (text_item.destination_file_path))
+						assert ("same size", File.byte_count (path) = ftp.file_size (text_item.destination_file_path))
 					end
 					if attached ftp.entry_list (Work_area_dir) as entry_list then
 						entry_list.sort (True)
@@ -125,7 +125,7 @@ feature -- Tests
 					assert ("no error", not ftp.has_error)
 
 					across file_list as path loop
-						ftp.delete_file (path.item)
+						ftp.delete_file (path)
 					end
 					ftp.remove_directory (Work_area_dir)
 					assert ("directory removed", not ftp.directory_exists (Work_area_dir))

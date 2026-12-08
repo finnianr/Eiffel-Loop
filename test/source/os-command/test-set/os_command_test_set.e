@@ -72,15 +72,14 @@ feature -- Tests
 		-- OS_COMMAND_TEST_SET.cpu_info
 		local
 			cpu_info: EL_CPU_INFO_COMMAND_I; info_cmd: EL_CAPTURED_OS_COMMAND
-			count: INTEGER; line: ZSTRING; field: TUPLE [model_name, processors: ZSTRING]
+			count: INTEGER; field: TUPLE [model_name, processors: ZSTRING]
 		do
 			create {EL_CPU_INFO_COMMAND_IMP} cpu_info.make
 			field := cpu_info.field
 			create info_cmd.make_with_name ("info_cmd", cpu_info.template)
 			info_cmd.execute
 
-			across info_cmd.lines as list until count = 2 loop
-				line := list.item
+			across info_cmd.lines as line until count = 2 loop
 				if line.starts_with_general (field.model_name) then
 					assert ("has model name", line.has_substring (cpu_info.model_name))
 					count := count + 1
@@ -138,8 +137,8 @@ feature -- Tests
 			if attached gnome_cmd.string_value ("display-gamma") as display_gamma then
 				assert ("valid display-gamma", display_gamma.has ('.') and then display_gamma.to_double > 0 )
 			end
-			across << "display-whitepoint", "sample-delay" >> as list loop
-				if attached list.item as key and then attached gnome_cmd.string_value (key) as str then
+			across << "display-whitepoint", "sample-delay" >> as key loop
+				if attached gnome_cmd.string_value (key) as str then
 					assert ("valid integer key", str.is_integer and then str.to_integer > 0 )
 				end
 			end
@@ -154,9 +153,9 @@ feature -- Tests
 			]"
 		do
 			across << create {DIR_PATH}, Work_area_dir #+ "one/two/three" >> as dir_path loop
-				if attached Command.new_make_directory (dir_path.item) as cmd then
+				if attached Command.new_make_directory (dir_path) as cmd then
 					cmd.execute
-					assert ("path exists", dir_path.is_last implies dir_path.item.exists)
+					assert ("path exists", @ dir_path.is_last implies dir_path.exists)
 				end
 			end
 		end
@@ -175,10 +174,10 @@ feature -- Tests
 				cmd.set_depth (1, 1)
 				cmd.set_predicate_filter (agent is_user_directory)
 				cmd.execute
-				across cmd.path_list as list loop
-					lio.put_path_field ("%S", list.item)
+				across cmd.path_list as path loop
+					lio.put_path_field ("%S", path)
 					lio.put_new_line
-					assert ("path exists", list.item.exists)
+					assert ("path exists", path.exists)
 				end
 			end
 			lio.put_new_line
@@ -186,10 +185,10 @@ feature -- Tests
 			if attached System.user_permutation_list (Directory.app_all_list) as permutation_list then
 				assert ("valid count", permutation_list.count = Directory.app_all_list.count * System.user_list.count)
 				index := Directory.Users.step_count
-				across permutation_list as list loop
-					lio.put_path_field ("%S", list.item)
+				across permutation_list as permutation loop
+					lio.put_path_field ("%S", permutation)
 					lio.put_new_line
-					steps := list.item.steps
+					steps := permutation.steps
 					steps.keep_head (index)
 					assert ("directory exists", steps.to_dir_path.exists)
 				end
