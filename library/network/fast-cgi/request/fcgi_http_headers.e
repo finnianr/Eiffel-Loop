@@ -88,12 +88,12 @@ feature -- Access
 		do
 			create Result.make (Iterable.count (name_list))
 			across name_list as name loop
-				l_name := translater.imported (name.item)
+				l_name := translater.imported (name)
 				if field_table.has_key (l_name) then
-					Result.extend (field_string (field_table.found_item), name.item)
+					Result.extend (field_string (field_table.found_item), name)
 				else
 					if custom_table.has_key (l_name) then
-						Result.extend (custom_table.found_item, name.item)
+						Result.extend (custom_table.found_item, name)
 					end
 				end
 			end

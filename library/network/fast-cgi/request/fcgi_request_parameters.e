@@ -80,8 +80,8 @@ feature -- Access
 		do
 			create Result.make_empty
 			across << headers.x_forwarded_host, headers.host, server_name >> as name until not Result.is_empty loop
-				if not name.item.is_empty then
-					Result := name.item
+				if not name.is_empty then
+					Result := name
 				end
 			end
 		end
@@ -111,8 +111,8 @@ feature -- Access
 		do
 			scalar := 1_000_000
 			if attached server_software.substring_between_characters ('/', ' ', 1) as substring then
-				across substring.split ('.') as list loop
-					Result := Result + scalar * list.item.to_natural
+				across substring.split ('.') as str loop
+					Result := Result + scalar * str.to_natural
 					scalar := scalar // 1000
 				end
 			end

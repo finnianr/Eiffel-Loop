@@ -44,7 +44,7 @@ feature -- Tests
 		local
 			merged_xml_table: EL_XML_ML_TRANSLATION_TABLE; pyxis_table: EL_PYXIS_ML_TRANSLATION_TABLE
 			compiler: EL_PYXIS_TREE_TO_XML_COMPILER; destination_path: FILE_PATH
-			item_count, time_stamp: INTEGER; key: ZSTRING
+			item_count, time_stamp: INTEGER
 		do
 			destination_path := work_area_data_dir.parent + "localization.xml"
 			create compiler.make ("", work_area_data_dir, destination_path)
@@ -52,11 +52,10 @@ feature -- Tests
 			create merged_xml_table.make_from_file (destination_path)
 
 			across OS.file_list (work_area_data_dir, "*.pyx") as path loop
-				create pyxis_table.make_from_file (path.item)
-				across pyxis_table as table loop
-					key := table.key
+				create pyxis_table.make_from_file (path)
+				across pyxis_table as translation loop
 					item_count := item_count + 1
-					assert ("merged XML table has key", merged_xml_table.has (key))
+					assert ("merged XML table has key", merged_xml_table.has (@ translation.key))
 				end
 			end
 			assert ("same item count", item_count = merged_xml_table.count)
@@ -79,18 +78,18 @@ feature -- Tests
 			pyxis_table: EL_PYXIS_ML_TRANSLATION_TABLE
 		do
 			across OS.file_list (work_area_data_dir, "*.pyx") as path loop
-				create pyxis_table.make_from_file (path.item)
-				across << Key_language, "de" >> as lang loop
-					lio.put_labeled_string (path.item.base, lang.item)
+				create pyxis_table.make_from_file (path)
+				across << Key_language, "de" >> as lang_code loop
+					lio.put_labeled_string (path.base, lang_code)
 					lio.put_new_line
-					create translation_table.make_from_table (lang.item, pyxis_table)
-					create immutable_table.make_from_table (lang.item, pyxis_table)
+					create translation_table.make_from_table (lang_code, pyxis_table)
+					create immutable_table.make_from_table (lang_code, pyxis_table)
 					assert ("same count", translation_table.count = immutable_table.count)
-					across translation_table as table loop
-						if immutable_table.has_key_general (table.key) then
-							assert_same_string ("same translation", table.item, immutable_table.found_item)
+					across translation_table as translation loop
+						if immutable_table.has_key_general (@ translation.key) then
+							assert_same_string ("same translation", translation, immutable_table.found_item)
 						else
-							failed (table.key + "found")
+							failed (@ translation.key + "found")
 						end
 					end
 				end

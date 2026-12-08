@@ -36,7 +36,7 @@ feature {NONE} -- Initialization
 
 			create request_table.make_equal (7)
 			across request_types as type loop
-				request_table [type.item.operation] := type.item
+				request_table [type.operation] := type
 			end
 		end
 

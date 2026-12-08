@@ -57,8 +57,8 @@ feature -- Tests
 		do
 			create reader.make_from_file (Localization_dir + "credits.pyx")
 			assert ("2 languages", reader.language_set.count = 2)
-			across << "en", "de" >> as list loop
-				assert ("has language", reader.language_set.has (list.item))
+			across << "en", "de" >> as lang_code loop
+				assert ("has language", reader.language_set.has (lang_code))
 			end
 		end
 
@@ -153,18 +153,18 @@ feature {NONE} -- Implementation
 			pyxis_file_path: FILE_PATH; table: EL_TRANSLATION_TABLE
 		do
 			across << "credits", "words", "test_phrases_text" >> as name loop
-				pyxis_file_path := Localization_dir + (name.item + ".pyx")
+				pyxis_file_path := Localization_dir + (name + ".pyx")
 				lio.put_labeled_string ("Pyxis configuration file", pyxis_file_path.base)
 				lio.tab_right
 				lio.put_new_line
-				across << locale.default_language, "de" >> as language loop
-					lio.put_line ("lang = " + language.item)
-					create table.make_from_table (language.item, new_table (pyxis_file_path))
+				across << locale.default_language, "de" >> as lang_code loop
+					lio.put_line ("lang = " + lang_code)
+					create table.make_from_table (lang_code, new_table (pyxis_file_path))
 					across table as translation loop
-						lio.put_curtailed_string_field (translation.key, translation.item, 200)
-						if translation.key.starts_with (Key_for_n_years) then
+						lio.put_curtailed_string_field (@ translation.key, translation, 200)
+						if @ translation.key.starts_with (Key_for_n_years) then
 							lio.put_character (' ')
-							lio.put_line (substituted_quantity (language.item, table, translation.key))
+							lio.put_line (substituted_quantity (lang_code, table, @ translation.key))
 						else
 							lio.put_new_line
 						end

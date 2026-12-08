@@ -64,16 +64,16 @@ feature -- Tests
 			lio.put_line ("Checking restore")
 			create locale_table.make (Locales_dir)
 			across locale_table as language loop
-				lio.put_string_field ("language", language.key)
+				lio.put_string_field ("language", @ language.key)
 				lio.put_new_line
-				create restored_list.make_from_file (language.item)
+				create restored_list.make_from_file (language)
 
-				restored_table := restored_list.to_table (language.key)
-				filled_table := translations_table.item (language.key).to_table (language.key)
+				restored_table := restored_list.to_table (@ language.key)
+				filled_table := translations_table.item (@ language.key).to_table (@ language.key)
 
 				assert ("same count", restored_table.count = filled_table.count)
-				across restored_table as table loop
-					assert ("same value", table.item ~ filled_table [table.key])
+				across restored_table as translation loop
+					assert ("same value", translation ~ filled_table [@ translation.key])
 				end
 			end
 			Singleton_table.remove (locale_table)
@@ -126,8 +126,8 @@ feature {NONE} -- Implementation
 		do
 			create type_list.make_from_tuple (locale_texts_types)
 			create selected_files.make (type_list.count)
-			across type_list as list loop
-				selected_files.extend (list.item.name.as_lower + ".pyx")
+			across type_list as type loop
+				selected_files.extend (type.name.as_lower + ".pyx")
 			end
 			Result := OS.filtered_file_list (Data_dir, Filter.base_name_in (selected_files), "*.pyx")
 		end

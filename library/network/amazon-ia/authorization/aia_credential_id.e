@@ -41,11 +41,11 @@ feature {NONE} -- Initialization
 		do
 			make_default
 			across string.split ('/') as part loop
-				inspect part.cursor_index
+				inspect @ part.cursor_index
 					when 1 then
-						key := part.item
+						key := part
 					when 2 then
-						date := part.item
+						date := part
 				else
 				end
 			end

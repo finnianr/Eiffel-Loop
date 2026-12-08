@@ -47,7 +47,7 @@ feature {NONE} -- Initialization
 			sorted_header_names.ascending_sort
 
 			across sorted_header_names as name loop
-				extend (canonical_nvp (name.item, headers [name.item]))
+				extend (canonical_nvp (name, headers [name]))
 			end
 
 			extend (Empty_string_8) -- the Java SDK adds an empty line after the headers

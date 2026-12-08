@@ -105,12 +105,11 @@ feature {NONE} -- State handlers
 
 	append_field_data (line: ZSTRING; index: INTEGER)
 		local
-			value: ZSTRING; hex_string: STRING
+			value: ZSTRING
 		do
 			if line.starts_with (data_fields.last) then
 				-- Remove colons from hex strings
-				across data_table as table loop
-					hex_string := table.item
+				across data_table as hex_string loop
 					if hex_string.starts_with (once "00:") then
 						hex_string.remove_head (3)
 					end

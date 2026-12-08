@@ -145,7 +145,7 @@ feature -- Authorization
 			create request.make_from_utf_8_table (http_table)
 			headers := request.headers.selected (Signed_headers, Translater)
 			assert ("same count", headers.count = Signed_headers.count)
-			assert ("same names", across headers as h all Signed_headers.has (h.key) end)
+			assert ("same names", across headers as h all Signed_headers.has (@ h.key) end)
 		end
 
 	test_parse_header_1
@@ -359,11 +359,10 @@ feature {NONE} -- Implementation
 		-- 	2
 		-- ..
 		local
-			header, http_name: STRING; sg: EL_STRING_GENERAL_ROUTINES
+			http_name: STRING; sg: EL_STRING_GENERAL_ROUTINES
 		do
 			create Result.make (Signed_headers.character_count * 2)
-			across Signed_headers as list loop
-				header := list.item
+			across Signed_headers as header loop
 				if Result.count > 0 then
 					Result.append_character ('%N')
 				end
@@ -371,7 +370,7 @@ feature {NONE} -- Implementation
 				sg.super_8 (http_name).replace_character ('-', '_')
 				Result.append (http_name)
 				Result.append (":%N%T")
-				Result.append_integer (list.cursor_index)
+				Result.append_integer (@ header.cursor_index)
 			end
 		end
 

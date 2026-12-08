@@ -18,8 +18,6 @@ inherit
 			field_included as is_any_field,
 			foreign_naming as Camel_case_title,
 			make_default as make
-		redefine
-			Camel_case_title
 		end
 
 	EL_SETTABLE_FROM_STRING_8

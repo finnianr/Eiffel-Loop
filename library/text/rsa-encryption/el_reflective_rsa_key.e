@@ -36,8 +36,10 @@ feature {NONE} -- Initialization
 	make_from_pkcs1_table (table: HASH_TABLE [STRING, STRING])
 		do
 			make_default
-			across table as pkcs1 loop
-				set_table_field (field_export_table, pkcs1.key, create {INTEGER_X}.make_from_hex_string (pkcs1.item))
+			across table as pkcs1_string loop
+				set_table_field (
+					field_export_table, @ pkcs1_string.key, create {INTEGER_X}.make_from_hex_string (pkcs1_string)
+				)
 			end
 		end
 
@@ -54,8 +56,9 @@ feature -- Basic operations
 			a_lio.put_labeled_string ("Key type", generator)
 			a_lio.put_new_line
 			across field_table as field loop
-				if attached {INTEGER_X} field.item.value (Current) as value then
-					put_number (a_lio, field.item.name, value, True)
+				if attached {EL_REFLECTED_REFERENCE [ANY]} field as ref_field
+					and then attached {INTEGER_X} ref_field.value (Current) as value then
+					put_number (a_lio, ref_field.name, value, True)
 				end
 			end
 		end

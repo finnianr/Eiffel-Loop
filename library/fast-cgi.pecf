@@ -2,7 +2,7 @@ pyxis-doc:
 	version = 1.0; encoding = "ISO-8859-1"
 
 system:
-	configuration_ns = "1-16-0"; uuid = "229b4c52-09aa-11df-876c-87080fdd2d54"
+	configuration_ns = "1-23-0"; uuid = "229b4c52-09aa-11df-876c-87080fdd2d54"
 	name = EL_fast_cgi; library_target = EL_fast_cgi
 	description: 
 		"""
@@ -17,10 +17,14 @@ system:
 			all_classes = true
 
 		option:
-			trace = false; debug = false; warning = true
-			syntax = standard; full_class_checking = false; void_safety = none
+			full_class_checking = false; debug = false; syntax = standard; trace = false; warning = warning
 			assertions:
 				precondition = true; postcondition = true; check = true; invariant = true
+		capability:
+			concurrency:
+				support = thread; use = thread
+			void_safety:
+				support = none
 
 		# ISE libraries
 		libraries:

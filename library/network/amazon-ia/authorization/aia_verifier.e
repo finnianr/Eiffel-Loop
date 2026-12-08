@@ -86,14 +86,14 @@ feature -- Basic operations
 			lines: EL_STRING_8_LIST
 		do
 			across << authorization_header, actual_authorization_header >> as header loop
-				if header.cursor_index = 1 then
+				if @ header.cursor_index = 1 then
 					lio.put_line ("REQUEST AUTHORIZATION")
 				else
 					lio.put_line ("ACTUAL AUTHORIZATION")
 				end
-				create lines.make_adjusted_split (header.item.as_string, ',', {EL_SIDE}.Left)
-				across lines as line loop
-					lio.put_line (line.item)
+				create lines.make_adjusted_split (header.as_string, ',', {EL_SIDE}.Left)
+				across lines as ln loop
+					lio.put_line (ln)
 				end
 				lio.put_new_line
 			end

@@ -31,7 +31,7 @@ class
 inherit
 	EL_BUILDABLE_FROM_PYXIS
 		redefine
-			make_default, make_from_file, building_action_table
+			make_default, make_from_file
 		end
 
 	FCGI_SOCKET_FACTORY

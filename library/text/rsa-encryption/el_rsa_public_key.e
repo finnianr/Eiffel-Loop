@@ -67,7 +67,7 @@ feature {NONE} -- Initialization
 		do
 			create l_area.make_filled (0, a_modulus.count)
 			across a_modulus as n loop
-				l_area [n.cursor_index - 1] := n.item.to_natural_8
+				l_area [@ n.cursor_index - 1] := n.to_natural_8
 			end
 			make (Rsa.integer_x_from_array (l_area))
 		end
