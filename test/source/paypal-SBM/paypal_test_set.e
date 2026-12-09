@@ -65,19 +65,19 @@ feature -- Test
 			results: PP_BUTTON_QUERY_RESULTS; code: INTEGER; line: STRING
 		do
 			across << Button_result_error, Internal_error >> as uri_query loop
-				if attached uri_query.item.split ('%N') as list then
-					line := list [list.count - 1]
-				end
-				code := super_8 (line).substring_to_reversed ('=').to_integer
-				create results.make (new_query (uri_query.item))
-				if results.has_errors then
-					results.print_errors
-				end
-				if results.error_list.count = 1 then
-					assert_same_string (Void, "Error", results.error_list.first.severity)
-					assert ("Error is " + code.out, results.error_list.first.code = code)
-				else
-					failed ("has error")
+				if attached uri_query.split ('%N') as line_list then
+					line := line_list [line_list.count - 1]
+					code := super_8 (line).substring_to_reversed ('=').to_integer
+					create results.make (new_query (uri_query))
+					if results.has_errors then
+						results.print_errors
+					end
+					if results.error_list.count = 1 then
+						assert_same_string (Void, "Error", results.error_list.first.severity)
+						assert ("Error is " + code.out, results.error_list.first.code = code)
+					else
+						failed ("has error")
+					end
 				end
 			end
 		end
@@ -143,18 +143,18 @@ feature -- Test
 
 			create value_table.make_url (new_query (IPN_message))
 			if attached transaction.field_table as field_table then
-				across value_table as table loop
-					name := table.key
+				across value_table as value loop
+					name := @ value.key
 					if field_table.has_key (name) then
 						count := count + 1
 						if attached {EL_REFLECTED_DATE_TIME} field_table.found_item as real then
 							date_count := date_count + 1
 
 						elseif attached {EL_REFLECTED_REAL_32} field_table.found_item as real then
-							assert ("same value", table.item.to_real = real.value (transaction))
+							assert ("same value", value.to_real = real.value (transaction))
 							real_count := real_count + 1
 						else
-							assert_same_string ("same value", table.item, field_table.found_item.to_string (transaction))
+							assert_same_string ("same value", value, field_table.found_item.to_string (transaction))
 						end
 					end
 				end

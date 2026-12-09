@@ -72,10 +72,10 @@ feature {NONE} -- Implementation
 			lio.tab_right
 			lio.put_new_line
 			create parameter.make_empty
-			across query_string.split ('&') as list loop
-				parameter.set_from_string (list.item, '=')
+			across query_string.split ('&') as part loop
+				parameter.set_from_string (part, '=')
 				lio.put_labeled_string (parameter.name, parameter.value)
-				if list.is_last then
+				if @ part.is_last then
 					lio.tab_left
 				end
 				lio.put_new_line

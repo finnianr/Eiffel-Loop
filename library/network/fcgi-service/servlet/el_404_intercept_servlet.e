@@ -49,8 +49,8 @@ feature {NONE} -- Initialization
 			banned_tables [Service_port.HTTP].set_related_port (Service_port.HTTPS)
 
 			lio.put_line ("BANNED IP RULES")
-			across banned_tables as table loop
-				lio.put_integer_field (table.item.port_name, table.item.count)
+			across banned_tables as banned_ip_set loop
+				lio.put_integer_field (banned_ip_set.port_name, banned_ip_set.count)
 				lio.put_new_line
 			end
 			create file_mutex.make (rules_path.parent + "iptables.lock")
@@ -87,11 +87,11 @@ feature -- Basic operations
 			-- a firewall rule is being added in time for next intrusion from same address
 
 				timer.start -- time geolocation lookups which involve network calls
-				across banned_list as list loop
-					log.put_labeled_string (Service_port.name (port), list.value)
+				across banned_list as banned_ip loop
+					log.put_labeled_string (Service_port.name (port), @ banned_ip.value)
 					log.put_spaces (1)
 					if attached request.relative_path_info as path
-						and then attached Geolocation.for_number (list.key) as location
+						and then attached Geolocation.for_number (@ banned_ip.key) as location
 					then
 						log.put_string (path)
 						if path.count + location.count <= 70 then
@@ -99,7 +99,7 @@ feature -- Basic operations
 						else
 							log.put_new_line -- split on two lines
 						end
-						log.put_labeled_string (address_string (list.key), location)
+						log.put_labeled_string (address_string (@ banned_ip.key), location)
 						log.put_new_line
 					end
 				end
@@ -183,22 +183,20 @@ feature {NONE} -- Implementation
 			ports_table: EL_PORT_BIT_MAP_TABLE; inserts: TUPLE
 		do
 			create ports_table.make (Port_list, rule_count)
-			across banned_tables as table loop
-				if attached table.item as ip_set then
-					ports_table.append (ip_set) -- merge 3 tables into one
-					ip_set.limit_entries (service.config.maximum_rule_count)
-					lio.put_labeled_substitution ("Saving", "%S %S rules", [ip_set.count, ip_set.port_name])
-					lio.put_new_line
-					ip_set.serialize_all
-				end
+			across banned_tables as ip_set loop
+				ports_table.append (ip_set) -- merge 3 tables into one
+				ip_set.limit_entries (service.config.maximum_rule_count)
+				lio.put_labeled_substitution ("Saving", "%S %S rules", [ip_set.count, ip_set.port_name])
+				lio.put_new_line
+				ip_set.serialize_all
 			end
 		-- Report on any multi-port attacks
 			if attached ports_table.multi_port_map_list as map_list and then map_list.count > 0 then
 				lio.put_new_line
 				lio.put_line ("MULTI-PORT ATTACKS")
-				across map_list as list loop
-					inserts := [list.value, Ip_address.to_string (list.key)]
-					lio.put_labeled_substitution (Geolocation.for_number (list.key), "%S (%S)", inserts)
+				across map_list as map loop
+					inserts := [@ map.value, Ip_address.to_string (@ map.key)]
+					lio.put_labeled_substitution (Geolocation.for_number (@ map.key), "%S (%S)", inserts)
 					lio.put_new_line
 				end
 				lio.put_new_line
@@ -229,9 +227,9 @@ feature {NONE} -- Implementation
 		local
 			malicious_count: INTEGER
 		do
-			across banned_list as list loop
-				if list.value = Status.malicious then
-					ip_tables_set.put (list.key)
+			across banned_list as banned_ip loop
+				if @ banned_ip.value = Status.malicious then
+					ip_tables_set.put (@ banned_ip.key)
 					malicious_count := malicious_count + 1
 				end
 			end

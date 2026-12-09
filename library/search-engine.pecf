@@ -2,7 +2,7 @@ pyxis-doc:
 	version = 1.0; encoding = "ISO-8859-1"
 
 system:
-	configuration_ns = "1-16-0"; uuid = "131C239A-ACDD-11E6-B781-137D77BA6302" 
+	configuration_ns = "1-23-0"; uuid = "131C239A-ACDD-11E6-B781-137D77BA6302" 
 	name = EL_search; library_target = EL_search
 	description:
 		"""
@@ -19,11 +19,16 @@ system:
 		"""
 	target:
 		name = EL_search
-		option:
-			syntax = standard; full_class_checking = false; void_safety = none
-			trace = false; debug = false; warning = true
 		root:
 			all_classes = true
+
+		option:
+			syntax = standard; full_class_checking = false; trace = false; debug = false; warning = warning
+		capability:
+			concurrency:
+				support = thread; use = thread
+			void_safety:
+				support = none
 
 		# ISE libraries
 		libraries:

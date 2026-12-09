@@ -45,7 +45,7 @@ feature {NONE} -- Initialization
 			lines.close
 			http_parameter := to_parameter
 		ensure
-			no_empty_fields: across << user, pwd, signature >> as str all not str.item.is_empty end
+			no_empty_fields: across << user, pwd, signature >> as str all not str.is_empty end
 		end
 
 feature -- Access

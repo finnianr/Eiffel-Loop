@@ -50,12 +50,12 @@ feature -- Basic operations
 		local
 			code: STRING
 		do
-			across error_list as list loop
-				code := Code_prefix + list.item.code.out
+			across error_list as error loop
+				code := Code_prefix + error.code.out
 				if Error_table.has_key (code) then
-					lio.put_labeled_lines (list.item.severity, Error_table.found_item_lines)
+					lio.put_labeled_lines (error.severity, Error_table.found_item_lines)
 				else
-					lio.put_labeled_string (list.item.severity, "Unknown error")
+					lio.put_labeled_string (error.severity, "Unknown error")
 					lio.put_new_line
 				end
 			end

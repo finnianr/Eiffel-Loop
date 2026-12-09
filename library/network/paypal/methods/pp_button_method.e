@@ -60,7 +60,7 @@ feature -- Basic operations
 				end
 				if is_lio_enabled then
 					across value_table as l_value loop
-						lio.put_labeled_string (l_value.key, l_value.item)
+						lio.put_labeled_string (@ l_value.key, l_value)
 						lio.put_new_line
 					end
 				end

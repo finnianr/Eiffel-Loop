@@ -64,7 +64,7 @@ feature -- Status query
 		do
 			create Result.make (0)
 			across filter_table.predicate_list as p loop
-				if attached new_match_path (p.item) as path and then not path.exists then
+				if attached new_match_path (p) as path and then not path.exists then
 					Result.extend (path.base)
 				end
 			end
@@ -78,20 +78,18 @@ feature {NONE} -- Build from XML
 		do
 			if attached last_white_list_name as name then
 				create word_list.make_multiline_words (node.adjusted_8 (False), ';', 0)
-				across word_list as list loop
-					if attached list.item as word then
-						if is_directory_item then
-							filter_table.put_whitelist (slash.joined (name, word))
-						else
-							if name.is_empty then
-								filter_table.put_whitelist (word)
+				across word_list as word loop
+					if is_directory_item then
+						filter_table.put_whitelist (slash.joined (name, word))
+					else
+						if name.is_empty then
+							filter_table.put_whitelist (word)
 
-							elseif word ~ dot then
-							-- '.' indicates the file is in the root directory
-								filter_table.put_whitelist (name.twin)
-							else
-								filter_table.put_whitelist (slash.joined (word, name))
-							end
+						elseif word ~ dot then
+						-- '.' indicates the file is in the root directory
+							filter_table.put_whitelist (name.twin)
+						else
+							filter_table.put_whitelist (slash.joined (word, name))
 						end
 					end
 				end
@@ -119,8 +117,8 @@ feature {NONE} -- Build from XML
 	on_context_exit
 		do
 			across filter_table.predicate_list as p loop
-				if attached new_match_manifest (p.item) as manifest and then manifest.count > 0 then
-					filter_table.extend (manifest, p.item)
+				if attached new_match_manifest (p) as manifest and then manifest.count > 0 then
+					filter_table.extend (manifest, p)
 				end
 			end
 		end

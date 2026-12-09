@@ -120,14 +120,14 @@ feature -- Basic operations
 
 					broker.close
 					across servlet_table as servlet loop
-						servlet.item.on_shutdown
+						servlet.on_shutdown
 					end
 					on_shutdown
 				end
 				socket.close
 			else
 				across config.error_messages as message loop
-					log_error ("Configuration error " + message.cursor_index.out, message.item)
+					log_error ("Configuration error " + @ message.cursor_index.out, message)
 				end
 			end
 			log.exit

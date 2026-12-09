@@ -257,7 +257,7 @@ feature {NONE} -- Implementation
 			header.write (Current)
 		end
 
-feature {FCGI_RECORD, FCGI_REQUEST_BROKER} -- Internal attributes
+feature {FCGI_RECORD, FCGI_REQUEST_BROKER, FCGI_STRING_CONTENT_RECORD} -- Internal attributes
 
 	end_request_listener: EL_EVENT_LISTENER
 		-- action called on successful write of servlet response

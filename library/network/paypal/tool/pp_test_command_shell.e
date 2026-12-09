@@ -76,9 +76,9 @@ feature {NONE} -- Commands
 		do
 			lio.put_line ("delete_all_buttons")
 			across paypal.button_search_results.button_list as button until failed loop
-				lio.put_labeled_string ("Deleting button", button.item.l_hosted_button_id)
+				lio.put_labeled_string ("Deleting button", button.l_hosted_button_id)
 				lio.put_new_line
-				response := paypal.delete_button (button.item.hosted_button)
+				response := paypal.delete_button (button.hosted_button)
 				failed := not response.is_ok
 			end
 			if failed then
@@ -117,10 +117,8 @@ feature {NONE} -- Commands
 				and then attached search_results.button_list as button_list
 			then
 				create button_table.make (button_list.count)
-				across button_list as list loop
-					if attached list.item as button then
-						button_table.extend (agent get_button_details (button), button.l_hosted_button_id)
-					end
+				across button_list as button loop
+					button_table.extend (agent get_button_details (button), button.l_hosted_button_id)
 				end
 				create sub_menu.make ("GET BUTTON DETAILS", button_table, 10)
 				sub_menu.run_command_loop
@@ -155,8 +153,8 @@ feature {NONE} -- Factory
 				["1 year", 290], ["2 year", 530], ["5 year", 1200], ["Lifetime", 48000]
 			>>)
 			create Result.make (0, "Duration", currency_code)
-			across price_x_100_table as table loop
-				Result.extend (table.key, table.item)
+			across price_x_100_table as price_x_100 loop
+				Result.extend (@ price_x_100.key, price_x_100)
 			end
 		end
 

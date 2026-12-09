@@ -205,7 +205,7 @@ feature -- Element change
 	send_cookies (a_cookie_list: ITERABLE [EL_HTTP_COOKIE])
 		do
 			across a_cookie_list as cookie loop
-				cookie_list.extend (cookie.item)
+				cookie_list.extend (cookie)
 			end
 		end
 
@@ -292,7 +292,7 @@ feature {NONE} -- Implementation
 		do
 			if not cookie_list.is_empty then
 				across cookie_list as cookie loop
-					add_header (Header.set_cookie, cookie.item.header_string)
+					add_header (Header.set_cookie, cookie.header_string)
 				end
 				-- add cache control headers for cookie management
 				add_header (Header.cache_control, once "no-cache=%"Set-Cookie%"")

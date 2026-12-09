@@ -49,8 +49,8 @@ feature -- Access
 		do
 			create Result.make (5)
 			across website_code.split_intervals ("option value=%"") as interval loop
-				if interval.cursor_index > 1 then
-					start_index := interval.item_lower
+				if @ interval.cursor_index > 1 then
+					start_index := @ interval.item_lower
 					name := website_code.substring_to_from ('"', $start_index)
 					start_index := start_index + name.count + 2 -- Skip to currency symbol
 					text := website_code.substring_to_from ('<', $start_index) -- "&yen;4,960 JPY"

@@ -15,7 +15,7 @@ deferred class
 inherit
 	FCGI_CONSTANTS
 
-feature -- Basic operations
+feature {FCGI_REQUEST_BROKER} -- Basic operations
 
 	read (broker: FCGI_REQUEST_BROKER)
 		local

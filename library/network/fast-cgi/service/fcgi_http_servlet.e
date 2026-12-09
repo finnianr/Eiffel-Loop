@@ -132,7 +132,7 @@ feature {NONE} -- Implementation
 			create host_info.make ("hostname -I")
 			host_info.execute
 			across host_info.lines as line until Result > 0 loop
-				Result := Ip_address.to_number (line.item.substring_to (' '))
+				Result := Ip_address.to_number (line.substring_to (' '))
 			end
 		end
 

@@ -68,8 +68,8 @@ feature -- Basic operations
 		do
 			if attached config.missing_match_files as name_list and then name_list.count > 0 then
 				create error.make ("Missing URI matching lists in configuration directory")
-				across name_list as list loop
-					error.extend (list.item)
+				across name_list as name loop
+					error.extend (name)
 				end
 				application.put (error)
 			end

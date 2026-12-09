@@ -26,8 +26,8 @@ feature {NONE} -- Initialization
 	make (query: STRING)
 		do
 			Precursor (query)
-			across options_list as list loop
-				list.item.set_currency_code (detail.currency_code)
+			across options_list as option loop
+				option.set_currency_code (detail.currency_code)
 			end
 			http_read_ok := True
 		end
@@ -47,8 +47,8 @@ feature -- Basic operations
 				print_fields (lio)
 				lio.put_new_line
 				across options_list as option loop
-					lio.put_index_labeled_string (option, Void, Empty_string_8)
-					option.item.print_fields (lio)
+					lio.put_index_labeled_string (@ option, Void, Empty_string_8)
+					option.print_fields (lio)
 				end
 			else
 				print_error

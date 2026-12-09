@@ -54,12 +54,12 @@ feature -- Status query
 		do
 			-- Iterate in reverse to find last non empty line
 			-- and count number of non empty lines
-			across paragraph_list.new_cursor.reversed as list loop
-				if attached list.item as paragraph and then paragraph.has_alpha_numeric then
+			across paragraph_list.new_cursor.reversed as paragraph loop
+				if paragraph.has_alpha_numeric then
 					non_empty_count := non_empty_count + 1
 					if last_word_start_index = 0 then
 						last_word_start_index := super_z (paragraph).last_word_start_index ($last_word_end_index)
-						last_index := paragraph_list.count - list.cursor_index + 1
+						last_index := paragraph_list.count - @ paragraph.cursor_index + 1
 					end
 				end
 			end
@@ -118,21 +118,19 @@ feature -- Conversion
 			create word.make (12)
 			if attached Once_interval_list as interval_list then
 				across paragraph_list as paragraph loop
-					if attached paragraph.item as str then
-						str.fill_alpha_numeric_intervals (interval_list)
-						if interval_list.count > 0 then
-							if Result.count > 0 then
-								Result.extend (New_line_token)
-							end
-							if attached interval_list.area as a then
-								from i := 0 until i = a.count loop
-									word.wipe_out
-									word.append_substring (str, a [i], a [i + 1])
-									word.to_lower
-									put (word)
-									Result.extend (last_token)
-									i := i + 2
-								end
+					paragraph.fill_alpha_numeric_intervals (interval_list)
+					if interval_list.count > 0 then
+						if Result.count > 0 then
+							Result.extend (New_line_token)
+						end
+						if attached interval_list.area as a then
+							from i := 0 until i = a.count loop
+								word.wipe_out
+								word.append_substring (paragraph, a [i], a [i + 1])
+								word.to_lower
+								put (word)
+								Result.extend (last_token)
+								i := i + 2
 							end
 						end
 					end

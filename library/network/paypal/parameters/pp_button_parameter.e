@@ -37,11 +37,11 @@ feature {NONE} -- Initialization
 			create name.make (last_index - 1)
 			create value.make (l_count - last_index)
 			create split_list.make (field_name, '_')
-			across split_list as list loop
-				if list.is_last then
-					value.append_string_general (list.item)
+			across split_list as str loop
+				if @ str.is_last then
+					value.append_string_general (str)
 				else
-					name.append_string_general (list.item)
+					name.append_string_general (str)
 				end
 			end
 			value.to_upper; name.to_upper

@@ -56,7 +56,7 @@ feature {NONE} -- Initialization
 			create update_button.make (Current)
 
 			across field_table as button loop
-				button.item.set (Current, create {PP_BUTTON_PARAMETER}.make (button.key))
+				button.set (Current, create {PP_BUTTON_PARAMETER}.make (@ button.key))
 			end
 			cache_dir := Directory.App_cache #+ domain_name
 			File_system.make_directory (cache_dir)

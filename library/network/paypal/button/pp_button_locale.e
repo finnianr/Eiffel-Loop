@@ -31,10 +31,10 @@ feature {NONE} -- Initialization
 		do
 			make_default
 			across locale_code.split ('_') as code loop
-				if code.cursor_index = 1 then
-					button_language := code.item
+				if @ code.cursor_index = 1 then
+					button_language := code
 				else
-					button_country := code.item
+					button_country := code
 				end
 			end
 		end

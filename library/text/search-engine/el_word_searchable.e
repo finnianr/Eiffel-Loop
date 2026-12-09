@@ -81,10 +81,10 @@ feature -- Access
 				create Result.make (search_words.count)
 				create new_line_splitter.make (word_token_list, word_table.New_line_token)
 				across search_words as words loop
-					across new_line_splitter as split loop
-						tokens := split.item
-						if tokens.has_substring (words.item) then
-							Result.extend (keywords_in_bold (words.item, tokens))
+					across new_line_splitter as part loop
+						tokens := part
+						if tokens.has_substring (words) then
+							Result.extend (keywords_in_bold (words, tokens))
 						end
 					end
 				end

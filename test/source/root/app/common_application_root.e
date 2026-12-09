@@ -63,7 +63,7 @@ inherit
 	-- Test i18n.ecf
 		I18N_AUTOTEST_APP,
 
-	-- Test image-utils.ecf
+	-- Test image-utils.ecf (Needs major work at C level to get this working again)
 	-- IMAGE_UTILS_AUTOTEST_APP,
 
 	-- Test markup-docs.pecf
@@ -73,7 +73,7 @@ inherit
 		OS_COMMAND_AUTOTEST_APP,
 
 	-- Test paypal-SBM.ecf
-	-- PAYPAL_STANDARD_BUTTON_MANAGER_AUTOTEST_APP,
+		PAYPAL_STANDARD_BUTTON_MANAGER_AUTOTEST_APP,
 
 	-- Test pyxis-scan.ecf
 		PYXIS_SCAN_AUTOTEST_APP,
@@ -82,7 +82,7 @@ inherit
 		PUBLIC_KEY_ENCRYPTION_AUTOTEST_APP,
 
 	-- Test search-engine.ecf
-	-- SEARCH_ENGINE_AUTOTEST_APP,
+		SEARCH_ENGINE_AUTOTEST_APP,
 
 	-- Test text-formats.ecf
 		TEXT_FORMATS_AUTOTEST_APP,
@@ -98,7 +98,7 @@ inherit
 
 	-- Test eros.ecf
 	--	(Run 2nd last to give time for socket address to be released from `SIMPLE_CLIENT_SERVER_TEST_SET')
-	-- EROS_AUTOTEST_APP,
+		EROS_AUTOTEST_APP,
 
 	-- Test http-client.ecf
 	-- (Run last as some tests may fail due to httpbin.org test server availability)

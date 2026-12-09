@@ -57,13 +57,13 @@ feature -- Tests
 			i_freq := 4; log2_length := 7; phase_fraction := 0.5
 			create wave_form.make (2)
 			across signal_array as signal loop
-				wave_form.extend (signal.item.cosine_waveform (i_freq, log2_length, phase_fraction))
+				wave_form.extend (signal.cosine_waveform (i_freq, log2_length, phase_fraction))
 			end
 			assert ("wave forms approximately equal", wave_form.first.is_approximately_equal (wave_form.last, Precision))
 			create output.make (2)
 			across fft_array as fft loop
-				do_fourier_transform (fft.item, wave_form [fft.cursor_index])
-				output.extend (fft.item.output)
+				do_fourier_transform (fft, wave_form [@ fft.cursor_index])
+				output.extend (fft.output)
 			end
 			assert ("outputs approximately equal", output.first.is_approximately_equal (output.last, Precision))
 			lio.exit

@@ -74,8 +74,10 @@
 		<library name = "EL_network" location = "$EIFFEL_LOOP/library/network.ecf" readonly = "false"/>
 		<library name = "EL_markup_docs" location = "$EIFFEL_LOOP/library/markup-docs.ecf" readonly = "false"/>
 		<library name = "EL_os_command" location = "$EIFFEL_LOOP/library/os-command.ecf" readonly = "false"/>
+		<library name = "EL_paypal_SBM" location = "$EIFFEL_LOOP/library/paypal-SBM.ecf" readonly = "false"/>
 		<library name = "EL_public_key_encryption" location = "$EIFFEL_LOOP/library/public-key-encryption.ecf" readonly = "false"/>
 		<library name = "EL_pyxis_scan" location = "$EIFFEL_LOOP/library/pyxis-scan.ecf" readonly = "false"/>
+		<library name = "EL_search_engine" location = "$EIFFEL_LOOP/library/search-engine.ecf" readonly = "false"/>
 		<library name = "EL_testing" location = "$EIFFEL_LOOP/library/testing.ecf" readonly = "false"/>
 		<library name = "EL_text_formats" location = "$EIFFEL_LOOP/library/text-formats.ecf" readonly = "false"/>
 		<library name = "EL_text_process" location = "$EIFFEL_LOOP/library/text-process.ecf" readonly = "false"/>
@@ -228,6 +230,15 @@ Test of Evolicity text substitution engine.
 See class ${EVOLICITY_TEST_APP}
 			</description>
 		</cluster>
+		<cluster name = "fast_cgi" location = "source/fast-cgi" recursive = "true">
+			<description>
+fast-cgi.ecf
+
+Test [./library/fast-cgi.html Fast CGI Web Services)] library.
+
+See class ${FAST_CGI_AUTOTEST_APP}
+			</description>
+		</cluster>
 		<cluster name = "file_processing" location = "source/file-processing" recursive = "true">
 			<description>
 file-processing.ecf
@@ -290,6 +301,14 @@ os-command.ecf
 * Test set for classes that manage and read file system content. See class ${FILE_AND_DIRECTORY_TEST_SET}
 			</description>
 		</cluster>
+		<cluster name = "paypal_sbm" location = "source/paypal-SBM" recursive = "true">
+			<description>
+paypal-SBM.ecf
+
+Tests for Eiffel interface to PayPal Payments Standard Button Manager API.
+See class ${PAYPAL_STANDARD_BUTTON_MANAGER_TEST_APP}
+			</description>
+		</cluster>
 		<cluster name = "public_key_encryption" location = "source/public-key-encryption" recursive = "true">
 			<description>
 public-key-encryption.ecf
@@ -303,6 +322,13 @@ See class ${PUBLIC_KEY_ENCRYPTION_TEST_APP}
 pyxis-scan.ecf
 
 Test application class: ${PYXIS_SCAN_AUTOTEST_APP}
+			</description>
+		</cluster>
+		<cluster name = "search_engine" location = "source/search-engine" recursive = "true">
+			<description>
+search-engine.ecf
+
+See class ${SEARCH_ENGINE_AUTOTEST_APP}
 			</description>
 		</cluster>
 		<cluster name = "text_formats" location = "source/text-formats" recursive = "true">
