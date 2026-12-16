@@ -22,7 +22,7 @@ inherit
 
 	EL_REFLECTIVE_EIF_OBJ_BUILDER_CONTEXT
 		redefine
-			make_default, new_transient_fields
+			make_default
 		end
 
 feature {NONE} -- Initialization
@@ -43,13 +43,6 @@ feature {NONE} -- Implementation
 			if attached xml_naming as l_naming then
 				Result := l_naming.exported (Result)
 			end
-		end
-
-	new_transient_fields: STRING
-		-- comma-separated list of fields that will be treated as if they are transient attributes and
-		-- excluded from `field_table'
-		do
-			Result := Precursor + ", actual_node_source"
 		end
 
 end

@@ -19,7 +19,7 @@ inherit
 
 feature {NONE} -- Implementation
 
-	new_encoding (name: STRING): ENCODING
+	new_encoding (name: READABLE_STRING_8): ENCODING
 		do
 			if name.starts_with (Prefix_cp)
 				and then attached name.substring (Prefix_cp.count + 1, name.count) as code
@@ -35,7 +35,7 @@ feature {NONE} -- Constants
 
 	Prefix_cp: STRING = "cp"
 
-	Encoding_table: EL_AGENT_CACHE_TABLE [ENCODING, STRING]
+	Encoding_table: EL_AGENT_CACHE_TABLE [ENCODING, READABLE_STRING_8]
 		once
 			create Result.make_equal (5, agent new_encoding)
 			across Encodings.standard as encoding loop

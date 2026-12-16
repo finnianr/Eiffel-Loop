@@ -182,7 +182,7 @@ feature -- Element change
 			l_encoding := name_to_encoding (a_name)
 			if l_encoding = Other_class then
 				encoding := l_encoding
-				encoding_other := Encoding_table.item (a_name.as_string_8)
+				encoding_other := Encoding_table.item (a_name.to_string_8)
 
 			elseif valid_encoding (l_encoding) then
 				set_encoding (l_encoding)

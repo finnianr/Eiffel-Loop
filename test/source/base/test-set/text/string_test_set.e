@@ -110,7 +110,7 @@ feature -- Tests
 
 			create encoding.make ("850")
 			buffer.set_encoding_from_name ("cp850")
-			assert ("same encoding", buffer.encoding_other ~ encoding)
+			assert ("same encoding", buffer.encoding_other.same_as (encoding))
 
 			buffer.set_encoding_other (Console.Encoding)
 			is_ansi := Console.code_page.has_substring ("ANSI")

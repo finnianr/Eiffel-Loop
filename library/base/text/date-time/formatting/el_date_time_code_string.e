@@ -34,7 +34,7 @@ inherit
 			correspond, make
 		end
 
-	EL_CODE_VALIDITY_CHECKER
+	CODE_VALIDITY_CHECKER
 
 	DATE_TIME_TOOLS
 		rename
@@ -54,8 +54,7 @@ feature {NONE} -- Initialization
 
 	make (a_format: STRING)
 		local
-			str: STRING; case: NATURAL_8; code: EL_DATE_TIME_CODE; i, index_1, index_2, tuple_index: INTEGER
-			s: EL_STRING_GENERAL_ROUTINES
+			str: STRING; case: NATURAL_8; code: DATE_TIME_CODE; i, index_1, index_2: INTEGER
 		do
 			str := adjusted_format (a_format)
 			create code_table.make (20)
@@ -66,16 +65,12 @@ feature {NONE} -- Initialization
 				index_2 := find_separator (str, index_1)
 				if attached extracted_substrings (str, index_1, index_2) as extracted then
 					index_2 := index_2.abs
-					case := case_type (extracted.substrg) -- before `to_lower' called
-					across << extracted.substrg, extracted.substrg2 >> as substring loop
-						tuple_index := @ substring.cursor_index
-						if tuple_index = 1 and then s.super_readable_8 (substring).has_upper then
-							extracted.put_reference (substring.as_lower, tuple_index)
-						end
+					case := case_type (extracted.substrg) -- before `to_lowercase_array' called
+					across to_lowercase_array (extracted) as substring loop
 						if substring.count > 0 then
 							create code.make (substring)
 							code_table.put (code, i)
-							if tuple_index = 1 then
+							inspect @ substring.cursor_index when 1 then
 								if case_table.valid_index (code.type) then
 									case_table [code.type] := case
 								end
@@ -211,7 +206,7 @@ feature {NONE} -- Implementation
 			end
 		end
 
-	case_type (code: STRING): NATURAL_8
+	case_type (code: READABLE_STRING): NATURAL_8
 		do
 			if code.count = 3 and then (code [1].is_upper and code [2].is_lower) then
 				Result := {EL_CASE}.Proper
@@ -231,6 +226,20 @@ feature {NONE} -- Implementation
 					Result := hour
 			else
 				Result := hour - 12
+			end
+		end
+
+	to_lowercase_array (pair: like extracted_substrings): ARRAY [READABLE_STRING]
+		local
+			sg: EL_STRING_GENERAL_ROUTINES
+		do
+			Result := << pair.substrg, pair.substrg2 >>
+			if attached Result [1] as first and then sg.super_readable_8 (first).has_upper then
+				if attached {STRING_8} first as str_8 then
+					str_8.to_lower
+				else
+					Result [1] := first.as_lower
+				end
 			end
 		end
 

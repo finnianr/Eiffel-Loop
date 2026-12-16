@@ -261,8 +261,10 @@ feature {NONE} -- Factory
 			s_32_immutable: IMMUTABLE_STRING_32
 		do
 			create s_32_immutable.make_empty
---			create Result.make_from_array ({ARRAY [READABLE_STRING_GENERAL]} << s_32_substring, zs_substring >>)
-			create Result.make_from_array (<< s_32_substring, zs_substring >>)
+			create Result.make_from_array (
+				{ARRAY [READABLE_STRING_GENERAL]} -- ARRAY CAST (PR#20054)
+				<< s_32_substring, zs_substring >>
+			)
 			if attached s_8_substring as str_8 then
 				Result.extend (str_8)
 			end
@@ -302,7 +304,9 @@ feature {NONE} -- Factory
 
 	new_split_list_array: ARRAYED_LIST [EL_SPLIT_READABLE_STRING_LIST [READABLE_STRING_GENERAL]]
 		do
-			create Result.make_from_array (<<
+			create Result.make_from_array (
+			{like new_split_list_array.to_array} -- ARRAY CAST (PR#20054)
+			<<
 				create {EL_SPLIT_ZSTRING_LIST}.make_by_string (zs, zs_substring),
 				create {EL_SPLIT_STRING_32_LIST}.make_by_string (s_32, s_32_substring),
 				create {EL_SPLIT_STRING_32_LIST}.make_by_string (s_32, zs_substring)

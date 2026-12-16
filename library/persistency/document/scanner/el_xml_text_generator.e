@@ -300,7 +300,7 @@ feature {NONE} -- Implementation
 			i: INTEGER
 		do
 			from i := 1 until i > tag_output.count loop
-				put_output_string (tag_output.i_th (i), True)
+				put_output_string (tag_output [i], True)
 				i := i + 1
 			end
 			if append_new_line then

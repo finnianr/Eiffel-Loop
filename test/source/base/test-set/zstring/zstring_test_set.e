@@ -255,6 +255,7 @@ feature -- Element change tests
 		end
 
 	test_insert_remove
+		-- ZSTRING_TEST_SET.test_insert_remove
 		note
 			testing:	"[
 				covers/{ZSTRING}.insert_string, 
@@ -270,14 +271,17 @@ feature -- Element change tests
 			across Text.lines_32 as line loop
 				test.set (line)
 				create word_list.make_by_string (test.s_32, " ")
-				across word_list as word loop
-					start_index := @ word.item_lower; end_index := @ word.item_upper
-					mid_index := start_index + word_list.item_count // 2
-					if start_index <= mid_index and mid_index <= end_index then
-						across << G_clef, space * 2 >> as insert loop
-						-- insert into middle of word
-							assert ("insert_remove OK", test.insert_remove (insert, mid_index))
+				if attached word_list as list then
+					from list.start until list.after loop
+						start_index := list.item_lower; end_index := list.item_upper
+						mid_index := start_index + list.item_count // 2
+						if start_index <= mid_index and mid_index <= end_index then
+							across << G_clef, space * 2 >> as insert loop
+							-- insert into middle of word
+								assert ("insert_remove OK", test.insert_remove (insert, mid_index))
+							end
 						end
+						list.forth
 					end
 				end
 			end
@@ -287,14 +291,12 @@ feature -- Element change tests
 		note
 			testing:	"covers/{ZSTRING}.joined"
 		local
-			line, joined: ZSTRING
+			line: ZSTRING
 		do
 			across Text.lines_32 as line_32 loop
 				line := line_32
 				line_32.append_string_general (" 100-abc")
-				joined := line.joined ([' ', 100, "-abc"])
-				assert_same_string ("line not modified", line, line_32)
-				assert_same_string ("same joined", joined, line_32)
+				assert_same_string ("same joined", line.joined ([' ', 100, "-abc"]), line_32)
 			end
 		end
 

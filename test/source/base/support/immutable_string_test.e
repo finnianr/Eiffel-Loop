@@ -156,9 +156,10 @@ feature {NONE} -- Implementation
 
 	new_split_list_array: ARRAYED_LIST [EL_SPLIT_READABLE_STRING_LIST [READABLE_STRING_GENERAL]]
 		do
-			create Result.make_from_array (<<
-				create {EL_SPLIT_IMMUTABLE_STRING_32_LIST}.make_shared_by_string (s_32, s_32_substring)
-			>>)
+			create Result.make_from_array (
+				{like new_split_list_array.to_array} -- ARRAY CAST (PR#20054)
+				<< create {EL_SPLIT_IMMUTABLE_STRING_32_LIST}.make_shared_by_string (s_32, s_32_substring) >>
+			)
 			if attached s_8_substring as str_8 then
 				if attached s_8 as target_8 then
 					Result.extend (create {EL_SPLIT_IMMUTABLE_STRING_8_LIST}.make_shared_by_string (target_8, str_8))
