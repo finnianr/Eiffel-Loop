@@ -1,0 +1,7 @@
+
+Debugged PYXIS_ECF_CONVERTER.Expansion_table missing lines
+	across Result as grouped_ecf_lines loop
+		grouped_ecf_lines.enable_truncation
+	end
+
+codex resume 01a283b6-1c82-7790-b0c2-1dae42066ab9 

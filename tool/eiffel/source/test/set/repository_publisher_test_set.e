@@ -403,12 +403,12 @@ feature {NONE} -- Constants
 	Markdown_link_table: EL_HASH_TABLE [STRING, STRING]
 		-- expect links in doc/Contents.md
 		once
-			create Result.make_assignments (<<
+			Result := <<
 				["X509 PKCS1 standard",	"https://en.wikipedia.org/wiki/X.509#Sample_X.509_certificates"],
 				["text-formats.ecf",		"/library/text-formats.pecf"],
 				["reflection cluster",	"/library/base/base.pecf"],
 				["EL_MODULE_X509",		"/library/text/rsa-encryption/x509/el_module_x509.e"]
-			>>)
+			>>
 		end
 
 	Work_dir: TUPLE [doc, doc_config, example, ftp_doc, library: DIR_PATH]

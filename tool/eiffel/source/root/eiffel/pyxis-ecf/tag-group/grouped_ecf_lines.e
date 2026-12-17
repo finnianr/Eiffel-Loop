@@ -38,7 +38,7 @@ feature {NONE} -- Initialization
 feature -- Access
 
 	new_cursor: GROUPED_LINES_CURSOR
-			-- Fresh cursor associated with current structure
+		-- Fresh cursor associated with current structure
 		do
 			create Result.make (target, tab_count)
 		end

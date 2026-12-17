@@ -78,10 +78,10 @@ feature {NONE} -- Constants
 
 	Standard_undefines_table: EL_HASH_TABLE [INTEGER, STRING]
 		once
-			create Result.make_assignments (<<
+			Result := <<
 				["TEST_EL_ASTRING", 1],
 				["EL_TEXT_ITEM_TRANSLATIONS_TABLE", 6]
-			>>)
+			>>
 		end
 
 end
