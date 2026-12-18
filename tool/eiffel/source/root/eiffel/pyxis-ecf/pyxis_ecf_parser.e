@@ -223,10 +223,11 @@ feature {NONE} -- Constants
 			create Result.make_assignments (<<
 				[Name.cluster_tree,			create {CLUSTER_TREE_ECF_LINES}.make],
 				[Name.debugging,				create {DEBUG_OPTION_ECF_LINES}.make],
-				[Name.settings,				create {SETTING_ECF_LINES}.make],
+				[Name.environment,			create {ENVIRONMENT_ECF_LINES}.make],
 				[Name.libraries,				create {LIBRARIES_ECF_LINES}.make],
 				[Name.platform_list,			create {PLATFORM_FILE_RULE_ECF_LINES}.make],
 				[Name.renaming_map,			create {RENAMING_MAP_ECF_LINES}.make],
+				[Name.settings,				create {SETTING_ECF_LINES}.make],
 				[Name.sub_clusters,			create {SUB_CLUSTERS_ECF_LINES}.make],
 				[Name.system,					create {SYSTEM_ECF_LINES}.make],
 				[Name.writeable_libraries, create {WRITEABLE_LIBRARIES_ECF_LINES}.make],

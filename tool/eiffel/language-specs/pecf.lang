@@ -395,6 +395,7 @@
 			<keyword>dotnet</keyword>
 			<keyword>dynamic_runtime</keyword>
 			<keyword>eis</keyword>
+			<keyword>environment</keyword>
 			<keyword>exclude</keyword>
 			<keyword>external_cflag</keyword>
 			<keyword>external_include</keyword>

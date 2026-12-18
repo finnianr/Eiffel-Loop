@@ -46,6 +46,14 @@ system:
 		root:
 			all_classes = true
 
+		# define environment variables for C externals
+		environment:
+			EXT_CPP_ID3LIB = "$EIFFEL/external/C++/id3lib*"
+			EL_CPP_ID3LIB = "$EIFFEL_LOOP/contrib/C++/id3lib"
+			EXT_C_ID3TAG = "$EIFFEL/external/C/libid3tag*"
+			EL_C_ID3TAG = "$EIFFEL_LOOP/contrib/C/libid3tag"
+			OS_SPEC = "spec/$ISE_PLATFORM"
+
 		# libid3 and libid3tag includes
 		windows_externals:
 			# For Windows: libid3 and libid3tag externals

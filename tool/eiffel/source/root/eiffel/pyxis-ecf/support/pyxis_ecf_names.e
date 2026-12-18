@@ -105,6 +105,8 @@ feature -- Pyxis ECF names
 
 	disabled: STRING
 
+	environment: STRING
+
 	library_target: STRING
 
 	libraries: STRING

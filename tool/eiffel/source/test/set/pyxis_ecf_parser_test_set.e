@@ -31,7 +31,8 @@ feature {NONE} -- Initialization
 				["eiffel2java_pecf", agent test_eiffel2java_pecf],
 				["eiffel_pecf", agent test_eiffel_pecf],
 				["excluded_value_conditions", agent test_excluded_value_conditions],
-				["graphical_pecf", agent test_graphical_pecf]
+				["graphical_pecf", agent test_graphical_pecf],
+				["id3_tags_pecf", agent test_id3_tags_pecf]
 			>>)
 		end
 
@@ -264,6 +265,48 @@ feature -- Tests
 			assert ("is GUI-application.ecf", has_precompile (ecf_xdoc, "GUI-application.ecf"))
 		end
 
+	test_id3_tags_pecf
+		-- PYXIS_ECF_PARSER_TEST_SET.id3_tags_pecf
+		note
+			testing: "[
+				covers/{PYXIS_ECF_PARSER}.call_state_procedure,
+				covers/{ENVIRONMENT_ECF_LINES}.set_from_line,
+				covers/{CLUSTER_TREE_ECF_LINES}.set_from_line,
+				covers/{SYSTEM_ECF_LINES}.set_from_line
+			]"
+		local
+			ecf_xdoc: EL_XML_DOC_CONTEXT; eiffel_count, variable_count, external_count: INTEGER;
+			value, name, location, variable_reference: STRING
+			variable_reference_set: EL_HASH_SET [STRING]
+		do
+			ecf_xdoc := new_ecf_xdoc ("library/ID3-tags.pecf")
+			create variable_reference_set.make_equal (5)
+			across ecf_xdoc.context_list ("//variable[starts-with(@name, 'export_')]") as variable loop
+				value := @ variable.node ["value"]
+				lio.put_index_labeled_string (@ variable.cursor_index, Void, value)
+				lio.put_new_line
+				variable_count := variable_count + 1
+				if value.starts_with ("$EIFFEL") then
+					eiffel_count := eiffel_count + 1
+				end
+				name := @ variable.node ["name"]
+				name.remove_head (Export_prefix.count)
+				variable_reference := "$()"
+				variable_reference.insert_string (name, 3)
+				variable_reference_set.put (variable_reference)
+			end
+			assert ("5 variables", variable_count = 5)
+			assert ("4 eiffel variables", eiffel_count = 4)
+			across << "external_include", "external_object" >> as element loop
+				across ecf_xdoc.context_list ("//" + element) as l_external loop
+					location := @ l_external.node ["location"]
+					external_count := external_count + 1
+					assert ("has some reference", across variable_reference_set as variable some location.has_substring (variable) end)
+				end
+			end
+			assert ("x external elements", external_count = 6)
+		end
+
 feature {NONE} -- Implementation
 
 	assert_parsed_xdoc (ecf_xdoc: EL_XML_DOC_CONTEXT)
@@ -303,6 +346,8 @@ feature {NONE} -- Constants
 				["condition/concurrency/@excluded_value='none'", 2]
 			>>
 		end
+
+	Export_prefix: STRING = "export_"
 
 	Library_table: EL_HASH_TABLE [STRING, STRING]
 		once

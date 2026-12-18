@@ -30,13 +30,13 @@ var_names = {
 	'C_NET_ADAPTOR' : 'network-adapter',
 	'C_VTD2EIFFEL' : 'vtd2eiffel',
 	'C_VTD_XML' : 'VTD-XML-2.7',
-	'C_ZLIB' : 'zlib',
 	'EL_CPP_ID3LIB' : 'id3lib',
 	'EL_C_ID3TAG' : 'libid3tag',
 	'EXT_CPP_ID3LIB' : 'id3lib-3.8.3',
-	'EXT_C_ID3TAG' : 'libid3tag-0.15.1b'
-
+	'EXT_C_ID3TAG' : 'libid3tag-0.15.1b',
+	'OS_SPEC' : 'linux-x86-64',
 }
+
 check_C_library_paths (var_names)
 
 check ('OS_SPEC', Path (os.environ ['OS_SPEC']).name ==  os.environ ['ISE_PLATFORM'])

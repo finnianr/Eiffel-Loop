@@ -33,6 +33,14 @@ export:
 			<assertions precondition = "true" postcondition = "true" check = "true" invariant = "true"/>
 		</option>
 		<root all_classes = "true"/>
+
+		<!--define environment variables for C externals-->
+		<variable name = "export_EXT_CPP_ID3LIB" value = "$EIFFEL/external/C++/id3lib*"/>
+		<variable name = "export_EL_CPP_ID3LIB" value = "$EIFFEL_LOOP/contrib/C++/id3lib"/>
+		<variable name = "export_EXT_C_ID3TAG" value = "$EIFFEL/external/C/libid3tag*"/>
+		<variable name = "export_EL_C_ID3TAG" value = "$EIFFEL_LOOP/contrib/C/libid3tag"/>
+		<variable name = "export_OS_SPEC" value = "spec/$ISE_PLATFORM"/>
+		
 		<!--
 			libid3 and libid3tag includes
 			For Windows: libid3 and libid3tag externals
