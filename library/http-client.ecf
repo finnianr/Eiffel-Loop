@@ -20,6 +20,10 @@ export:
 			<concurrency support="thread"/>
 			<void_safety support="none"/>
 		</capability>
+
+		<!--define environment variables for C externals-->
+		<variable name = "export_C_LIB_CURL" value = "$EIFFEL_LOOP/C_library/cURL"/>
+
 		<!--C externals-->
 		<external_include location = "$(C_LIB_CURL)/source"/>
 		<external_linker_flag value = "-L$(C_LIB_CURL)/spec/$(ISE_PLATFORM) -lelcurl">

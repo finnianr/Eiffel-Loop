@@ -51,6 +51,10 @@ system:
 			concurrency:
 				support = thread; use = thread
 
+		# define environment variables for C externals
+		environment:
+			C_EXPAT = "$EIFFEL_LOOP/contrib/C/Expat"
+		
 		# Expat
 		external_include: 
 			location = "$(C_EXPAT)/include"

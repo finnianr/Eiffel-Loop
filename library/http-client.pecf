@@ -30,6 +30,10 @@ system:
 			concurrency:
 				support = thread; use = thread
 
+		# define environment variables for C externals
+		environment:
+			C_LIB_CURL = "$EIFFEL_LOOP/C_library/cURL"
+
 		# C externals
 		external_include: 
 			location = "$(C_LIB_CURL)/source"

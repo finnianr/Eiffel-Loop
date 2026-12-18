@@ -33,6 +33,11 @@ export:
 			<concurrency support="thread"/>
 			<void_safety support="none"/>
 		</capability>
+
+		<!--define environment variables for C externals-->
+		<variable name = "export_C_VTD2EIFFEL" value = "$EIFFEL_LOOP/C_library/vtd2eiffel"/>
+		<variable name = "export_C_VTD_XML" value = "$EIFFEL_LOOP/contrib/C/VTD-XML*"/>
+		
 		<external_include location="$(EIFFEL_LOOP)/C_library/include">
 			<description>C implementation of EL_C_CALLABLE_PROCEDURE</description>
 		</external_include>

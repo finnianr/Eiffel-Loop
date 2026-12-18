@@ -24,6 +24,10 @@ export:
 			<concurrency support="thread"/>
 			<void_safety support="none"/>
 		</capability>
+
+		<!--define environment variables for C externals-->
+		<variable name = "export_C_NET_ADAPTOR" value = "$EIFFEL_LOOP/C_library/network-adapter"/>
+
 		<!--C externals-->
 		<external_include location = "$(C_NET_ADAPTOR)/source"/>
 		<external_object location = "$(C_NET_ADAPTOR)/spec/$(ISE_PLATFORM)/network-adapter.lib">

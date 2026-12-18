@@ -34,6 +34,10 @@ system:
 			concurrency:
 				support = thread; use = thread
 
+		# define environment variables for C externals
+		environment:
+			C_NET_ADAPTOR = "$EIFFEL_LOOP/C_library/network-adapter"
+
 		# C externals
 		external_include: 
 			location = "$(C_NET_ADAPTOR)/source"

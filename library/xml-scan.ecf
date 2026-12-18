@@ -39,6 +39,9 @@ export:
 			<concurrency support="thread"/>
 			<void_safety support="none"/>
 		</capability>
+		<!--define environment variables for C externals-->
+		<variable name = "export_C_EXPAT" value = "$EIFFEL_LOOP/contrib/C/Expat"/>
+
 		<!--Expat-->
 		<external_include location = "$(C_EXPAT)/include"/>
 		<external_cflag value = "-DXML_BUILDING_EXPAT"/>

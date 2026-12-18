@@ -44,7 +44,12 @@ system:
 			concurrency:
 				support = thread; use = thread
 
-		external_include: 
+		# define environment variables for C externals
+		environment:
+			C_VTD2EIFFEL = "$EIFFEL_LOOP/C_library/vtd2eiffel"
+			C_VTD_XML = "$EIFFEL_LOOP/contrib/C/VTD-XML*"
+
+		external_include:
 			location = "$(EIFFEL_LOOP)/C_library/include"
 			description:
 				"""
