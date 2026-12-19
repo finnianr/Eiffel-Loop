@@ -26,12 +26,6 @@ system:
 		"""
 	target:
 		name = EL_vtd_xml
-		description:
-			"""
-				export:
-					C_VTD2EIFFEL = $EIFFEL_LOOP/C_library/vtd2eiffel
-					C_VTD_XML = $EIFFEL_LOOP/contrib/C/VTD-XML*
-			"""
 		root:
 			all_classes = true
 		option:

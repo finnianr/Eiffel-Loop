@@ -10,16 +10,14 @@ This library allows you to call Python objects from Eiffel. Here is one example 
 in an MP3 file: ${EL_EYED3_TAG}.
 	</description>
 	<target name = "EL_eiffel2python">
-		<description>
-export:
-	PYTHON_HOME = os_env.python3_home ()
-	PYTHON_INCLUDE = os_env.python3_include ()
-	PYTHON_LIB_NAME = os_env.python3_lib_name ()
-		</description>
 		<option namespace = "Eiffel-Loop.Library.Eiffel2Python" syntax = "standard" full_class_checking = "false" void_safety = "none" trace = "false" debug = "true" warning = "true">
 			<assertions precondition = "true" postcondition = "true" check = "true" invariant = "true"/>
 		</option>
 		<root all_classes = "true"/>
+		<!--define environment variables for C externals-->
+		<variable name = "export_PYTHON_HOME" value = "os_env.python3_home ()"/>
+		<variable name = "export_PYTHON_INCLUDE" value = "os_env.python3_include ()"/>
+		<variable name = "export_PYTHON_LIB_NAME" value = "os_env.python3_lib_name ()"/>
 		<external_include location = "$(PYTHON_INCLUDE)">
 			<condition>
 				<platform value = "windows"/>

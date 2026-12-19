@@ -20,11 +20,6 @@ This fork is found under `contrib/C'.
 Test class ${VTD_XML_AUTOTEST_APP}
 	</description>
 	<target name="el_vtd_xml">
-		<description>
-export:
-	C_VTD2EIFFEL = $EIFFEL_LOOP/C_library/vtd2eiffel
-	C_VTD_XML = $EIFFEL_LOOP/contrib/C/VTD-XML*
-		</description>
 		<root all_classes="true"/>
 		<option trace="false" debug="false" warning="warning" full_class_checking="false" syntax="standard" namespace="Eiffel-Loop.Library.VTD-XML">
 			<assertions precondition="true" postcondition="true" check="true" invariant="true"/>

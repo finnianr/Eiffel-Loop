@@ -25,12 +25,6 @@ def programs_suffix ():
 	result = '.exe' if sys.platform == 'win32' else ''
 	return result
 	
-def node_description (ctx):
-	result = ctx.text ("description")
-	if not result:
-		result = ''
-	return result
-
 class SYSTEM_VERSION:
 # Description: ecf version information
 
@@ -81,7 +75,7 @@ class LIBRARY:
 
 		self.platform = platform.name ()
 
-		self.description = node_description (ctx)
+		self.description = ctx.text ("description") or ''
 
 		for name in self.platform_attributes:
 			value = ctx.attribute ("condition/platform/@" + name)
@@ -326,8 +320,7 @@ class SYSTEM_INFO:
 class EIFFEL_CONFIG_FILE:
 
 # Constants
-	Export_tag = 'export:'
-	Empty_dict = dict ()
+	Export_prefix = 'export_'
 
 # Initialization
 	def __init__ (self, ecf_path, ecf_table = dict (), ise_platform = None):
@@ -443,32 +436,12 @@ class EIFFEL_CONFIG_FILE:
 		return result
 
 	def __new_export_table (self):
-		# list of export paths defined in target[1]/description
-		# Used for C/C++ library/include paths.
-
-		# Example from ID3-tags.pecf:
-		#	target:
-		#		name = EL_id3_tag
-		#		description:
-		#			"""
-		#				export:
-		#					ID3_LIB = $EIFFEL/external/C++/id3lib*
-		#					LIB_ID3TAG = $EIFFEL/external/C/libid3tag*
-		#			"""
-		
-		line_list = node_description (self.target_ctx).split ('\n')
-		try:
-			i = line_list.index (self.Export_tag)
-			result = dict ()
-			for line in line_list [i + 1:]:
-				nv_pair = line.split ('=')
-				if len (nv_pair) == 2:
-					name = nv_pair [0].strip()
-					if not name in os.environ:
-						result [name] = self.__new_expanded_export (result, name, nv_pair [1].strip())
-		except ValueError:
-			result = self.Empty_dict
-					
+		# Export paths defined by variables in the selected target
+		result = dict ()
+		xpath = "variable[starts-with(@name, '%s')]" % self.Export_prefix
+		for ctx in self.target_ctx.context_list (xpath):
+			name = ctx.attribute ('@name') [len (self.Export_prefix):]
+			result [name] = self.__new_expanded_export (result, name, ctx.attribute ('@value'))
 		return result
 
 	def __new_expanded_export (self, export_table, name, a_path):

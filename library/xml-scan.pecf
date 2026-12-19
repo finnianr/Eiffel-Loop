@@ -33,11 +33,6 @@ system:
 		"""
 	target:
 		name = EL_xml_scan
-		description:
-			"""
-				export:
-					C_EXPAT = $EIFFEL_LOOP/contrib/C/Expat
-			"""
 		root:
 			all_classes = true
 

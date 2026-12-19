@@ -30,13 +30,6 @@ system:
 			"""
 				The source code for both libid3tag and id3lib is under $EIFFEL/external
 				but the compiled libraries are under $EIFFEL_LOOP/contrib
-			
-				export:
-					EXT_CPP_ID3LIB = $EIFFEL/external/C++/id3lib*
-					EL_CPP_ID3LIB = $EIFFEL_LOOP/contrib/C++/id3lib
-					EXT_C_ID3TAG = $EIFFEL/external/C/libid3tag*
-					EL_C_ID3TAG = $EIFFEL_LOOP/contrib/C/libid3tag
-					OS_SPEC = spec/$ISE_PLATFORM
 			"""
 		option:
 			syntax = standard; full_class_checking = false; void_safety = none
