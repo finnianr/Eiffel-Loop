@@ -16,12 +16,6 @@ system:
 		"""
 	target:
 		name = EL_image_utils
-		description:
-			"""
-				export:
-					C_IMAGE_UTILS = $EIFFEL_LOOP/C_library/image-utils
-					CAIRO_LIB = $EIFFEL_LOOP/contrib/C/Cairo*
-			"""
 		root:
 			all_classes = true
 		option:
@@ -29,6 +23,11 @@ system:
 			trace = false; debug = false; warning = true
 			assertions:
 				precondition = true; postcondition = true; check = true; invariant = true
+
+		# define environment variables for C externals
+		environment:
+			C_IMAGE_UTILS = "$EIFFEL_LOOP/C_library/image-utils"
+			CAIRO_LIB = "$EIFFEL_LOOP/contrib/C/Cairo*"
 
 		# Common includes
 		external_include:

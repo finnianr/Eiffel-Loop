@@ -29,7 +29,7 @@ Test class ${VTD_XML_AUTOTEST_APP}
 			<void_safety support="none"/>
 		</capability>
 
-		<!--define environment variables for C externals-->
+		<!-- C externals-->
 		<variable name = "export_C_VTD2EIFFEL" value = "$EIFFEL_LOOP/C_library/vtd2eiffel"/>
 		<variable name = "export_C_VTD_XML" value = "$EIFFEL_LOOP/contrib/C/VTD-XML*"/>
 		

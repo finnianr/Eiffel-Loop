@@ -33,11 +33,6 @@ system:
 		"""
 	target:
 		name = EL_taglib
-		description:
-			"""
-				export:
-					CPP_TAGLIB = $EIFFEL/external/C++/taglib*
-			"""
 		option:
 			syntax = standard; full_class_checking = false; void_safety = none
 			trace = false; debug = false; warning = true
@@ -46,6 +41,10 @@ system:
 		root:
 			all_classes = true
 
+		# C externals
+		environment:
+			CPP_TAGLIB = "$EIFFEL/external/C++/taglib*"
+			
 		windows_externals:
 			external_include:
 				location = "$(CPP_TAGLIB)\\taglib"

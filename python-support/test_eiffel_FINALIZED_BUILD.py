@@ -34,14 +34,13 @@ check ("f_code_tar_unix_path", build.f_code_tar_unix_path () == "build/F_code-%s
 
 check ("4_parts", build.system.version ().long_string ('.').count ('.') == 3) 
 
-# config.print_export_path_dict ('var_names')
+#config.print_export_path_dict ('var_names')
 var_names = {
 	'C_EXPAT' : 'Expat',
 	'C_LIB_CURL' : 'cURL',
 	'C_NET_ADAPTOR' : 'network-adapter',
 	'C_VTD2EIFFEL' : 'vtd2eiffel',
 	'C_VTD_XML' : 'VTD-XML-2.7',
-	'C_ZLIB' : 'zlib'
 }
 check_C_library_paths (var_names)
 

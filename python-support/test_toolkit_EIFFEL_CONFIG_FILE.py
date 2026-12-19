@@ -17,14 +17,13 @@ config.set_export_paths ()
 # config.print_export_path_dict ('var_names')
 
 var_names = {
-	'CAIRO_LIB' : 'Cairo',
+	'CAIRO_LIB' : 'Cairo-1.12.16',
 	'C_EXPAT' : 'Expat',
+	'C_IMAGE_UTILS' : 'image-utils',
 	'C_LIB_CURL' : 'cURL',
 	'C_NET_ADAPTOR' : 'network-adapter',
 	'C_VTD2EIFFEL' : 'vtd2eiffel',
-	'C_VTD_XML' : 'VTD-XML',
-	'C_ZLIB' : 'zlib',
-	'EL_C_LIB' : 'C_library',
-	'LIB_CURL' : 'cURL'
+	'C_VTD_XML' : 'VTD-XML-2.7'
 }
+
 check_C_library_paths (var_names)

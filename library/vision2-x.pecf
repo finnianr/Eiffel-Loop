@@ -17,18 +17,17 @@ system:
 		"""
 	target:
 		name = EL_vision2_x
-		description:
-			"""
-				export:
-					C_GTK_INIT = $EIFFEL_LOOP/C_library/gtk-init
-					CAIRO_LIB = $EIFFEL_LOOP/contrib/C/Cairo*
-			"""
 		root:
 			all_classes = true
 		option:
 			warning = true; syntax = standard; full_class_checking = false; void_safety = none
 			assertions:
 				precondition = true; postcondition = true; check = false; invariant = false
+
+		# C externals
+		environment:
+			C_GTK_INIT = "$EIFFEL_LOOP/C_library/gtk-init"
+			CAIRO_LIB = "$EIFFEL_LOOP/contrib/C/Cairo*"
 
 		unix_externals:
 			external_include:

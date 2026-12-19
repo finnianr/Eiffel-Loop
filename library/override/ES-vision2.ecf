@@ -8,10 +8,6 @@ Override of EiffelVision2 for use with Eiffel-Loop Vision2
 EiffelVision2: Multiplatform graphical library of reusable components for Eiffel.
 Copyright (c) 1984-2006, Eiffel Software and others.
 Eiffel Forum License v2 (see http://www.eiffel.com/licensing/forum.txt).
-
-export:
-	VISION2_IMP = $ISE_LIBRARY/library/vision2/implementation
-	LIB_VISION2 = $ISE_LIBRARY/library/vision2
 		</description>
 		<root all_classes = "true"/>
 		<file_rule>
@@ -23,6 +19,11 @@ export:
 			<warning name = "syntax" enabled = "false"/>
 		</option>
 		<setting name = "dotnet_naming_convention" value = "true"/>
+
+		<!--define environment variables for C externals-->
+		<variable name = "export_VISION2_IMP" value = "$ISE_LIBRARY/library/vision2/implementation"/>
+		<variable name = "export_LIB_VISION2" value = "$ISE_LIBRARY/library/vision2"/>
+
 		<external_include location = "$(LIB_VISION2)\spec\include">
 			<condition>
 				<platform value = "windows"/>

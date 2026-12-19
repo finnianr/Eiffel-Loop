@@ -6,6 +6,8 @@ build_info_path = "source/root/build_info.e"
 
 image_utils_path = "$EIFFEL_LOOP/C_library/image-utils/spec/$ISE_PLATFORM"
 
+ecf = 'test.ecf'
+
 if os.name == "nt":
 	# 'PATH' label must be UPPERCASE
 	append_to_path (image_utils_path)

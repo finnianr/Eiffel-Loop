@@ -21,16 +21,16 @@ build.print_c_libraries ()
 
 # config.print_export_path_dict ('var_names')
 var_names = {
-	'CAIRO_LIB' : 'Cairo',
+	'CAIRO_LIB' : 'Cairo-1.12.16',
 	'C_EXPAT' : 'Expat',
-	'C_GTK_INIT' :  'gtk-init',
+	'C_GTK_INIT' : 'gtk-init',
 	'C_IMAGE_UTILS' : 'image-utils',
 	'C_LIB_CURL' : 'cURL',
 	'C_NET_ADAPTOR' : 'network-adapter',
 	'C_VTD2EIFFEL' : 'vtd2eiffel',
-	'C_VTD_XML' : 'VTD-XML',
-	'C_ZLIB' : 'zlib',
+	'C_VTD_XML' : 'VTD-XML-2.7',
 	'LIB_VISION2' : 'vision2',
-	'VISION2_IMP' : 'implementation'
+	'VISION2_IMP' : 'implementation',
 }
+
 check_C_library_paths (var_names)

@@ -17,11 +17,6 @@ system:
 		"""
 	target:
 		name = EL_network
-		description:
-			"""
-				export:
-					C_NET_ADAPTOR = $EIFFEL_LOOP/C_library/network-adapter
-			"""
 		root:
 			all_classes = true
 		option:

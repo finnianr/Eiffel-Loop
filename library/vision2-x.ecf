@@ -12,15 +12,15 @@ CLUSTERS
 * Widget extensions
 	</description>
 	<target name = "EL_vision2_x">
-		<description>
-export:
-	C_GTK_INIT = $EIFFEL_LOOP/C_library/gtk-init
-	CAIRO_LIB = $EIFFEL_LOOP/contrib/C/Cairo*
-		</description>
 		<root all_classes = "true"/>
 		<option warning = "true" syntax = "standard" full_class_checking = "false" void_safety = "none">
 			<assertions precondition = "true" postcondition = "true" check = "false" invariant = "false"/>
 		</option>
+
+		<!--C externals-->
+		<variable name = "export_C_GTK_INIT" value = "$EIFFEL_LOOP/C_library/gtk-init"/>
+		<variable name = "export_CAIRO_LIB" value = "$EIFFEL_LOOP/contrib/C/Cairo*"/>
+		
 		<external_include location = "$(C_GTK_INIT)/source">
 			<condition>
 				<platform value = "unix"/>

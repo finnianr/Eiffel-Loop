@@ -28,14 +28,13 @@ Special thanks to [https://github.com/scotchi Scott Wheeler], the original autho
 for his kind assistance and and support in creating this Eiffel binding.
 	</description>
 	<target name = "EL_taglib">
-		<description>
-export:
-	CPP_TAGLIB = $EIFFEL/external/C++/taglib*
-		</description>
 		<option syntax = "standard" full_class_checking = "false" void_safety = "none" trace = "false" debug = "false" warning = "true">
 			<assertions precondition = "true" postcondition = "true" check = "true" invariant = "true"/>
 		</option>
 		<root all_classes = "true"/>
+		<!-- C externals-->
+		<variable name = "export_CPP_TAGLIB" value = "$EIFFEL/external/C++/taglib*"/>
+
 		<external_include location = "$(CPP_TAGLIB)\taglib">
 			<condition>
 				<platform value = "windows"/>

@@ -11,11 +11,6 @@ system:
 		"""
 	target:
 		name = curl
-		description:
-			"""
-				export:
-					LIB_CURL = $ISE_LIBRARY/library/cURL
-			"""
 		root:
 			all_classes = true
 		option:
@@ -27,6 +22,10 @@ system:
 			location = "$(LIB_CURL)\\spec\\include"
 			condition:
 				platform = windows
+
+		# C externals
+		environment:
+			LIB_CURL = "$ISE_LIBRARY/library/cURL"
 
 		external_object:
 			location = "$(LIB_CURL)/spec/$(ISE_PLATFORM)/lib/eiffel_curl.o"
