@@ -22,6 +22,7 @@ script_names = [
 	'ec_write_set_environ',
 	'ec_write_software_version',
 	'gedit_github_version',
+	'install_estudio_launcher',
 	'toggle_display_settings'
 ]
 
