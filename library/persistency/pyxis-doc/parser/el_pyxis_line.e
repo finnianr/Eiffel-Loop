@@ -211,6 +211,11 @@ feature -- Status query
 			Result := count > 1 and then area [end_index - 1] = ':'
 		end
 
+--	is_whitespace: BOOLEAN
+--		do
+--			
+--		end
+
 feature {STRING_HANDLER, EL_PYXIS_PARSER} -- Implementation
 
 	element_name: detachable STRING

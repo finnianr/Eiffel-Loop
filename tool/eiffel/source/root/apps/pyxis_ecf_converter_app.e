@@ -5,7 +5,7 @@ note
 		
 		Usage:
 		
-			el_eiffel -pecf_to_xml -in <project.pecf> [-out <name>]
+			el_eiffel -pecf_to_xml -in <pecf-path> [-out <ecf-path>]
 
 	]"
 

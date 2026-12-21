@@ -32,7 +32,8 @@ feature {NONE} -- Initialization
 				["eiffel_pecf", agent test_eiffel_pecf],
 				["excluded_value_conditions", agent test_excluded_value_conditions],
 				["graphical_pecf", agent test_graphical_pecf],
-				["id3_tags_pecf", agent test_id3_tags_pecf]
+				["id3_tags_pecf", agent test_id3_tags_pecf],
+				["tag_lib_pecf", agent test_tag_lib_pecf]
 			>>)
 		end
 
@@ -175,7 +176,7 @@ feature -- Tests
 			if attached ecf_xdoc.context_list ("//cluster [@recursive='true']") as list then
 				assert ("4 recursive", list.count = 4)
 			end
-			across ecf_xdoc.context_list ("/system/target/cluster [@name='Test_common']") as cluster loop
+			across ecf_xdoc.context_list ("/system/target/cluster [@name='test_common']") as cluster loop
 				across @ cluster.node.context_list ("cluster") as sub_cluster loop
 					name := @ sub_cluster.node ["name"]
 					location := @ sub_cluster.node ["location"]
@@ -199,10 +200,10 @@ feature -- Tests
 			else
 				assert ("found variable eapml_limb_type", False)
 			end
-			if attached ecf_xdoc.find_node ("/system/target/cluster[@name='Test_common']") as cluster then
+			if attached ecf_xdoc.find_node ("/system/target/cluster[@name='test_common']") as cluster then
 				assert ("is source/common", cluster ["location"].as_string_8.ends_with ("source/common"))
 			else
-				assert ("found Test_common cluster", False)
+				assert ("found test_common cluster", False)
 			end
 			assert ("is console-application.ecf", has_precompile (ecf_xdoc, "console-application.ecf"))
 		end
@@ -274,13 +275,43 @@ feature -- Tests
 				covers/{CLUSTER_TREE_ECF_LINES}.set_from_line,
 				covers/{SYSTEM_ECF_LINES}.set_from_line
 			]"
+		do
+			assert_valid_externals ("library/ID3-tags.pecf", "", 5, 4, 6)
+		end
+
+	test_tag_lib_pecf
+		-- PYXIS_ECF_PARSER_TEST_SET.tag_lib_pecf
+		note
+			testing: "[
+				covers/{PYXIS_ECF_PARSER}.call_state_procedure,
+				covers/{ENVIRONMENT_ECF_LINES}.set_from_line,
+				covers/{CLUSTER_TREE_ECF_LINES}.set_from_line,
+				covers/{SYSTEM_ECF_LINES}.set_from_line
+			]"
+		do
+			assert_valid_externals ("library/TagLib.pecf", "ISE_LIBRARY", 1, 1, 9)
+		end
+
+feature {NONE} -- Implementation
+
+	assert_parsed_xdoc (ecf_xdoc: EL_XML_DOC_CONTEXT)
+		do
+			assert_32 (ecf_xdoc.file_path.base + " parsed OK", not ecf_xdoc.parse_failed)
+		end
+
+	assert_valid_externals (
+		pecf_path: FILE_PATH; variable_list: STRING; a_variable_count, a_eiffel_count, a_external_count: INTEGER
+	)
 		local
-			ecf_xdoc: EL_XML_DOC_CONTEXT; eiffel_count, variable_count, external_count: INTEGER;
+			ecf_xdoc: EL_XML_DOC_CONTEXT; eiffel_count, variable_count, external_count: INTEGER
 			value, name, location, variable_reference: STRING
 			variable_reference_set: EL_HASH_SET [STRING]
 		do
-			ecf_xdoc := new_ecf_xdoc ("library/ID3-tags.pecf")
+			ecf_xdoc := new_ecf_xdoc (pecf_path)
 			create variable_reference_set.make_equal (5)
+			across variable_list.split (',') as var_name loop
+				variable_reference_set.put (var_name)
+			end
 			across ecf_xdoc.context_list ("//variable[starts-with(@name, 'export_')]") as variable loop
 				value := @ variable.node ["value"]
 				lio.put_index_labeled_string (@ variable.cursor_index, Void, value)
@@ -295,8 +326,8 @@ feature -- Tests
 				variable_reference.insert_string (name, 3)
 				variable_reference_set.put (variable_reference)
 			end
-			assert ("5 variables", variable_count = 5)
-			assert ("4 eiffel variables", eiffel_count = 4)
+			assert ("variable count is " + a_variable_count.out, variable_count = a_variable_count)
+			assert ("variables starting with $EIFFEL is " + a_eiffel_count.out, eiffel_count = a_eiffel_count)
 			across << "external_include", "external_object" >> as element loop
 				across ecf_xdoc.context_list ("//" + element) as l_external loop
 					location := @ l_external.node ["location"]
@@ -304,14 +335,7 @@ feature -- Tests
 					assert ("has some reference", across variable_reference_set as variable some location.has_substring (variable) end)
 				end
 			end
-			assert ("x external elements", external_count = 6)
-		end
-
-feature {NONE} -- Implementation
-
-	assert_parsed_xdoc (ecf_xdoc: EL_XML_DOC_CONTEXT)
-		do
-			assert_32 (ecf_xdoc.file_path.base + " parsed OK", not ecf_xdoc.parse_failed)
+			assert ("external location count containing variable is " + a_external_count.out, external_count = a_external_count)
 		end
 
 	has_precompile (ecf_xdoc: EL_XML_DOC_CONTEXT; name: STRING): BOOLEAN

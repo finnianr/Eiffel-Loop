@@ -3,7 +3,7 @@
 	<description>Eiffel Development Utilities</description>
 	<target name="classic">
 		<root class="APPLICATION_ROOT" feature="make"/>
-		<version major="2" minor="3" release="7" build="530" company="Eiffel-Loop" product="eiffel" copyright="Finnian Reilly"/>
+		<version major="2" minor="3" release="7" build="529" company="Eiffel-Loop" product="eiffel" copyright="Finnian Reilly"/>
 		<option trace="false" debug="false" warning="warning" full_class_checking="false" syntax="standard">
 			<assertions precondition="true" postcondition="true" check="true" invariant="true"/>
 		</option>
@@ -34,7 +34,7 @@
 		<library name="el_file_process" location="$EIFFEL_LOOP\library\file-processing.ecf" readonly="false"/>
 		<library name="el_i18n" location="$EIFFEL_LOOP\library\i18n.ecf" readonly="false">
 			<option>
-				<assertions precondition="true" postcondition="true"/>
+				<assertions precondition = "true" postcondition = "true" check = "false" invariant = "false"/>
 			</option>
 		</library>
 		<library name="el_logging" location="$EIFFEL_LOOP\library\logging.ecf" readonly="false"/>

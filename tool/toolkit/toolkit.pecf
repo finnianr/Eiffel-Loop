@@ -47,7 +47,7 @@ system:
 			line_generation = false
 		capability:
 			concurrency:
-				support = thread; use = thread
+				support = thread
 			void_safety:
 				support = none
 

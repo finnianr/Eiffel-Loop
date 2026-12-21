@@ -109,8 +109,10 @@ feature {NONE} -- Implemenatation
 				else
 					if line.is_element then
 						group_exit
+						call_state_procedure (line)
+					else
+						Precursor (line)
 					end
-					Precursor (line)
 				end
 			elseif attached line.element_name as tag and then Name.externals_set.has (tag) then
 				c_platform := sg.super_8 (tag).substring_to ('_')

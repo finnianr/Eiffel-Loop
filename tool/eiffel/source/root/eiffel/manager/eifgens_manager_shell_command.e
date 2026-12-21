@@ -64,7 +64,7 @@ feature {NONE} -- Commands
 			install_command: EL_OS_COMMAND
 		do
 			create install_command.make_with_name (
-				"ec_install_app", "python -m eiffel_loop.scripts.ec_install_app --f_code --install /usr/local/bin"
+				"ec_install_app", "python3 -m eiffel_loop.scripts.ec_install_app --f_code --install /usr/local/bin"
 			)
 			install_command.execute
 		end
