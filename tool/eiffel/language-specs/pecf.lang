@@ -380,6 +380,7 @@
 			<keyword>assembly</keyword>
 			<keyword>assertions</keyword>
 			<keyword>build</keyword>
+			<keyword>cflag</keyword>
 			<keyword>class</keyword>
 			<keyword>class_option</keyword>
 			<keyword>cluster</keyword>
@@ -408,10 +409,12 @@
 			<keyword>include</keyword>
 			<keyword>libraries</keyword>
 			<keyword>library</keyword>
+			<keyword>linker_flag</keyword>
 			<keyword>mapping</keyword>
 			<keyword>multithreaded</keyword>
 			<keyword>renaming_map</keyword>
 			<keyword>note</keyword>
+			<keyword>object</keyword>
 			<keyword>option</keyword>
 			<keyword>override</keyword>
 			<keyword>overrides</keyword>

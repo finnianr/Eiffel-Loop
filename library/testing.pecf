@@ -23,9 +23,12 @@ system:
 			trace = false; debug = false; warning = warning
 			assertions:
 				precondition = true; postcondition = true; check = true; invariant = true
+
 		capability:
 			concurrency:
-				support = thread; use = thread
+				support = thread
+			void_safety:
+				support = none
 
 		# ISE libraries
 		libraries:

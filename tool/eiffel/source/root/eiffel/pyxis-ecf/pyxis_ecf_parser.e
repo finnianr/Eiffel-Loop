@@ -56,9 +56,9 @@ feature {NONE} -- Implemenatation
 			equal_index := line.index_of_equals
 
 			if attached c_platform as platform then
-				-- Add platform condition to externals group and unindent
+			-- Add platform condition to externals group and unindent
 				if a_line /= line and then line.indent_count = c_platform_indent and line.is_element then
-					-- Exit C compile group of lines
+				-- Exit C compile group of lines
 					c_platform := Void; c_platform_indent := 0
 					call_state_procedure (line)
 
@@ -114,7 +114,7 @@ feature {NONE} -- Implemenatation
 						Precursor (line)
 					end
 				end
-			elseif attached line.element_name as tag and then Name.externals_set.has (tag) then
+			elseif attached line.element_name as tag and then Name.externals_platform_set.has (tag) then
 				c_platform := sg.super_8 (tag).substring_to ('_')
 				c_platform_indent := line.indent_count
 			else
@@ -143,15 +143,21 @@ feature {NONE} -- Implemenatation
 				line.replace (text)
 				Precursor (line)
 
-			elseif attached line.element_name as tag
-				and then attached Expansion_table as table
-				and then table.has_key (tag) and then attached table.found_item as group
-				and then attached group.tag_name as ecf_tag_name
-			then
-				line.rename_element (ecf_tag_name)
-				group.reset; group.set_indent (line.indent_count)
-				grouped_lines_stack.put (group)
-				Precursor (line)
+			elseif attached line.element_name as tag then
+				if c_platform_indent.to_boolean and then Name.externals_set.has (tag) then
+					line.insert_prefix (External_prefix)
+					Precursor (line)
+				elseif attached Expansion_table as table
+					and then table.has_key (tag) and then attached table.found_item as group
+					and then attached group.tag_name as ecf_tag_name
+				then
+					line.rename_element (ecf_tag_name)
+					group.reset; group.set_indent (line.indent_count)
+					grouped_lines_stack.put (group)
+					Precursor (line)
+				else
+					Precursor (line)
+				end
 			else
 				Precursor (line)
 			end

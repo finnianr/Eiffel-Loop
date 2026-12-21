@@ -30,27 +30,27 @@ system:
 			CAIRO_LIB = "$EIFFEL_LOOP/contrib/C/Cairo*"
 
 		unix_externals:
-			external_include:
+			include:
 				location = "$(C_GTK_INIT)/source"
-			external_include:
+			include:
 				location = "cairo.h"
-			external_linker_flag:
+			linker_flag:
 				value = "-lcairo -lXrandr -lX11"
-			external_linker_flag:
-				location = "-L$(C_GTK_INIT)/spec/$(ISE_PLATFORM) -lgtkinit"
+			linker_flag:
+				value = "-L$(C_GTK_INIT)/spec/$(ISE_PLATFORM) -lgtkinit"
 
 		windows_externals:
-			external_include:
+			include:
 				location = "$(CAIRO_LIB)/include/atk-1.0"
-			external_include:
+			include:
 				location = "$(CAIRO_LIB)/include/cairo"
-			external_include:
+			include:
 				location = "$(CAIRO_LIB)/include/glib-2.0"
-			external_include:
+			include:
 				location = "$(CAIRO_LIB)/include/gtk-3.0"
-			external_include:
+			include:
 				location = "$(CAIRO_LIB)/include/gdk-pixbuf-2.0"
-			external_include:
+			include:
 				location = "$(CAIRO_LIB)/include/pango-1.0"
 
 		# ISE libraries

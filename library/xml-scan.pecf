@@ -42,9 +42,12 @@ system:
 			trace = false; debug = false; warning = warning
 			assertions:
 				precondition = true; postcondition = true; check = true; invariant = true
+
 		capability:
 			concurrency:
-				support = thread; use = thread
+				support = thread
+			void_safety:
+				support = none
 
 		# C externals
 		environment:
@@ -56,16 +59,14 @@ system:
 
 		external_cflag:
 			value = "-DXML_BUILDING_EXPAT"
+			
+		unix_externals:
+			linker_flag:
+				value = "-L$(C_EXPAT)/spec/$(ISE_PLATFORM) -lexpat"
 
-		external_linker_flag:
-			value = "-L$(C_EXPAT)/spec/$(ISE_PLATFORM) -lexpat"
-			condition:
-				platform = unix
-
-		external_object:
-			location = "$(C_EXPAT)/spec/$(ISE_PLATFORM)/expat.lib"
-			condition:
-				platform = windows
+		windows_externals:
+			object:
+				location = "$(C_EXPAT)/spec/$(ISE_PLATFORM)/expat.lib"
 
 		# ISE libraries
 		library: 

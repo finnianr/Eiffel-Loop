@@ -50,27 +50,27 @@ system:
 		# libid3 and libid3tag includes
 		windows_externals:
 			# For Windows: libid3 and libid3tag externals
-			external_include: 
+			include: 
 				location = "$(EXT_CPP_ID3LIB)\\include"
-			external_cflag:
+			cflag:
 				value = "-DID3LIB_LINKOPTION=1 -DWIN32 -EHsc"
-			external_object:
+			object:
 				location = "$(EL_CPP_ID3LIB)/$(OS_SPEC)/id3.lib"
-			external_include:
+			include:
 				location = "$(EXT_C_ID3TAG)"
-			external_object:
+			object:
 				location = "$(EL_C_ID3TAG)/$(OS_SPEC)/id3tag.lib"
 
 		unix_externals:
 			# For Unix: libid3 and libid3tag externals
-			external_include: 
+			include: 
 				location = "$(EXT_CPP_ID3LIB)/include"
-			external_linker_flag:
+			linker_flag:
 				value = "-L$(EL_CPP_ID3LIB)/$(OS_SPEC) -lid3"
 
-			external_include:
+			include:
 				location = "$(EXT_C_ID3TAG)"
-			external_linker_flag:
+			linker_flag:
 				value = "-L$(EL_C_ID3TAG)/$(OS_SPEC) -lid3tag"
 				description: 
 					"""
@@ -78,7 +78,7 @@ system:
 						Only link against a static library. If linked against a shared object library
 						GetRawText() routine will return null for utf8 strings.
 					"""
-			external_linker_flag:
+			linker_flag:
 				value = "-L$(ISE_LIBRARY)/C_library/zlib -lz"
 
 		# ISE libraries

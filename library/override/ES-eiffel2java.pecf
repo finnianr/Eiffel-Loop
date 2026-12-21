@@ -29,13 +29,13 @@ system:
 			location = "$(JDK_HOME)/include"
 
 		unix_externals:
-			external_include: 
+			include: 
 				location = "$(JDK_HOME)/include/linux"
-			external_cflag:
+			cflag:
 				value = "-Wno-write-strings"
 
 		windows_externals:		
-			external_include: 
+			include: 
 				location = "$(JDK_HOME)/include/win32"
 
 		libraries:

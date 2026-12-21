@@ -3,7 +3,7 @@
 	<description>Eiffel Development Utilities</description>
 	<target name="classic">
 		<root class="APPLICATION_ROOT" feature="make"/>
-		<version major="2" minor="3" release="7" build="529" company="Eiffel-Loop" product="eiffel" copyright="Finnian Reilly"/>
+		<version major="2" minor="4" release="1" build="529" company="Eiffel-Loop" product="eiffel" copyright="Finnian Reilly"/>
 		<option trace="false" debug="false" warning="warning" full_class_checking="false" syntax="standard">
 			<assertions precondition="true" postcondition="true" check="true" invariant="true"/>
 		</option>

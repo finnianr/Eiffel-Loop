@@ -30,13 +30,15 @@ system:
 			all_classes = true
 		option:
 			namespace = "Eiffel-Loop.Library.VTD-XML"
-			syntax = standard; full_class_checking = false; void_safety = none
-			trace = false; debug = false; warning = warning
+			syntax = standard; full_class_checking = false; trace = false; debug = false; warning = warning
 			assertions:
 				precondition = true; postcondition = true; check = true; invariant = true
+
 		capability:
 			concurrency:
-				support = thread; use = thread
+				support = thread
+			void_safety:
+				support = none
 
 		# C externals
 		environment:
@@ -53,11 +55,11 @@ system:
 			location = "$(C_VTD2EIFFEL)/source"
 
 		windows_externals:
-			external_object:
+			object:
 				location = "$(C_VTD2EIFFEL)/spec/$(ISE_PLATFORM)/vtd-xml.lib"
 		
 		unix_externals:
-			external_linker_flag:
+			linker_flag:
 				value = "-L$(C_VTD2EIFFEL)/spec/$(ISE_PLATFORM) -lvtd-xml"
 		
 		# ISE libraries

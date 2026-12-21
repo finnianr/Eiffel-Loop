@@ -24,9 +24,10 @@ system:
 
 		option:
 			syntax = standard; full_class_checking = false; trace = false; debug = false; warning = warning
+
 		capability:
 			concurrency:
-				support = thread; use = thread
+				support = thread
 			void_safety:
 				support = none
 

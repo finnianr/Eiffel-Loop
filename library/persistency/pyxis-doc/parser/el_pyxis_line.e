@@ -68,8 +68,16 @@ feature -- Measurement
 		end
 
 	start_index: INTEGER
+		-- start index of text after tabs
 
 feature -- Element change
+
+	insert_prefix (a_prefix: STRING)
+		do
+			insert_string (a_prefix, start_index)
+			count := count + a_prefix.count
+			end_index := end_index + a_prefix.count
+		end
 
 	rename_element (tag_name: STRING)
 		local

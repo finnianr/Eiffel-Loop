@@ -35,6 +35,8 @@ feature {NONE} -- Constants
 			]"
 		end
 
+	External_prefix: STRING = "external_"
+
 	File_rule_template: EL_TEMPLATE [STRING]
 		once
 			Result := "[

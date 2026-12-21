@@ -23,7 +23,7 @@ def normalize_location(value):
 
 
 def normalize_attribute(name, value):
-    if name == "name":
+    if name in ("name", "library_target", "uuid"):
         return value.casefold()
     if name == "location":
         return normalize_location(value)

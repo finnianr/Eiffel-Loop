@@ -27,7 +27,9 @@ system:
 				precondition = true; postcondition = true; check = true; invariant = true
 		capability:
 			concurrency:
-				support = thread; use = thread
+				support = thread
+			void_safety:
+				support = none
 
 		# define environment variables for C externals
 		environment:
@@ -38,9 +40,9 @@ system:
 			location = "$(C_NET_ADAPTOR)/source"
 
 		windows_externals:
-			external_object:
+			object:
 				location = "$(C_NET_ADAPTOR)/spec/$(ISE_PLATFORM)/network-adapter.lib"
-			external_object:
+			object:
 				location = "IPHlpApi.lib"
 		
 		# ISE libraries

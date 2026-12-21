@@ -26,7 +26,8 @@ feature {NONE} -- Initialization
 		do
 			Precursor
 			excluded_.append_character ('_')
-			externals_set := << unix_externals, windows_externals >>
+			externals_platform_set := << unix_externals, windows_externals >>
+			externals_set := << cflag, include, object, linker_flag >>
 			related_tags := <<
 				assertions, debugging, class_option, condition, custom, debug_, debugging, option, renaming, renaming_map
 			>>
@@ -37,13 +38,27 @@ feature -- Access
 
 	C_attributes: ARRAY [STRING]
 
+	externals_platform_set: EL_HASH_SET [STRING]
+		-- element names defining platform group of external settings
+
 	externals_set: EL_HASH_SET [STRING]
+		-- set of external element names requiring `External_prefix'
 
 	related_tags: EL_HASH_SET [STRING]
 		-- library group related tags
 
 	excluded_: STRING
 		-- excluded value prefix
+
+feature -- External short names
+
+	cflag: STRING
+
+	include: STRING
+
+	object: STRING
+
+	linker_flag: STRING
 
 feature -- ECF names
 

@@ -36,25 +36,25 @@ system:
 			location = "$(C_IMAGE_UTILS)/source"
 
 		windows_externals:
-			external_include:
+			include:
 				location = "$(CAIRO_LIB)/include/cairo"
-			external_include:
+			include:
 				location = "$(CAIRO_LIB)/include/librsvg-2.0/librsvg"
-			external_include: 
+			include: 
 				location = "$(CAIRO_LIB)/include/glib-2.0"
-			external_include: 
+			include: 
 				location = "$(CAIRO_LIB)/lib/glib-2.0/include"
 
 		# Unix includes
 		unix_externals:
-			external_include:
+			include:
 				location = "/usr/include/cairo"
-			external_include:
+			include:
 				location = "/usr/include/librsvg-2.0/librsvg"
-			external_include:
+			include:
 				location = "/usr/include/glib-2.0"
 			# Needs to be a way to select the 32 bit version but how?
-			external_include: 
+			include: 
 				location = "/usr/lib/x86_64-linux-gnu/glib-2.0/include"
 
 		# For Windows

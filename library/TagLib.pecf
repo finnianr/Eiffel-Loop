@@ -46,26 +46,26 @@ system:
 			CPP_TAGLIB = "$EIFFEL/external/C++/taglib*"
 		
 		windows_externals:
-			external_include:
+			include:
 				location = "$(CPP_TAGLIB)\\taglib"
-			external_include:
+			include:
 				location = "$(CPP_TAGLIB)\\taglib\\mpeg\\id3v2"
-			external_include: 
+			include: 
 				location = "$(CPP_TAGLIB)\\taglib\\toolkit"
-			external_object:
+			object:
 				location = "$(CPP_TAGLIB)\\taglib\\spec\\$(ISE_PLATFORM)\\tag.lib"
 
 		# For Unix
 		unix_externals:
-			external_include:
+			include:
 				location = "$(CPP_TAGLIB)/taglib"
-			external_include:
+			include:
 				location = "$(CPP_TAGLIB)/taglib/mpeg/id3v2"
-			external_include:
+			include:
 				location = "$(CPP_TAGLIB)/taglib/toolkit"
-			external_object:
+			object:
 				location = "-L$(CPP_TAGLIB)/spec/$(ISE_PLATFORM) -ltag"
-			external_object:
+			object:
 				location = "-L$(ISE_LIBRARY)/C_library/zlib -lz"
 
 		# ISE libraries
