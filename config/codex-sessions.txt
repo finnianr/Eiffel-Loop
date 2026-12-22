@@ -10,3 +10,7 @@ codex resume 01a283b6-1c82-7790-b0c2-1dae42066ab9
 Created check_pecf.py
 codex resume 01a2941e-4fbb-7300-acc6-afc2f3b91819
 
+Created install_estudio_launcher.py
+codex resume 01a299cc-3113-7e13-9313-87e0edfa59f2
+
+
