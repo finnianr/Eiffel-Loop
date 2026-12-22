@@ -1,0 +1,79 @@
+
+Add the capability to the class PYXIS_ECF_PARSER
+
+to transform the following examples line groupings of Pyxis data for feeding into EL_PYXIS_PARSER 
+(/home/finnian/Dev/Eiffel/library/Eiffel-Loop/tool/eiffel/source/root/eiffel/pyxis-ecf/pyxis_ecf_parser.e)
+for transformation an XML ecf file.
+
+SO THIS
+
+		windows_distribution:
+			object:
+				location = "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/elimageutils.dll"
+				copy = "$location"
+				description:
+					"Windows implementation of C interface <image-utils.h>"
+			object:
+				location = "$(CAIRO_LIB)/spec/$(ISE_PLATFORM)/libcairo-2.dll"
+				copy = "$CAIRO_LIB/spec/$ISE_PLATFORM/*.dll"
+				description:
+					"Cairo DLL's for Windows"
+
+BECOMES
+		external_object:
+			location = "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/elimageutils.dll"
+			description:
+				"Windows implementation of C interface <image-utils.h>"
+			condition:
+				shared = true; platform = windows; copy = "$location"
+
+		external_object:
+			location = "$(CAIRO_LIB)/spec/$(ISE_PLATFORM)/libcairo-2.dll"
+			description:
+				"Cairo DLL's for Windows"
+			condition:
+				shared = true; platform = windows; copy = "$CAIRO_LIB/spec/$ISE_PLATFORM/*.dll"
+
+AND THIS
+		unix_distribution:
+			object:
+				location = "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/libelimageutils.so"
+				copy = "$location"
+				description:
+					"Unix implementation of C interface <image-utils.h>"
+BECOMES
+
+		external_object:
+			location = "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/libelimageutils.so"
+			description:
+				"Unix implementation of C interface <image-utils.h>"
+			condition:
+				shared = true; platform = unix; copy = "$location"
+				
+AND THIS
+
+		windows_distribution:
+			object:
+				location = "$ISE_LIBRARY\\studio\\spec\$ISE_PLATFORM\\bin\\libcurl.dll"
+				depends_1 = "$ISE_LIBRARY\\studio\\spec\$ISE_PLATFORM\\bin\\libeay32.dll"
+				depends_2 = "$ISE_LIBRARY\\studio\\spec\$ISE_PLATFORM\\bin\\ssleay32.dll"
+				copy = "$location"
+				description:
+					"Windows DLL for mteiffel_curl.lib"
+
+BECOMES
+		external_object:
+			location = "$ISE_LIBRARY\\studio\\spec\$ISE_PLATFORM\\bin\\libcurl.dll"
+			description:
+				"Windows DLL for mteiffel_curl.lib"
+			condition:
+				shared = true; platform = windows; copy = "$location"
+				depends_1 = "$ISE_LIBRARY\\studio\\spec\$ISE_PLATFORM\\bin\\libeay32.dll"
+				depends_2 = "$ISE_LIBRARY\\studio\\spec\$ISE_PLATFORM\\bin\\ssleay32.dll"
+
+Now complete the tests test_image_utils_pecf and test_es_curl_pecf in PYXIS_ECF_PARSER_TEST_SET
+(/home/finnian/Dev/Eiffel/library/Eiffel-Loop/tool/eiffel/source/test/set/pyxis_ecf_parser_test_set.e)
+to check if the *_distribution tags are working as expected.
+
+
+Do not build or compile anything. I will do that.

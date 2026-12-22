@@ -26,20 +26,23 @@ feature {NONE} -- Initialization
 		-- initialize `test_table'
 		do
 			make_named (<<
-				["backwards_compatibility", agent test_backwards_compatibility],
-				["c_externals_path", agent test_c_externals_path],
-				["eiffel2java_pecf", agent test_eiffel2java_pecf],
-				["eiffel_pecf", agent test_eiffel_pecf],
-				["excluded_value_conditions", agent test_excluded_value_conditions],
-				["graphical_pecf", agent test_graphical_pecf],
-				["id3_tags_pecf", agent test_id3_tags_pecf],
-				["tag_lib_pecf", agent test_tag_lib_pecf]
+				["backwards_compatibility",	agent test_backwards_compatibility],
+				["c_externals_path",				agent test_c_externals_path],
+				["eiffel2java_pecf",				agent test_eiffel2java_pecf],
+				["eiffel_pecf",					agent test_eiffel_pecf],
+				["excluded_value_conditions",	agent test_excluded_value_conditions],
+				["graphical_pecf",				agent test_graphical_pecf],
+				["id3_tags_pecf",					agent test_id3_tags_pecf],
+				["tag_lib_pecf",					agent test_tag_lib_pecf],
+				["image_utils_pecf",				agent test_image_utils_pecf],
+				["es_curl_pecf",					agent test_es_curl_pecf]
 			>>)
 		end
 
 feature -- Tests
 
 	test_backwards_compatibility
+		-- PYXIS_ECF_PARSER_TEST_SET.backwards_compatibility
 		local
 			ecf_xdoc: EL_XML_DOC_CONTEXT
 		do
@@ -49,6 +52,7 @@ feature -- Tests
 		end
 
 	test_c_externals_path
+		-- PYXIS_ECF_PARSER_TEST_SET.c_externals_path
 		-- library/image-utils.pecf
 		local
 			ecf_xdoc: EL_XML_DOC_CONTEXT; count: INTEGER
@@ -208,7 +212,22 @@ feature -- Tests
 			assert ("is console-application.ecf", has_precompile (ecf_xdoc, "console-application.ecf"))
 		end
 
+	test_es_curl_pecf
+		-- PYXIS_ECF_PARSER_TEST_SET.es_curl_pecf
+		local
+			ecf_xdoc: EL_XML_DOC_CONTEXT; bin_dir: STRING
+		do
+			ecf_xdoc := new_ecf_xdoc ("library/override/ES-cURL.pecf")
+			assert_distribution_count (ecf_xdoc, 1)
+			bin_dir := "$ISE_LIBRARY\studio\spec\$ISE_PLATFORM\bin\"
+			assert_distribution_object (
+				ecf_xdoc, bin_dir + "libcurl.dll", "Windows DLL for mteiffel_curl.lib", "windows", "$location",
+				<< bin_dir + "libeay32.dll", bin_dir + "ssleay32.dll" >>
+			)
+		end
+
 	test_excluded_value_conditions
+		-- PYXIS_ECF_PARSER_TEST_SET.excluded_value_conditions
 		-- override/ES-cURL.ecf
 		local
 			ecf_xdoc: EL_XML_DOC_CONTEXT; attribute_test: STRING
@@ -229,6 +248,7 @@ feature -- Tests
 		end
 
 	test_graphical_pecf
+		-- PYXIS_ECF_PARSER_TEST_SET.graphical_pecf
 		local
 			ecf_xdoc: EL_XML_DOC_CONTEXT; l_xpath: STRING
 			location_steps: EL_PATH_STEPS
@@ -279,6 +299,27 @@ feature -- Tests
 			assert_valid_externals ("library/ID3-tags.pecf", "", 5, 4, 6)
 		end
 
+	test_image_utils_pecf
+		-- PYXIS_ECF_PARSER_TEST_SET.image_utils_pecf
+		local
+			ecf_xdoc: EL_XML_DOC_CONTEXT
+		do
+			ecf_xdoc := new_ecf_xdoc ("library/image-utils.pecf")
+			assert_distribution_count (ecf_xdoc, 3)
+			assert_distribution_object (
+				ecf_xdoc, "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/elimageutils.dll",
+				"Windows implementation of C interface <image-utils.h>", "windows", "$location", No_dependencies
+			)
+			assert_distribution_object (
+				ecf_xdoc, "$(CAIRO_LIB)/spec/$(ISE_PLATFORM)/libcairo-2.dll",
+				"Cairo DLL's for Windows", "windows", "$CAIRO_LIB/spec/$ISE_PLATFORM/*.dll", No_dependencies
+			)
+			assert_distribution_object (
+				ecf_xdoc, "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/libelimageutils.so",
+				"Unix implementation of C interface <image-utils.h>", "unix", "$location", No_dependencies
+			)
+		end
+
 	test_tag_lib_pecf
 		-- PYXIS_ECF_PARSER_TEST_SET.tag_lib_pecf
 		note
@@ -293,6 +334,38 @@ feature -- Tests
 		end
 
 feature {NONE} -- Implementation
+
+	assert_distribution_count (ecf_xdoc: EL_XML_DOC_CONTEXT; expected: INTEGER)
+		do
+			assert_parsed_xdoc (ecf_xdoc)
+			assert ("no windows wrapper", ecf_xdoc.context_list ("//windows_distribution").count = 0)
+			assert ("no unix wrapper", ecf_xdoc.context_list ("//unix_distribution").count = 0)
+			assert ("shared object count", ecf_xdoc.context_list (
+				Xpath.external_object #$ ["condition/custom[@name='shared']/@value='true'"]
+			).count = expected)
+		end
+
+	assert_distribution_object (
+		ecf_xdoc: EL_XML_DOC_CONTEXT; location, description_text, platform, copy_value: STRING; dependencies: ARRAY [STRING]
+	)
+		local
+			key: STRING
+		do
+			if attached ecf_xdoc.find_node (Xpath.external_object #$ ["@location='" + location + "'"]) as obj then
+				assert ("description", obj.query ("description/text()").as_string_8 ~ description_text)
+				assert ("one condition", obj.context_list ("condition").count = 1)
+				assert ("platform", obj.query ("condition/platform/@value").as_string_8 ~ platform)
+				assert ("shared", obj.query (Xpath.custom_value #$ ["shared"]).as_string_8 ~ "true")
+				assert ("copy", obj.query (Xpath.custom_value #$ ["copy"]).as_string_8 ~ copy_value)
+				assert ("custom count", obj.context_list ("condition/custom").count = dependencies.count + 2)
+				across dependencies as dependency loop
+					key := "depends_" + @ dependency.cursor_index.out
+					assert (key, obj.query (Xpath.custom_value #$ [key]).as_string_8 ~ dependency)
+				end
+			else
+				assert ("external object " + location, False)
+			end
+		end
 
 	assert_parsed_xdoc (ecf_xdoc: EL_XML_DOC_CONTEXT)
 		do
@@ -388,12 +461,22 @@ feature {NONE} -- Constants
 			create Result
 		end
 
+	No_dependencies: ARRAY [STRING]
+		once
+			create Result.make_empty
+		end
+
 	Renaming_table: EL_HASH_TABLE [STRING, STRING]
 		once
 			Result := <<
 				["JNI_ENVIRONMENT", "JAVA_ORB"],
 				["SHARED_JNI_ENVIRONMENT", "JAVA_SHARED_ORB"]
 			>>
+		end
+
+	Valid_platforms: EL_STRING_8_LIST
+		once
+			Result := "unix, windows"
 		end
 
 	Xpath: TUPLE [
@@ -409,11 +492,6 @@ feature {NONE} -- Constants
 			Result.named_option := "/system/target/option/%S[@name='%S']/@enabled"
 			Result.renaming_new_name := "renaming[@old_name='%S']/@new_name"
 			Result.setting := "/system/target/setting[@name='%S']/@value"
-		end
-
-	Valid_platforms: EL_STRING_8_LIST
-		once
-			Result := "unix, windows"
 		end
 
 end

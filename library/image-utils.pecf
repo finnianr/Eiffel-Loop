@@ -57,30 +57,27 @@ system:
 			include: 
 				location = "/usr/lib/x86_64-linux-gnu/glib-2.0/include"
 
-		# For Windows
-		# The following objects are excluded from being linked because they are intended for dynamic linking at runtime. 
-		# They are included to trigger SCons build scripts.
-		external_object:
-			location = "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/elimageutils.dll"
-			description:
-				"Windows implementation of C interface <image-utils.h>"
-			condition:
-				shared = true; platform = windows; copy = "$location"
+		# The following objects are excluded from being linked because they are intended for
+		# dynamic linking at runtime. They are included to trigger SCons build scripts.
+		
+		windows_distribution:
+			object:
+				location = "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/elimageutils.dll"
+				copy = "$location"
+				description:
+					"Windows implementation of C interface <image-utils.h>"
+			object:
+				location = "$(CAIRO_LIB)/spec/$(ISE_PLATFORM)/libcairo-2.dll"
+				copy = "$CAIRO_LIB/spec/$ISE_PLATFORM/*.dll"
+				description:
+					"Cairo DLL's for Windows"
 
-		external_object:
-			location = "$(CAIRO_LIB)/spec/$(ISE_PLATFORM)/libcairo-2.dll"
-			description:
-				"Cairo DLL's for Windows"
-			condition:
-				shared = true; platform = windows; copy = "$CAIRO_LIB/spec/$ISE_PLATFORM/*.dll"
-
-		# For Unix
-		external_object:
-			location = "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/libelimageutils.so"
-			description:
-				"Unix implementation of C interface <image-utils.h>"
-			condition:
-				shared = true; platform = unix; copy = "$location"
+		unix_distribution:
+			object:
+				location = "$(C_IMAGE_UTILS)/spec/$(ISE_PLATFORM)/libelimageutils.so"
+				copy = "$location"
+				description:
+					"Unix implementation of C interface <image-utils.h>"
 
 		library: 
 			base = "$ISE_LIBRARY/library/base/base.ecf"

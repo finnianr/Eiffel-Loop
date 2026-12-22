@@ -116,6 +116,8 @@ feature -- Pyxis ECF names
 
 	configuration_ns: STRING
 
+	copy_: STRING
+
 	debugging: STRING
 
 	disabled: STRING
@@ -134,9 +136,13 @@ feature -- Pyxis ECF names
 
 	sub_clusters: STRING
 
+	unix_distribution: STRING
+
 	unix_externals: STRING
 
 	warnings: STRING
+
+	windows_distribution: STRING
 
 	windows_externals: STRING
 

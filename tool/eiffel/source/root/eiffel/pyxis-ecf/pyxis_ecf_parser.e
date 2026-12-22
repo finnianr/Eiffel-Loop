@@ -40,13 +40,12 @@ create
 feature {NONE} -- Initialization
 
 	make (a_scanner: like scanner)
-			--
 		do
 			Precursor (a_scanner)
 			create grouped_lines_stack.make (3)
 		end
 
-feature {NONE} -- Implemenatation
+feature {NONE} -- Implementation
 
 	call_state_procedure (a_line: STRING)
 		local
@@ -55,7 +54,18 @@ feature {NONE} -- Implemenatation
 			line := to_pyxis_line (a_line)
 			equal_index := line.index_of_equals
 
-			if attached c_platform as platform then
+			if attached distribution_lines as distribution then
+				distribution.set_from_line (a_line, line)
+				-- Expanded lines must bypass distribution processing on re-entry.
+				distribution_lines := Void
+				across distribution as ln loop
+					call_state_procedure (ln)
+				end
+				if not distribution.is_finished then
+					distribution_lines := distribution
+				end
+
+			elseif attached c_platform as platform then
 			-- Add platform condition to externals group and unindent
 				if a_line /= line and then line.indent_count = c_platform_indent and line.is_element then
 				-- Exit C compile group of lines
@@ -114,19 +124,17 @@ feature {NONE} -- Implemenatation
 						Precursor (line)
 					end
 				end
-			elseif attached line.element_name as tag and then Name.externals_platform_set.has (tag) then
-				c_platform := sg.super_8 (tag).substring_to ('_')
-				c_platform_indent := line.indent_count
+			elseif attached line.element_name as tag then
+				if Name.externals_platform_set.has (tag) then
+					c_platform := sg.super_8 (tag).substring_to ('_')
+					c_platform_indent := line.indent_count
+				elseif tag ~ Name.windows_distribution or tag ~ Name.unix_distribution then
+					create distribution_lines.make (sg.super_8 (tag).substring_to ('_'), line.indent_count)
+				else
+					Precursor (line)
+				end
 			else
 				Precursor (line)
-			end
-		end
-
-	group_exit
-		do
-			if grouped_lines_stack.count > 0 then
-				grouped_lines_stack.item.exit
-				grouped_lines_stack.remove
 			end
 		end
 
@@ -196,6 +204,16 @@ feature {NONE} -- Implementation
 			>>
 		end
 
+feature {NONE} -- Grouped lines
+
+	group_exit
+		do
+			if grouped_lines_stack.count > 0 then
+				grouped_lines_stack.item.exit
+				grouped_lines_stack.remove
+			end
+		end
+
 	previous_grouped_lines: detachable GROUPED_ECF_LINES
 		-- item underneath `grouped_lines_stack.item' or `Void' if none
 		do
@@ -211,6 +229,8 @@ feature {NONE} -- Internal attributes
 
 	c_platform_indent: INTEGER
 		-- C externals group tag tab count
+
+	distribution_lines: detachable GROUPED_DISTRIBUTION_LINES
 
 	grouped_lines_stack: ARRAYED_STACK [GROUPED_ECF_LINES]
 
