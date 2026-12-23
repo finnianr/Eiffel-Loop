@@ -14,22 +14,21 @@ from pathlib import Path
 from string import Template
 
 from eiffel_loop.eiffel import project
+from eiffel_loop.os.system import install_desktop_entry
 
 
-def launcher_paths (name):
+def launcher_path (name):
 	desktop = Path.home () / 'Desktop'
 	if shutil.which ('xdg-user-dir'):
 		location = subprocess.check_output (['xdg-user-dir', 'DESKTOP'], text=True).strip ()
 		if location:
 			desktop = Path (location)
-	data_home = os.environ.get ('XDG_DATA_HOME') or Path.home () / '.local/share'
-	filename = name + '.desktop'
-	return desktop / filename, Path (data_home) / 'applications' / filename
+	return desktop / (name + '.desktop')
 
 
 def main():
 	parser = argparse.ArgumentParser (description='Install the EiffelStudio launcher for the current project.')
-	parser.add_argument ('--remove', action='store_true', help='Remove the desktop and application menu entries')
+	parser.add_argument ('--remove', action='store_true', help='Remove the desktop launcher')
 	args = parser.parse_args ()
 
 	if not Path ('project.py').is_file ():
@@ -49,22 +48,20 @@ def main():
 		return 1
 
 	try:
-		desktop, application = launcher_paths (name)
-		for entry in (desktop, application):
-			if entry.is_symlink ():
-				raise ValueError ('Refusing to modify symbolic link %s' % entry)
-			if entry.exists ():
-				lines = entry.read_text (encoding='utf-8').splitlines ()
-				if 'Path=' + os.getcwd () not in lines or not any (
-					line.startswith ('Exec=gnome-terminal ') and 'launch_estudio ' in line for line in lines
-				):
-					raise ValueError ('File does not belong to this project: %s' % entry)
+		entry = launcher_path (name)
+		if entry.is_symlink ():
+			raise ValueError ('Refusing to modify symbolic link %s' % entry)
+		if entry.exists ():
+			lines = entry.read_text (encoding='utf-8').splitlines ()
+			if 'Path=' + os.getcwd () not in lines or not any (
+				line.startswith ('Exec=gnome-terminal ') and 'launch_estudio ' in line for line in lines
+			):
+				raise ValueError ('File does not belong to this project: %s' % entry)
 
 		if args.remove:
-			for entry in (desktop, application):
-				if entry.exists ():
-					entry.unlink ()
-					print ('Removed', entry)
+			if entry.exists ():
+				entry.unlink ()
+				print ('Removed', entry)
 		else:
 			icon = Path (os.path.expandvars ('$ISE_EIFFEL/studio/bitmaps/png/logo.png'))
 			content = Desktop_template.substitute (
@@ -74,18 +71,8 @@ def main():
 				title = project_py.terminal_title,
 				icon_path = icon if icon.is_file () else 'applications-development'
 			)
-			for entry in (application, desktop):
-				entry.parent.mkdir (parents=True, exist_ok=True)
-				entry.write_text (content, encoding='utf-8')
-				print ('Installed', entry)
-			desktop.chmod (0o755)
-			if not shutil.which ('gio') or subprocess.call (
-				['gio', 'set', str (desktop), 'metadata::trusted', 'true'], stderr=subprocess.DEVNULL
-			):
-				print ('You may need to right-click the desktop icon and select Allow Launching.', file=sys.stderr)
-
-		if application.parent.is_dir () and shutil.which ('update-desktop-database'):
-			subprocess.run (['update-desktop-database', str (application.parent)], check=True)
+			install_desktop_entry (entry, content)
+			
 	except (OSError, ValueError, subprocess.CalledProcessError) as error:
 		print (error, file=sys.stderr)
 		return 1
@@ -100,8 +87,7 @@ Terminal=false
 Name=${name}
 Type=Application
 Path=${project_path}
-Exec=gnome-terminal --tab "--command=launch_estudio ${ecf_name}" --geometry ${geometry} --title "EiffelStudio: ${title}" --tab "--command=el_eiffel -project_manager"
-Categories=Development;IDE;
+Exec=gnome-terminal --tab "--command=launch_estudio ${ecf_name}" --geometry ${geometry} --title "EiffelStudio: ${title}" --tab --title "Manage project: ${ecf_name}" "--command=el_eiffel -project_manager"
 Icon=${icon_path}
 ''')
 

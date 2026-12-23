@@ -23,6 +23,54 @@ from eiffel_loop.package import LIBRARY_NAME
 
 from eiffel_loop.eiffel.test import TESTS
 
+# Classes
+
+class DESKTOP_ENTRY:
+	Template = Template ('''[Desktop Entry]
+Comment=${title}
+Terminal=false
+Name=${name}
+Exec=gnome-terminal${command} --geometry ${geometry} --title="${terminal_title}"
+Type=Application
+Icon=${icon}
+''')
+
+	def __init__ (self, name):
+		self.name = name
+		self.title = name
+		self.command = ''
+		self.geometry = '140x50+100+50'
+		self.icon = '/usr/share/icons/Mint-X/apps/scalable/flightgear.svg'
+
+	@staticmethod
+	def _quoted_argument (value):
+		# Escape for the Exec argument parser, then for the desktop file itself.
+		for char in ('\\', '"', '`', '$'):
+			value = value.replace (char, '\\' + char)
+		return value.replace ('\\', '\\\\')
+
+	def display (self):
+		print (self._content (), end='')
+
+	def _content (self):
+		command = os.path.expandvars (self.command)
+		return self.Template.substitute (
+			name = self.name, title = self.title, geometry = self.geometry, icon = self.icon,
+			command = ' --command="%s"' % self._quoted_argument (command) if command else '',
+			terminal_title = self._quoted_argument (self.title)
+		)
+
+	def install (self, entry_path):
+		# Install a GNOME Terminal launcher at the specified desktop file path.
+
+		from pathlib import Path
+		from eiffel_loop.os.system import install_desktop_entry
+
+		destination = Path (os.path.expandvars (entry_path)).expanduser ()
+		install_desktop_entry (destination, self._content ())
+
+# Functions
+
 def eiffel_environ ():
 	result = environ_extra.copy ()
 	for key in os.environ:
