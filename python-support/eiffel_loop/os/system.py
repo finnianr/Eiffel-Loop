@@ -7,23 +7,11 @@
 
 # Script to edit alternate implementation
 
-import sys, os, platform, shutil, subprocess
+import os, platform
 
 from os import path
 from eiffel_loop import osprocess
 from subprocess import Popen, DEVNULL
-
-def install_desktop_entry (entry, content):
-	if entry.is_symlink ():
-		raise ValueError ('Refusing to modify symbolic link %s' % entry)
-	entry.parent.mkdir (parents=True, exist_ok=True)
-	entry.write_text (content, encoding='utf-8')
-	print ('Installed', entry)
-	entry.chmod (0o755)
-	if not shutil.which ('gio') or subprocess.call (
-		['gio', 'set', str (entry), 'metadata::trusted', 'true'], stderr=subprocess.DEVNULL
-	):
-		print ('You may need to right-click the desktop icon and select Allow Launching.', file=sys.stderr)
 
 # Class definitions
 

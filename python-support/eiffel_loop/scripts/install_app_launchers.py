@@ -9,26 +9,43 @@
 #	date: "26 Dec 2026"
 #	revision: "0.1"
 
-import argparse, os, sys
+import argparse, sys
 from pathlib import Path
 
 from eiffel_loop.eiffel import project
 
 def main():
+	parser = argparse.ArgumentParser (description='Install application launchers defined in project.py')
+	parser.add_argument ('--name', help='Install only the launcher with this exact name')
+	parser.add_argument ('directory', type=Path, help='Destination directory for desktop files')
+	args = parser.parse_args ()
 
 	if not Path ('project.py').is_file ():
 		print ('Run this command in a directory containing project.py', file=sys.stderr)
 		return 1
 
 	project_py = project.read_project_py ()
-	vars_required = ['app_launchers']
-	missing = [name for name in vars_required if not hasattr (project_py, name)]
-	if missing:
-		print ("Missing required attributes in project.py: %s" % ", ".join (missing), file=sys.stderr)
+	entries = getattr (project_py, 'app_launchers', None)
+	if entries is None:
+		print ('Missing app_launchers in project.py', file=sys.stderr)
 		return 1
 
-	for entry in project_py.app_launchers:
-		entry.display ()
+	if args.name is not None:
+		entries = [entry for entry in entries if entry.name == args.name]
+		if len (entries) != 1:
+			print ('Expected one launcher named "%s", found %d' % (args.name, len (entries)), file=sys.stderr)
+			return 1
+
+	try:
+		for entry in entries:
+			name = entry.name
+			if not name or Path (name).name != name or '\n' in name or '\r' in name:
+				raise ValueError ('Invalid launcher name: %r' % name)
+			entry.install (args.directory / (name + '.desktop'))
+	except (OSError, ValueError) as error:
+		print (error, file=sys.stderr)
+		return 1
+	return 0
 
 if __name__ == '__main__':
 	sys.exit (main())

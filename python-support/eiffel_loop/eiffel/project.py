@@ -51,7 +51,7 @@ def read_project_py (ecf_path = None):
 			if ecf_path:
 				result.ecf = path.basename (ecf_path)
 				
-			print ('Read project.py for ' + result.ecf)
+			print ('Read project.py for ' + result.ecf if hasattr (result, 'ecf') else 'Read project.py')
 		except ImportError as e:
 			print('Import_module exception:', e)
 			result = None
